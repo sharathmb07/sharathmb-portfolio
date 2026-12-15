@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from pathlib import Path
 from typing import List, Literal
 
@@ -40,59 +41,65 @@ VERIFIED PORTFOLIO DATA:
 """
 
 PORTFOLIO_ALLOW_KEYWORDS = {
-    "sharath", "portfolio", "skill", "skills", "stack", "tech", "python", "fastapi",
-    "rag", "graphrag", "n8n", "llm", "ai", "agent", "agentic", "gemini", "chroma",
-    "chromadb", "langchain", "bigquery", "sql", "docker", "git", "github", "aws",
-    "project", "projects", "cert", "certification", "certifications", "oracle",
-    "skill india", "sololearn", "education", "degree", "vtu", "college", "graduate",
-    "graduation", "resume", "cv", "contact", "email", "linkedin", "hire", "hiring",
-    "intern", "internship", "role", "job", "recruiter", "about", "who", "location",
-    "karnataka", "india", "hello", "hi", "hey", "thanks", "thank", "help", "work",
-    "experience", "background", "multi-agent", "automation", "cloud",
-    "recurring task", "escalation", "apps script", "google sheets", "tracker"
+    "sharath", "portfolio", "skill", "skills", "stack", "python", "fastapi",
+    "rag", "graphrag", "n8n", "llm", "ai", "gemini", "chromadb", "langchain",
+    "sql", "docker", "git", "github", "aws", "project", "projects",
+    "cert", "certifications", "oracle", "skill india", "sololearn", "education",
+    "degree", "vtu", "college", "graduation", "resume", "cv", "contact",
+    "email", "linkedin", "hiring", "internship", "recruiter", "location",
+    "background", "work", "automation", "kannada", "qlora", "guardrails",
+    "evaluations", "machine learning",
 }
 
 
+def has_term(text: str, terms) -> bool:
+    return any(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text) for t in terms)
+
+
+def matching_project(text: str):
+    return next(
+        (project for project in PORTFOLIO_DATA["projects"]
+         if any(term in text for term in project["terms"])),
+        None,
+    )
+
+
 def is_likely_in_scope(message: str) -> bool:
-    text = message.lower().strip()
-    if len(text) <= 18 and any(g in text for g in ("hi", "hello", "hey", "thanks", "thank")):
-        return True
-    return any(kw in text for kw in PORTFOLIO_ALLOW_KEYWORDS)
+    text = message.casefold().strip()
+    greeting = len(text) <= 35 and has_term(text, ("hi", "hello", "hey", "thanks"))
+    return bool(greeting or matching_project(text) or has_term(text, PORTFOLIO_ALLOW_KEYWORDS))
 
 
 def fallback_portfolio_answer(message: str) -> str:
-    q = message.lower()
-    if any(k in q for k in ("recurring task", "escalation", "apps script", "google sheets", "tracker")):
-        tracker = next(p for p in PORTFOLIO_DATA["projects"] if p["name"] == "Recurring Task & Escalation Tracker")
-        return f"{tracker['name']}: {tracker['summary']} {tracker['solution']}"
-    if any(k in q for k in ("project", "graphrag", "rag", "n8n", "multi-agent")):
+    q = message.casefold()
+    if has_term(q, ("skills", "stack", "tools", "languages")):
         return (
-            "Sharath showcases three projects: Local Multi-Agent RAG System using GraphRAG "
-            "(knowledge-graph retrieval with local multi-agent LLM reasoning) and RAG using LLM (n8n) "
-            "(automated workflow with n8n, Gemini API, and ChromaDB at github.com/sharathmb07/RAG-using-LLM-n8n-), "
-            "and a Recurring Task & Escalation Tracker built with Google Sheets and Apps Script."
+            "Sharath works with Python, SQL, FastAPI, PyTorch, Hugging Face, QLoRA, "
+            "GraphRAG, Ragas, DeepEval, Docker, n8n and GitHub Actions."
         )
-    if any(k in q for k in ("skill", "stack", "tech", "python", "fastapi", "aws", "docker", "git")):
+    project = matching_project(q)
+    if project is not None:
+        result = f"{project['name']}: {project['solution']}"
+        if has_term(q, ("evaluation", "results", "tested", "metrics", "accuracy", "compare")):
+            result += f" {project['evidence']}"
+        if project.get("github") and has_term(q, ("github", "code", "source")):
+            result += f" Code: {project['github']}"
+        return result
+    if has_term(q, ("cert", "certifications", "oracle", "skill india", "sololearn")):
+        titles = [f"{cert['issuer']}: {cert['title']}" for cert in PORTFOLIO_DATA["certifications"]]
+        return f"Sharath lists these credentials: {'; '.join(titles)}."
+    if has_term(q, ("education", "college", "degree", "vtu", "graduation")):
         return (
-            "Sharath's technical stack covers Generative AI & LLMs (Gemini API, Google AI Studio, BigQuery ML), "
-            "RAG & Agentic Systems (GraphRAG, LangChain, ChromaDB), Backend & Automation (Python, FastAPI, n8n, SQL, Docker), "
-            "and Cloud & Developer Tools (Git, GitHub, AWS)."
+            "Sharath is completing his B.E. in Artificial Intelligence and Data Science "
+            "at Government Engineering College, Nargund (VTU), with expected graduation in 2027."
         )
-    if any(k in q for k in ("cert", "oracle", "sololearn", "skill india", "education", "vtu", "degree")):
+    if has_term(q, ("contact", "email", "linkedin", "github", "hiring", "resume", "cv")):
         return (
-            "Sharath is pursuing a B.E. in Artificial Intelligence and Data Science at VTU (Expected 2027). "
-            "His certifications include Oracle Agentic AI Certified Foundations Associate, Skill India Digital Hub "
-            "(AI & Data Engineering, Agentic AI, BigQuery ML), and Sololearn (Programming & Software Design)."
+            f"You can contact Sharath at {PORTFOLIO_DATA['email']}, connect on "
+            f"{PORTFOLIO_DATA['linkedin']}, or explore {PORTFOLIO_DATA['github']}."
         )
-    if any(k in q for k in ("contact", "email", "linkedin", "github", "hire", "resume", "cv")):
-        return (
-            "You can contact Sharath at smb81980@gmail.com, connect on linkedin.com/in/sharathmb07, "
-            "or explore his repositories at github.com/sharathmb07."
-        )
-    return (
-        "Sharath M B is an AI & Data Science Engineer (B.E. at VTU, Expected 2027) focused on Generative AI, "
-        "GraphRAG, Agentic AI, and n8n automation. Ask me about his projects, skills, Oracle certification, or contact links!"
-    )
+    titles = [project["name"] for project in PORTFOLIO_DATA["projects"]]
+    return f"Sharath is a final-year AI & Data Science student at VTU. His selected work: {'; '.join(titles)}."
 
 
 class ChatMessage(BaseModel):

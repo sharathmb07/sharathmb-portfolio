@@ -1,6 +1,6 @@
 {
   "name": "Sharath M B",
-  "title": "AI & Data Science Engineer",
+  "title": "Applied AI & Data Science | B.E. Student",
   "location": "Karnataka, India",
   "email": "smb81980@gmail.com",
   "github": "https://github.com/sharathmb07",
@@ -8,66 +8,149 @@
   "education": {
     "degree": "Bachelor of Engineering (B.E.) in Artificial Intelligence and Data Science",
     "university": "Visvesvaraya Technological University (VTU)",
-    "expected_graduation": 2027
+    "expected_graduation": 2027,
+    "college": "Government Engineering College, Nargund"
   },
   "skills": {
     "generative_ai_and_llms": [
       "Generative AI",
-      "Large Language Models (LLMs)",
-      "Gemini API",
-      "Google AI Studio",
-      "BigQuery ML"
+      "LLMs",
+      "Hugging Face Transformers",
+      "PEFT",
+      "TRL",
+      "Unsloth",
+      "PyTorch",
+      "QLoRA"
     ],
     "rag_and_agentic_systems": [
       "RAG",
       "GraphRAG",
       "Agentic AI",
-      "Multi-Agent RAG",
+      "Embeddings",
       "LangChain",
       "ChromaDB"
     ],
     "backend_and_ai_automation": [
       "Python",
-      "FastAPI",
-      "n8n Automation",
-      "REST APIs",
       "SQL",
-      "Docker"
+      "FastAPI",
+      "Pydantic",
+      "n8n",
+      "Pandas",
+      "NumPy"
     ],
     "cloud_and_developer_tools": [
+      "AWS",
+      "Docker",
       "Git",
-      "GitHub",
-      "AWS"
+      "GitHub Actions",
+      "Google Colab"
+    ],
+    "evaluation_and_guardrails": [
+      "Ragas",
+      "DeepEval",
+      "Guardrails AI"
     ]
   },
   "projects": [
     {
-      "name": "Local Multi-Agent RAG System using GraphRAG",
-      "summary": "Knowledge-graph-powered retrieval fused with local LLM multi-hop reasoning.",
-      "problem": "Standard vector-only RAG struggles with multi-hop relationships and global structural queries across interconnected documents.",
-      "solution": "Designed a local multi-agent GraphRAG pipeline that extracts entities and relationships into a knowledge graph, enabling specialized agents to traverse connected context before synthesis.",
-      "tech_stack": ["GraphRAG", "Agentic AI", "Python", "Knowledge Graphs", "LLMs"],
-      "github": "https://github.com/sharathmb07"
-    },
-    {
-      "name": "RAG using LLM (n8n)",
-      "summary": "Automated RAG and LLM workflow orchestration powered by n8n, Gemini API, and ChromaDB.",
-      "problem": "Manual document indexing and single-prompt LLM pipelines lack reliability, validation, and automated trigger-based execution.",
-      "solution": "Engineered an end-to-end n8n automation workflow integrating REST APIs, ChromaDB vector retrieval, and Gemini LLM synthesis with structured JSON validation.",
-      "tech_stack": ["n8n", "Gemini API", "Google AI Studio", "ChromaDB", "LangChain"],
-      "github": "https://github.com/sharathmb07/RAG-using-LLM-n8n-"
-    },
-    {
-      "name": "Recurring Task & Escalation Tracker",
-      "summary": "A Google Sheets and Apps Script prototype for tracking recurring operations tasks from due date to resolution.",
-      "problem": "Recurring tasks can slip through when due dates, completion evidence, and manager follow-ups are tracked separately.",
-      "solution": "Designed a task queue with completion evidence, a manager dashboard, and staged escalation for unresolved tasks. The prototype passed 22 local tests, including eight required scenarios. Alerts were simulated; live Google Sheets triggers were not tested.",
+      "id": "guardrails",
+      "name": "LLM Evaluation & Guardrails",
+      "summary": "An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.",
+      "problem": "A model can look great in a demo and still fail when a prompt is unusual or a new version changes its behavior.",
+      "solution": "Built automated evaluation with Ragas and DeepEval, and a FastAPI proxy using Pydantic and Guardrails AI for inline validation. Added checks to the CI workflow so regressions can be caught before deployment.",
+      "evidence": "The project covers checks for prompt injection, unsupported answers and model regressions. These checks reduce risk; they are not a guarantee that a model will never fail.",
       "tech_stack": [
-        "Google Sheets",
-        "Google Apps Script",
-        "JavaScript",
-        "Workflow Automation"
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Ragas",
+        "DeepEval",
+        "Guardrails AI",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "terms": [
+        "guardrail",
+        "evaluation",
+        "deepeval",
+        "ragas",
+        "pydantic",
+        "regression",
+        "fastapi",
+        "prompt injection"
       ]
+    },
+    {
+      "id": "kannada",
+      "name": "Kannada Policy Q&A",
+      "summary": "A model fine-tuned in Kannada to answer questions about Karnataka public services and say when it lacks enough information.",
+      "problem": "General-purpose models can fragment Kannada text, miss details in local policies, and invent an answer instead of saying they don't know.",
+      "solution": "Curated 300+ native Kannada instruction examples, including questions the model should decline. Fine-tuned a 2B–4B open-source model with 4-bit QLoRA within a 16 GB GPU budget.",
+      "evidence": "Compared the base and tuned models on factual accuracy, Kannada-script retention, appropriate refusals, and chrF++. This is a project prototype, not official policy advice.",
+      "tech_stack": [
+        "Python",
+        "PyTorch",
+        "Hugging Face",
+        "Unsloth",
+        "QLoRA",
+        "Google Colab (T4)"
+      ],
+      "terms": [
+        "kannada",
+        "qlora",
+        "unsloth",
+        "fine-tun",
+        "fine tun",
+        "seva sindhu",
+        "chrf"
+      ]
+    },
+    {
+      "id": "graphrag",
+      "name": "Local Agentic GraphRAG",
+      "summary": "A local retrieval system that follows relationships between facts to ground multi-hop answers.",
+      "problem": "A similarity search can find relevant passages but miss links across documents when a question depends on several connected facts.",
+      "solution": "Extracted entities and relationships into a knowledge graph. Specialized agents traverse connected context before a local language model synthesizes the answer.",
+      "evidence": "The local design combines graph traversal with agentic reasoning. Its focus is questions that require several related facts, not just a single matching passage.",
+      "tech_stack": [
+        "Python",
+        "GraphRAG",
+        "Knowledge Graphs",
+        "Local LLMs",
+        "Agentic Workflows"
+      ],
+      "terms": [
+        "graphrag",
+        "graph rag",
+        "knowledge graph",
+        "multi-hop",
+        "multi hop",
+        "agentic"
+      ]
+    },
+    {
+      "id": "n8n-rag",
+      "name": "Document Q&A with n8n",
+      "summary": "A document Q&A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.",
+      "problem": "Manually moving files and passing results between tools makes document Q&A harder to repeat and validate.",
+      "solution": "Used n8n to orchestrate document ingestion, ChromaDB retrieval and Gemini response generation. Structured JSON validation keeps the output predictable for downstream steps.",
+      "evidence": "The project links indexing, retrieval and generation in one repeatable workflow. The source repository is linked below.",
+      "tech_stack": [
+        "n8n",
+        "Python",
+        "Gemini API",
+        "ChromaDB",
+        "LangChain"
+      ],
+      "terms": [
+        "n8n",
+        "chromadb",
+        "gemini",
+        "document q&a",
+        "workflow"
+      ],
+      "github": "https://github.com/sharathmb07/RAG-using-LLM-n8n-"
     }
   ],
   "certifications": [
