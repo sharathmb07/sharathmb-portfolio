@@ -108,6 +108,97 @@
 @media(max-height:650px){.home{gap:10px}.home-widgets .widget{min-height:78px;border-radius:15px;padding:7px}.widget-gallery strong{margin-top:26px}.app-grid{row-gap:9px}.dock{padding:6px;border-radius:17px}.tile{width:min(52px,13.6vw)}.dock .tile{width:min(46px,11.7vw)}.lock{padding-top:calc(var(--safe-top) + 12px)}}
 @media(max-height:520px) and (min-width:601px){.device{width:min(340px,calc((100dvh - 16px)*.62));height:calc(100dvh - 16px)}.tile{width:34px}.dock .tile{width:31px}.widget-gallery strong{margin-top:19px}.home-widgets .widget{min-height:63px}.home,.dock{gap:5px}.app-grid{row-gap:5px}.lock-clock time{font-size:3.6rem}}
 @media(prefers-reduced-motion:reduce){.layer,.tile,.widget{transition:none!important}}
+
+/* iOS cues, implemented with web-native layers rather than bundled system fonts. */
+:root{
+  --system-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --clock-font:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --icon-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='black' d='M50 0C72 0 83 0 90 10C100 17 100 28 100 50C100 72 100 83 90 90C83 100 72 100 50 100C28 100 17 100 10 90C0 83 0 72 0 50C0 28 0 17 10 10C17 0 28 0 50 0Z'/%3E%3C/svg%3E");
+  font-family:var(--system-font);
+  --link:#0069d6;
+}
+.status{padding-inline:20px;font-size:.76rem;letter-spacing:-.025em}
+.status time{font-variant-numeric:tabular-nums}
+.status-right svg{width:57px;height:16px;opacity:.96}
+.island{width:91px;height:25px;top:9px;box-shadow:0 1px 0 #0002,0 -1px 1px #ffffff14}
+.island i{right:10px}
+.wallpaper{background:
+ radial-gradient(ellipse at 78% 21%,#764977 0%,transparent 50%),
+ radial-gradient(ellipse at 16% 11%,#426185 0%,transparent 53%),
+ radial-gradient(ellipse at 45% 84%,#57447c 0%,transparent 58%),#211d36}
+.wallpaper::before{background:repeating-radial-gradient(ellipse at 78% 38%,transparent 0 60px,#e2b4cd14 63px 66px,transparent 69px 115px);filter:blur(1px)}
+.wallpaper::after{opacity:.6}
+.home{padding-inline:15px;gap:clamp(11px,2.2vh,23px)}
+.home-widgets{gap:9px}
+.widget{border-radius:22px;border:1px solid #ffffff38;box-shadow:0 8px 19px #100d233f}
+.widget-notes{background:linear-gradient(180deg,#fff3bf 0 14px,#fffaf0 14px 100%);color:#1c1b23}
+.widget-notes span{color:#8a5a04}
+.widget-notes small{color:#504a54}
+.widget-gallery{background:radial-gradient(ellipse at 92% 60%,#495592,#212844 64%);border-color:#e7e5fe47}
+.widget-gallery svg{opacity:.72}
+.app-grid{column-gap:4px;row-gap:clamp(12px,2.5vh,22px)}
+.icon-name{font-family:var(--system-font);font-weight:540;font-size:clamp(.63rem,2.95vw,.75rem);letter-spacing:-.02em}
+.tile{
+  position:relative;isolation:isolate;overflow:hidden;border:0;
+  -webkit-mask-image:var(--icon-mask);mask-image:var(--icon-mask);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  background:linear-gradient(150deg,var(--hi),var(--lo) 92%);
+  box-shadow:none;
+}
+.tile::before,.tile::after{position:absolute;inset:0;content:"";pointer-events:none}
+.tile::before{z-index:-1;background:radial-gradient(ellipse at 27% 13%,#ffffff4d,transparent 55%),radial-gradient(ellipse at 74% 110%,#0e0d4233,transparent 58%)}
+.tile::after{border:1px solid #ffffff55;border-radius:27%;box-shadow:inset 0 1px 1px #fff4;opacity:.78}
+.tile svg{width:69%;height:69%;filter:drop-shadow(0 2px 2px #0002)}
+.icon-notes .tile,.notification-app .tile{background:linear-gradient(180deg,#ffd744 0 31%,#fffdf5 31% 100%);color:#4d4639}
+.icon-notes .tile svg,.notification-app .tile svg{display:none}
+.icon-notes .tile::before,.notification-app .tile::before{inset:42% 16% 13%;background:repeating-linear-gradient(180deg,transparent 0 17%,#b9b1a8 18% 21%,transparent 22% 32%);opacity:.7}
+.icon-notes .tile::after,.notification-app .tile::after{box-shadow:inset 0 1px 1px #fff9;border-color:#ffffff80}
+.icon-guardrails .tile{--hi:#43dd9d;--lo:#168260}
+.icon-kannada .tile{--hi:#ffc086;--lo:#e06643}
+.icon-graphrag .tile{--hi:#9b91ff;--lo:#6253d3}
+.icon-n8n-rag .tile{--hi:#ff799d;--lo:#bc2f60}
+.icon-gallery .tile{--hi:#6dc0ff;--lo:#2767cd}
+.icon-links .tile{--hi:#bf92fa;--lo:#8d4cca}
+.dock{background:linear-gradient(165deg,#eaeaff34,#ead9fb20);border:1px solid #eeeaff40;border-radius:24px;box-shadow:inset 0 1px 1px #ffffff2a,0 10px 26px #09051844;backdrop-filter:blur(25px) saturate(145%);-webkit-backdrop-filter:blur(25px) saturate(145%)}
+.device[data-icon-style="dark"] .tile:not(.shortcut-icon){background:radial-gradient(ellipse at 36% 13%,#605571 0%,#272237 81%);box-shadow:none}
+.device[data-icon-style="dark"] .tile svg{filter:drop-shadow(0 1px 2px #09031770)}
+.device[data-icon-style="dark"] .icon-notes .tile::before{background:linear-gradient(180deg,#ffcc4b 0 25%,#eae5ee 25%);inset:20% 24%;border-radius:5px;opacity:1}
+.device[data-icon-style="tinted"] .tile:not(.shortcut-icon){background:radial-gradient(ellipse at 35% 12%,#a88bd1 0%,#574375 76%)}
+.device[data-icon-style="tinted"] .tile svg{filter:saturate(.28) brightness(1.04)}
+.device[data-icon-style="tinted"] .icon-notes .tile::before{background:linear-gradient(180deg,#ccb7ed 0 26%,#f4eafa 26%);inset:20% 24%;border-radius:5px;opacity:1}
+.lock{padding-top:calc(var(--safe-top) + 16px);padding-bottom:calc(var(--safe-bottom) + 5px)}
+.lock::after{background:linear-gradient(180deg,#100e226d 0%,#140f251b 30%,transparent 54%,#130f228e 100%)}
+.lock-clock{gap:7px;text-shadow:0 2px 10px #180f2870}
+.lock-clock span{font-family:var(--system-font);font-weight:650;font-size:clamp(.91rem,4.1vw,1.17rem);letter-spacing:-.018em}
+.lock-clock time{
+  font-family:var(--clock-font);font-weight:620;font-size:clamp(4.1rem,23.25vw,7.3rem);
+  letter-spacing:-.062em;line-height:.81;
+  font-variant-numeric:tabular-nums;
+  color:#fff7fc;background:linear-gradient(175deg,#fffaff 12%,#f8eafa 57%,#e6cfea 99%);background-clip:text;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;
+  filter:drop-shadow(0 3px 11px #2c183b5b);
+}
+.notification{background:linear-gradient(165deg,#f4e7f51f,#2d223a69);border-color:#fcf0fe54;backdrop-filter:blur(23px) saturate(130%);-webkit-backdrop-filter:blur(23px) saturate(130%);box-shadow:inset 0 1px 0 #fff3,0 6px 17px #130c2464;border-radius:20px;max-width:330px;margin-bottom:12px}
+.notification-app{letter-spacing:.055em}.notification-app .tile{width:19px;mask-size:100%;border-radius:4px}
+.notification strong{font-size:.86rem}.notification p{font-size:.72rem}
+.lock-shortcuts{width:100%;max-width:324px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:5px}
+.lock-action{display:grid;place-items:center;min-height:44px;width:44px;aspect-ratio:1;border-radius:50%;border:1px solid #f9efff65;background:linear-gradient(155deg,#f7edff33,#3424448f);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff5fb;box-shadow:inset 0 1px 0 #fff4;touch-action:manipulation}
+.lock-action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lock-action:hover,.lock-action:focus-visible{background:#e8d4f864}
+.lock-shortcuts .unlock{font-size:.71rem;min-height:44px;letter-spacing:-.018em;padding-inline:1px}
+.lock-shortcuts .unlock span{font-size:.87rem}
+.app-toolbar{min-height:42px;background:#fafafaec;backdrop-filter:blur(13px)}
+.app-toolbar button{color:#0067d4;font-size:.88rem;font-weight:570;min-height:36px}
+.app-toolbar button span{font-size:1.75rem}
+.app-toolbar>span{font-size:.65rem;font-family:var(--system-font);letter-spacing:.015em;font-weight:600;text-transform:none;color:#666070}
+.app h1,.app h2{font-family:var(--system-font);font-weight:760;font-size:clamp(1.72rem,6.8vw,2.27rem);letter-spacing:-.075em}
+.app p,.app li{font-family:var(--system-font);font-size:.87rem;line-height:1.48}
+.app-scroll{padding-inline:15px}.app-tags li{font-size:.68rem}
+.appearance{margin:10px 0 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:10px;background:#eae8f0;border:1px solid #aaa1b522}
+.appearance button{border:0;background:none;color:#4e465a;min-height:38px;border-radius:8px;font-size:.73rem;font-weight:620;padding:3px}
+.appearance button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #33234527;color:#14101d}
+@media(max-height:630px){.lock{padding-top:calc(var(--safe-top) + 7px)}.lock-clock{gap:5px}.lock-clock time{font-size:clamp(3.7rem,16vh,6rem)}.lock-shortcuts{grid-template-columns:40px 1fr 40px}.lock-action{width:40px;min-height:40px}}
+@media(max-width:600px) and (orientation:portrait){.island{top:max(9px,calc(env(safe-area-inset-top) + 3px))}}
 </style>
 </head>
 <body>
@@ -156,7 +247,7 @@
       <img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false">
       <div class="lock-clock"><span data-date>Portfolio</span><time data-time>--:--</time></div>
       <div class="notification"><div class="notification-app"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>PORTFOLIO</span></div><strong>Sharath M B</strong><p>Applied AI &amp; Data Science · 4 projects</p></div>
-      <button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button>
+      <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
     </section>
     <button id="home-indicator" class="home-indicator" type="button" aria-label="Go to home screen"><span></span></button>
     <noscript><div class="no-js">This portfolio uses JavaScript for the phone interface. <a href="mailto:smb81980@gmail.com">Email Sharath</a> or <a href="https://github.com/sharathmb07">browse his GitHub</a>.</div></noscript>
@@ -184,6 +275,15 @@
     graphrag:['Ingest documents','Extract entities','Traverse the graph','Synthesize an answer'],
     'n8n-rag':['Ingest files','Retrieve passages','Generate with Gemini','Validate output']
   };
+  const iconModes=['default','dark','tinted'];
+  let iconStyle='default';
+  try{const saved=localStorage.getItem('portfolio-icon-style');if(iconModes.includes(saved))iconStyle=saved;}catch{}
+  phone.dataset.iconStyle=iconStyle;
+  function setIconStyle(value){
+    if(!iconModes.includes(value))return;
+    iconStyle=value;phone.dataset.iconStyle=value;
+    try{localStorage.setItem('portfolio-icon-style',value);}catch{}
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let gesture=null,lastLauncher=null,current=null,lastModel='guardrails',shallowGallery=false;
   const timeFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'});
@@ -274,6 +374,21 @@
     }else if(id==='links'){
       name.textContent='Find me';tag('Links');para('My code, professional profile, and email.','lead');
       platformLinks.forEach(l=>link(l.name,l.href,l.note));
+      heading('Home Screen Appearance');
+      para('Choose an icon style for this browser.','help');
+      const options=textEl('div','','appearance');
+      options.setAttribute('role','group');options.setAttribute('aria-label','Home Screen icon style');
+      for(const mode of iconModes){
+        const choice=textEl('button',mode[0].toUpperCase()+mode.slice(1));
+        choice.type='button';choice.dataset.iconStyle=mode;
+        choice.setAttribute('aria-pressed',String(mode===iconStyle));
+        choice.addEventListener('click',()=>{
+          setIconStyle(mode);
+          options.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.iconStyle===iconStyle)));
+        });
+        options.append(choice);
+      }
+      copy.append(options);
     }
     if(old==='gallery'&&id!=='gallery')shallowGallery=false;
     back.innerHTML='<span aria-hidden="true">‹</span> '+(shallowGallery?'Project':'Home');
@@ -290,6 +405,9 @@
   document.querySelectorAll('[data-app]').forEach(a=>a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(openApp(a.dataset.app,a,e.detail===0))e.preventDefault();
+  }));
+  lock.querySelectorAll('[data-lock-app]').forEach(btn=>btn.addEventListener('click', e=>{
+    if(phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn,e.detail===0);
   }));
   unlock.addEventListener('click',e=>returnHome(e.detail===0));
   back.addEventListener('click',e=>closeApp(e.detail===0));
