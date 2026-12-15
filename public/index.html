@@ -90,50 +90,157 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
 @media(max-width:760px){.hero h1{font-size:clamp(3.25rem,12vw,5.9rem)}}
 @media(max-width:365px){.hero h1{font-size:3rem}}
 @media(prefers-reduced-motion:no-preference){
- .motion-ready [data-scroll-reveal]:not(.in-view){opacity:0;transform:translateY(22px)}
- .motion-ready [data-scroll-reveal]{transition:opacity .56s cubic-bezier(.2,.65,.25,1),transform .68s cubic-bezier(.2,.65,.25,1)}
+ .motion-ready [data-scroll-reveal]:not(.in-view){opacity:.50;transform:translateY(14px)}
+ .motion-ready [data-scroll-reveal]{transition:opacity .44s cubic-bezier(.2,.65,.25,1),transform .55s cubic-bezier(.2,.65,.25,1)}
  .motion-ready [data-scroll-reveal]:focus-within{opacity:1;transform:none;transition:none}
  .case-detail[open] .flow{animation:flow-in .38s ease both}
  @keyframes flow-in{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.hero::before{transform:none}.nav nav a:after,.primary{transition:none}.primary:hover{transform:none}}
+
+a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.exhibit button{-webkit-tap-highlight-color:#f7f3ee32}
+/* Editorial plates. The original portfolio colors remain the four foundation swatches. */
+:root{--editor-line:#641b3552;--display:"DM Sans",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif}
+.shell{width:min(1392px,calc(100% - 90px))}
+.header .nav{min-height:60px}
+.brand{font-size:.71rem;letter-spacing:.15em}
+.brand .mark{border-radius:0;width:33px;height:30px;font:700 .67rem/1 var(--display);letter-spacing:-.08em;border:1px solid var(--burgundy);box-shadow:none}
+.hero{display:block;padding:27px 0 clamp(42px,5vw,78px)}
+.hero::before{inset:-7% 0 12%;background:radial-gradient(ellipse at 38% 43%,#e9d9d5b4,transparent 76%)}
+.mast{border-top:1px solid var(--editor-line);position:relative;padding-top:11px}
+.issue-line{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--burgundy);font:500 .65rem/1.4 var(--mono);letter-spacing:.135em;text-transform:uppercase;padding-bottom:14px}
+.issue-line .issue-center{display:flex;gap:.5rem;align-items:center}
+.issue-line .issue-center::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--burgundy)}
+.mast-matrix{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.36fr);align-items:end;gap:clamp(15px,4vw,66px);margin-bottom:22px}
+.hero .mast h1{margin:0;white-space:nowrap;font:700 clamp(3.5rem,9.2vw,9rem)/.87 var(--display);letter-spacing:-.099em;color:var(--deep);padding-block:2px 8px}
+.hero .mast h1 em{font:500 italic .9em/.9 var(--serif);letter-spacing:-.09em;word-spacing:.10em;margin-inline-start:.075em;color:var(--burgundy)}
+.mast-note{border-left:1px solid var(--editor-line);padding:0 0 0 clamp(10px,1.3vw,20px);max-width:23rem}
+.mast-note strong{display:block;font:500 .61rem/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--burgundy);margin-bottom:7px}
+.mast-note p{font-size:clamp(.86rem,1.09vw,1.03rem);line-height:1.44;color:var(--muted)}
+.mast-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:.77rem;color:var(--burgundy);font-weight:700}
+.mast-links a{display:inline-flex;align-items:center;gap:5px;min-height:31px;text-underline-offset:.28em}
+.exhibit{border-radius:3px 18px 3px 3px;border:1px solid var(--deep);box-shadow:0 22px 44px -30px #3d1022b0;background:#3d1022;display:grid;grid-template-columns:minmax(0,1fr) auto}
+.hero-scene{grid-column:1/-1;background:radial-gradient(ellipse at 64% 43%,#8f3b55 0%,#54172f 43%,#3d1022 79%);height:clamp(337px,32vw,493px);container-type:inline-size}
+.hero-scene::before{inset:17px;opacity:.66}
+.hero-scene::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#f7f3ee15 calc(20% - 1px) 20%),repeating-linear-gradient(0deg,transparent 0 calc(25% - 1px),#f7f3ee11 calc(25% - 1px) 25%)}
+.hero-scene canvas{inset:0 0 0 34%;width:66%;z-index:1}
+.hero-scene .hero-fallback{inset:8% 4% 10% 36%}
+.hero-scene .scene-label{color:var(--offwhite);inset:29px 33px auto;font-size:.64rem;letter-spacing:.15em}
+.hero-scene .scene-label b{background:#fff3e7}
+.hero-scene .scene-foot{inset:0;display:block;pointer-events:none}
+.hero-scene .scene-object{position:absolute;top:25%;left:33px;max-width:min(36%,450px);padding:0;border:0;background:none}
+.hero-scene .scene-object small{font:500 .64rem var(--mono);color:#efc9cb;letter-spacing:.17em;margin-bottom:13px}
+.hero-scene .scene-object strong{font:500 clamp(2rem,4.15vw,4.6rem)/.99 var(--serif);letter-spacing:-.06em;display:block;text-wrap:balance}
+.hero-scene .scene-object p{margin-top:13px;max-width:22rem;line-height:1.45;font:400 clamp(.70rem,1vw,.90rem)/1.5 var(--display);color:#f4dfde}
+.hero-scene .orbit{position:absolute;bottom:30px;right:33px}
+.hero-scene .orbit::before{padding:.5rem;border:1px solid #f7f3ee49}
+.plate-art{position:absolute;pointer-events:none;inset:2% 4% 0 29%;width:67%;height:98%;opacity:.67;z-index:0}
+.plate-stamp{position:absolute;left:34px;bottom:28px;color:#efc6c5;display:flex;gap:12px;align-items:center;font:500 .60rem var(--mono);letter-spacing:.12em;z-index:2;pointer-events:none}
+.plate-stamp .bars{display:block;width:42px;height:12px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 5px,transparent 5px 8px)}
+.exhibit-index{display:flex;align-items:stretch;justify-content:stretch;min-width:0;background:#4b152c;border-bottom:0}
+.exhibit-index button{flex:1 1 0;min-height:51px;display:flex;justify-content:center;align-items:center;gap:.58em;padding:5px 8px;font-size:.78rem}
+.exhibit-index button span{display:inline;margin:0;font-size:.61rem}
+.exhibit-index button:last-child{border-right:1px solid #f7f3ee33}
+.exhibit-link{min-width:132px;min-height:100%;background:#f7f3ee;color:var(--deep);font-weight:500;padding:10px 15px;gap:1rem;border-top:1px solid #f7f3ee55}
+.exhibit-link:hover{background:#ead8d6}
+.exhibit-link:focus-visible{outline:2px solid #641b35;outline-offset:-4px}
+.work{border-top:2px solid var(--burgundy);padding-top:19px}
+.section-head{padding:6px 0 28px;align-items:end}
+.section-head h2{margin-top:8px;font:700 clamp(2.9rem,6vw,6.8rem)/.9 var(--display);letter-spacing:-.096em}
+.section-head h2 em{font:500 italic .88em/.9 var(--serif);margin-inline-start:.065em}
+.section-head>p{max-width:22rem}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(14px,3vw,38px);row-gap:clamp(26px,5vw,77px);align-items:start}
+.editor-grid .case,.editor-grid .case:nth-of-type(even){display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:0;border-top:1px solid var(--editor-line);border-radius:0;background:none;margin:0;box-shadow:none;position:relative;overflow:visible}
+.editor-grid .case-visual,.editor-grid .case:nth-of-type(even) .case-visual{grid-column:1;grid-row:1;border:0;min-height:0;height:clamp(250px,28vw,430px);margin:9px 0 0;border-radius:2px 12px 2px 2px}
+.editor-grid .case:nth-of-type(2),.editor-grid .case:nth-of-type(4){margin-top:clamp(18px,3vw,48px)}
+.editor-grid .case:nth-of-type(2) .case-visual{background:radial-gradient(ellipse at 55% 54%,#89435c,#501930 63%,#3d1022)}
+.editor-grid .case:nth-of-type(3) .case-visual{background:radial-gradient(ellipse at 45% 36%,#7d4356,#522038 58%,#3d1022)}
+.editor-grid .case:nth-of-type(4) .case-visual{background:radial-gradient(ellipse at 55% 53%,#8a4458,#59243b 55%,#3d1022)}
+.editor-grid .case-copy,.editor-grid .case:nth-of-type(even) .case-copy{grid-column:1;grid-row:2;padding:18px 0 11px}
+.editor-grid .case h3{font:700 clamp(1.85rem,3.3vw,3.8rem)/.95 var(--display);letter-spacing:-.062em;margin:11px 0 10px}
+.editor-grid .case-kicker{letter-spacing:.13em}
+.editor-grid .case-summary{line-height:1.5}
+.editor-grid .tags{margin-top:13px}
+.editor-grid .tags li{border-radius:2px;background:#641b3507;padding:.3rem .45rem}
+.editor-grid .case-actions{margin:9px 0 0}
+.editor-grid .case-detail{grid-row:3;padding:8px 0 10px;background:none;border-top:1px solid var(--editor-line);border-bottom:1px solid var(--editor-line)}
+.editor-grid .case-detail[open]{padding-bottom:19px}
+.editor-grid .breakdown{grid-template-columns:1fr;gap:10px}
+.editor-grid .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.editor-grid .flow span{border-radius:2px}
+.editor-grid .case-visual::after{content:attr(data-plate);position:absolute;z-index:0;top:12%;left:6%;color:#f7f3ee22;pointer-events:none;font:700 clamp(7rem,14vw,14rem)/1 var(--display);letter-spacing:-.1em}
+.editor-grid .case-visual canvas{z-index:1}
+.editor-grid .case .scene-fallback{z-index:1}
+.profile .profile-copy h2,.contact h2{font:700 clamp(3rem,5vw,6rem)/.88 var(--display);letter-spacing:-.092em}
+.profile .profile-copy h2 em,.contact h2 em{font:500 italic .89em/.9 var(--serif)}
+.toolbox>div{border-radius:2px}
+@media(max-width:1050px){.shell{width:calc(100% - 62px)}.hero .mast h1{font-size:clamp(3.3rem,9.15vw,7rem)}}
+@media(max-width:760px){
+ .shell{width:calc(100% - 34px)}.hero{padding-top:19px}.header .nav{min-height:57px}.issue-line{gap:6px;font-size:.52rem;letter-spacing:.11em;padding-bottom:11px}.issue-center{display:none!important}
+ .mast-matrix{grid-template-columns:1fr;gap:7px;margin-bottom:14px}.hero .mast h1{font-size:clamp(3.1rem,12.35vw,6rem);letter-spacing:-.095em;padding-bottom:3px}
+ .mast-note{max-width:32rem;padding-left:9px}.mast-note strong{margin-bottom:4px}.mast-note p{font-size:.86rem}.mast-links{margin-top:3px}
+ .hero-scene{height:clamp(300px,76vw,405px)}.hero-scene canvas{inset:0;width:100%;height:85%}.hero-scene .hero-fallback{inset:1% 0 11%}.plate-art{inset:2% 0 2%;width:100%;height:96%}
+ .hero-scene .scene-label{inset:18px 20px auto;font-size:.54rem}.plate-stamp{display:none}
+ .hero-scene .scene-object{left:15px;max-width:calc(100% - 129px);top:auto;bottom:15px;padding:5px 6px 5px 0;z-index:2}
+ .hero-scene .scene-object small{margin-bottom:4px;font-size:.51rem}.hero-scene .scene-object strong{font-size:clamp(1.22rem,5vw,1.85rem)}
+ .hero-scene .scene-object p{display:none}.hero-scene .orbit{right:15px;bottom:15px}.hero-scene .orbit button{width:34px}
+ .exhibit-index{grid-column:1/-1}.exhibit-index button{display:block;min-height:49px;font-size:.66rem;padding:4px}.exhibit-index button span{display:block;font-size:.55rem;margin-bottom:2px}.exhibit-link{grid-column:1/-1;min-height:35px;font-size:.57rem}
+ .section-head{padding:0 0 14px;align-items:start}.section-head h2{margin:7px 0}.editor-grid{grid-template-columns:1fr;row-gap:27px}
+ .editor-grid .case:nth-of-type(2),.editor-grid .case:nth-of-type(4){margin-top:0}.editor-grid .case-visual,.editor-grid .case:nth-of-type(even) .case-visual{height:clamp(240px,64vw,380px)}
+}
+@media(max-width:360px){.shell{width:calc(100% - 26px)}.hero .mast h1{font-size:2.94rem}.hero-scene .scene-object{max-width:calc(100% - 121px)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 <header class="header">
   <div class="shell nav">
-    <a href="#top" class="brand" aria-label="Sharath M B home"><span class="mark" aria-hidden="true">S</span><span>SHARATH M B <small>APPLIED AI &amp; DATA SCIENCE</small></span></a>
+    <a href="#top" class="brand" aria-label="Sharath M B home"><span class="mark" aria-hidden="true">S/M</span><span>SHARATH M B <small>APPLIED AI &amp; DATA SCIENCE</small></span></a>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#profile">Profile</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
   </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <main id="top">
   <section id="hero" class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><i></i> SHARATH M B / PORTFOLIO</p>
-      <h1 id="hero-title">AI that shows<br><em>its work.</em></h1>
-      <p class="lede">I build and evaluate applied AI systems: language models in Kannada, retrieval that follows connected facts, and checks that catch failures before release.</p>
-      <div class="hero-actions"><a class="primary" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a href="#resume" data-dialog="resume">View résumé <span aria-hidden="true">↗</span></a></div>
-      <p class="hero-byline"><span>B.E. AI &amp; DATA SCIENCE</span><span>VTU · CLASS OF 2027</span></p>
+    <div class="mast">
+      <div class="issue-line"><span>PORTFOLIO / APPLIED AI</span><span class="issue-center">SELECTED PROJECTS</span><span>KARNATAKA, INDIA</span></div>
+      <div class="mast-matrix">
+        <h1 id="hero-title">Sharath <em>M B</em></h1>
+        <div class="mast-note">
+          <strong>AI &amp; DATA SCIENCE · VTU 2027</strong>
+          <p>I build models and retrieval systems, then test how well they work.</p>
+          <div class="mast-links"><a href="#work">View work <span aria-hidden="true">↘</span></a><a href="#resume" data-dialog="resume">Résumé <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
     </div>
     <div class="exhibit" style="--accent:#f1d9d0">
       <figure class="scene hero-scene" data-model="guardrails">
-        <div class="scene-label"><span><b></b> THE PROJECT GALLERY</span><span id="exhibit-number">01 / 04</span></div>
+        <div class="scene-label"><span><b></b> INTERACTIVE MODEL GALLERY</span><span id="exhibit-number">01 / 04</span></div>
+        <svg class="plate-art" viewBox="0 0 750 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#eed2ce">
+          <circle cx="372" cy="230" r="150" stroke-opacity=".36"/>
+          <circle cx="372" cy="230" r="195" stroke-opacity=".42" stroke-dasharray="2 8"/>
+          <circle cx="372" cy="230" r="222" stroke-opacity=".19"/>
+          <path d="M0 230h750M372 0v460M129 38l482 385M610 37 130 423" stroke-opacity=".13"/>
+          <path d="M595 226v8m-223 215h9m-233-220v8m224-224h9" stroke-opacity=".72"/>
+          <path d="M72 390h76v-16m452-326h56v17m-34 324h49v-40" stroke-opacity=".34"/>
+          <path d="M79 102h14m-7-7v14m564 214h14m-7-7v14" stroke-opacity=".55"/>
+        </svg>
+        <div class="plate-stamp" aria-hidden="true"><span class="bars"></span> SYSTEM STUDIES / 001–004</div>
         <div class="hero-fallback" data-art="guardrails"><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg></div><div class="hero-fallback" data-art="kannada" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg></div><div class="hero-fallback" data-art="graphrag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg></div><div class="hero-fallback" data-art="n8n-rag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg></div>
         <canvas aria-hidden="true"></canvas>
-        <figcaption class="scene-foot"><div class="scene-object"><small>ON DISPLAY</small><strong id="featured-name" aria-live="polite">LLM Evaluation &amp; Guardrails</strong></div><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+        <figcaption class="scene-foot"><div class="scene-object"><small>FEATURED EXHIBIT</small><strong id="featured-name" aria-live="polite">LLM Evaluation &amp; Guardrails</strong><p id="featured-note">How a model response moves through evaluation and validation.</p></div><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
       </figure>
       <div class="exhibit-index" role="group" aria-label="Select a project model">
         <button type="button" style="--swatch:#f1d9d0" data-select="guardrails" aria-pressed="true"><span>01</span>Guardrails</button><button type="button" style="--swatch:#ffbfd2" data-select="kannada" aria-pressed="false"><span>02</span>Kannada Q&amp;A</button><button type="button" style="--swatch:#f7e4e5" data-select="graphrag" aria-pressed="false"><span>03</span>GraphRAG</button><button type="button" style="--swatch:#edc3cb" data-select="n8n-rag" aria-pressed="false"><span>04</span>n8n RAG</button>
       </div>
-      <a class="exhibit-link" id="featured-link" href="#guardrails">Go to this project <span aria-hidden="true">↗</span></a>
+      <a class="exhibit-link" id="featured-link" href="#guardrails">Case study <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   <section id="work" class="shell work" aria-labelledby="work-title">
     <span id="projects" aria-hidden="true"></span>
-    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Four systems.<br><em>Four problems.</em></h2></div><p>Rotate each model to explore the idea behind it. Open its case study for the actual architecture, stack and project scope.</p></div>
+    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four applied AI projects. Rotate the models, then open a case study for the architecture, tools and evaluation.</p></div>
 
+    <div class="editor-grid">
       <article class="case" data-scroll-reveal id="guardrails" style="--accent:#f1d9d0" aria-labelledby="guardrails-title">
         <div class="case-copy">
           <p class="eyebrow case-kicker"><span>01</span> MODEL RELIABILITY</p>
@@ -142,7 +249,7 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Ragas</li><li>DeepEval</li></ul>
           <div class="case-actions"><a href="#guardrails-detail" data-expand="guardrails">Read case study <span aria-hidden="true">↘</span></a></div>
         </div>
-        <figure class="scene case-visual" data-model="guardrails">
+        <figure class="scene case-visual" data-model="guardrails" data-plate="01">
           <div class="scene-label"><span><b></b> Guardrails / SYSTEM MODEL</span><span>01 / 04</span></div>
           <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg>
           <canvas aria-hidden="true"></canvas>
@@ -166,7 +273,7 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Unsloth</li><li>QLoRA</li></ul>
           <div class="case-actions"><a href="#kannada-detail" data-expand="kannada">Read case study <span aria-hidden="true">↘</span></a></div>
         </div>
-        <figure class="scene case-visual" data-model="kannada">
+        <figure class="scene case-visual" data-model="kannada" data-plate="02">
           <div class="scene-label"><span><b></b> Kannada Q&amp;A / SYSTEM MODEL</span><span>02 / 04</span></div>
           <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg>
           <canvas aria-hidden="true"></canvas>
@@ -190,7 +297,7 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>GraphRAG</li><li>Knowledge Graphs</li><li>Local LLMs</li><li>Agentic Workflows</li></ul>
           <div class="case-actions"><a href="#graphrag-detail" data-expand="graphrag">Read case study <span aria-hidden="true">↘</span></a></div>
         </div>
-        <figure class="scene case-visual" data-model="graphrag">
+        <figure class="scene case-visual" data-model="graphrag" data-plate="03">
           <div class="scene-label"><span><b></b> GraphRAG / SYSTEM MODEL</span><span>03 / 04</span></div>
           <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg>
           <canvas aria-hidden="true"></canvas>
@@ -214,7 +321,7 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
           <ul class="tags" aria-label="Technologies"><li>n8n</li><li>Python</li><li>Gemini API</li><li>ChromaDB</li><li>LangChain</li></ul>
           <div class="case-actions"><a href="#n8n-rag-detail" data-expand="n8n-rag">Read case study <span aria-hidden="true">↘</span></a><a href="https://github.com/sharathmb07/RAG-using-LLM-n8n-" class="sub-link">View code <span aria-hidden="true">↗</span></a></div>
         </div>
-        <figure class="scene case-visual" data-model="n8n-rag">
+        <figure class="scene case-visual" data-model="n8n-rag" data-plate="04">
           <div class="scene-label"><span><b></b> n8n RAG / SYSTEM MODEL</span><span>04 / 04</span></div>
           <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg>
           <canvas aria-hidden="true"></canvas>
@@ -230,10 +337,11 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
           </div>
         </details>
       </article>
+    </div>
   </section>
   <section id="profile" class="profile" aria-labelledby="profile-title">
     <div class="shell profile-grid">
-      <div class="profile-copy" data-scroll-reveal id="about"><p class="eyebrow">02 / PROFILE</p><h2 id="profile-title">Built to be<br><em>understood.</em></h2><p>I'm Sharath, a final-year B.E. Artificial Intelligence and Data Science student at Government Engineering College, Nargund (VTU). I’m interested in applied AI, generative AI and ML engineering roles where I can work on real systems and measure how well they work.</p><a class="text-link" href="#resume" data-dialog="resume">Read the résumé <span aria-hidden="true">↗</span></a></div>
+      <div class="profile-copy" data-scroll-reveal id="about"><p class="eyebrow">02 / PROFILE</p><h2 id="profile-title">A little<br><em>about me.</em></h2><p>I'm Sharath, a final-year B.E. Artificial Intelligence and Data Science student at Government Engineering College, Nargund (VTU). I’m interested in applied AI, generative AI and ML engineering roles where I can work on real systems and measure how well they work.</p><a class="text-link" href="#resume" data-dialog="resume">Read the résumé <span aria-hidden="true">↗</span></a></div>
       <div class="toolbox" data-scroll-reveal id="skills">
         <div><span>01 / BUILD</span><strong>Python, FastAPI, SQL</strong><p>APIs, data processing, typed validation and automation.</p></div>
         <div><span>02 / TRAIN &amp; RETRIEVE</span><strong>PyTorch, QLoRA, GraphRAG</strong><p>Hugging Face, Unsloth, embeddings and knowledge graphs.</p></div>
@@ -247,7 +355,7 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
   <footer id="contact" class="contact">
     <div class="shell">
       <p class="eyebrow">03 / CONTACT</p>
-      <h2>Let’s get<br><em>to work.</em></h2>
+      <h2>Let’s <em>talk.</em></h2>
       <p>Open to applied AI, machine learning and generative AI opportunities.</p>
       <div class="contact-links" data-scroll-reveal><a class="primary" href="mailto:smb81980@gmail.com">Email me <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/sharathmb07">GitHub <span aria-hidden="true">↗</span></a><button class="ask" type="button" data-dialog="assistant">Ask about my work <span aria-hidden="true">↗</span></button></div>
       <div class="footerline"><span>SHARATH M B · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></div>
@@ -288,6 +396,13 @@ body{background:linear-gradient(180deg,var(--offwhite) 0%,#faf6f2 22%,var(--offw
     exhibit.style.setProperty('--accent',p.color);
     document.getElementById('exhibit-number').textContent=String(index+1).padStart(2,'0')+' / 04';
     document.getElementById('featured-name').textContent=p.title;
+    const notes={
+      guardrails:'How a model response moves through evaluation and validation.',
+      kannada:'Training layers and the path from Kannada examples to policy answers.',
+      graphrag:'The connections an agent follows to find related facts.',
+      'n8n-rag':'How a document moves from ingestion to a checked answer.'
+    };
+    document.getElementById('featured-note').textContent=notes[p.id];
     document.getElementById('featured-link').href='#'+p.id;
     stage.dispatchEvent(new Event('modelchange'));
   }));
@@ -424,19 +539,27 @@ function buildModels(T) {
   }
   function architecture(accent) {
     const g=new T.Group();
-    mesh(g,new T.CylinderGeometry(3.02,3.12,.19,12),baseMat,0,-1.16,0);
-    mesh(g,new T.CylinderGeometry(2.89,3.03,.29,12),sideMat,0,-.93,0);
-    mesh(g,new T.CylinderGeometry(2.58,2.88,.12,12),baseMat,0,-.72,0);
-    mesh(g,new T.CylinderGeometry(2.45,2.55,.08,48),recess,0,-.636,0);
-    ring(g,deco,2.89,.021,-1.02);
-    ring(g,accent,2.46,.021,-.59);
-    ring(g,silver,2.21,.012,-.585);
-    ring(g,deco,1.9,.012,-.584);
-    ring(g,deco,1.43,.012,-.584);
-    for(let n=0;n<24;n++){
-      const theta=n*Math.PI/12, r1=n%3===0?2.29:2.35;
-      rod(g,n%3?deco:accent,[Math.cos(theta)*r1,-.578,Math.sin(theta)*r1],[Math.cos(theta)*2.44,-.578,Math.sin(theta)*2.44],.016);
+    const floorShape=new T.Shape();
+    const vertices=[[-2.48,-1.88],[-2.18,-2.18],[2.18,-2.18],[2.48,-1.88],[2.48,1.88],[2.18,2.18],[-2.18,2.18],[-2.48,1.88]];
+    vertices.forEach(([x,y],i)=>i?floorShape.lineTo(x,y):floorShape.moveTo(x,y));
+    floorShape.closePath();
+    const slabGeo=new T.ExtrudeGeometry(floorShape,{depth:.21,bevelEnabled:true,bevelThickness:.055,bevelSize:.05,bevelSegments:2,steps:1});
+    const slab=mesh(g,slabGeo,[sideMat,baseMat],0,-.86,0);
+    slab.rotation.x=-Math.PI/2;
+    const edgePath=vertices.map(([x,z])=>[x,-.577,z]);
+    line(g,lineMat(0xffd6d4,.78),edgePath,true);
+    const ink=lineMat(0xf7e4e5,.29);
+    for (let i=-5;i<=5;i++){
+      const q=i*.38;
+      line(g,ink,[[q,-.576,-1.83],[q,-.576,1.83]]);
+      line(g,ink,[[-2.19,-.576,q],[2.19,-.576,q]]);
     }
+    for (let i=-5;i<=5;i++){
+      const x=i*.33;
+      rod(g,i%5===0?accent:deco,[x,-.575,2.08],[x,-.575,2.18],.012);
+    }
+    const under=box(g,baseMat,3.45,.17,2.84,0,-1.03,0);
+    edge(g,under.geometry,lineMat(0xa15e72,.54),0,-1.03,0);
     return g;
   }
   function makeScene(key) {
@@ -448,12 +571,11 @@ function buildModels(T) {
     const fill=new T.DirectionalLight(0xe5b0c0,.7);fill.position.set(-4,3,-2);
     scene.add(hemisphere,keyLight,rim,fill);
     const grid=new T.GridHelper(20,26,cfg.color,0x9b637a);
-    grid.material.transparent=true;grid.material.opacity=.2;grid.position.y=-1.28;scene.add(grid);
+    grid.material.transparent=true;grid.material.opacity=.085;grid.position.y=-1.28;scene.add(grid);
     const guides=new T.Group();scene.add(guides);
     for(let i=0;i<4;i++){
       const a=Math.PI/2*i+.22;
-      ring(guides,deco,3.42,.011,-1.266,1.28).rotation.z=a;
-      ring(guides,accent,3.64,.011,-1.265,.29).rotation.z=a+1;
+      ring(guides,deco,3.38,.007,-1.266,.95).rotation.z=a;
     }
     const particles=new Float32Array(210);
     for(let i=0;i<70;i++){
@@ -573,8 +695,8 @@ function buildModels(T) {
       if(renderer.domElement.width!==pw||renderer.domElement.height!==ph)renderer.setSize(pw,ph,false);
       v.camera.aspect=w/h;
       const dist=Math.max(9.7,10.5/v.camera.aspect);
-      v.camera.position.set(.2,dist*.49,dist);
-      v.camera.lookAt(0,.22,0);v.camera.updateProjectionMatrix();
+      v.camera.position.set(.35,dist*.38,dist);
+      v.camera.lookAt(0,.42,0);v.camera.updateProjectionMatrix();
       renderer.render(item.scene,v.camera);
       v.context.clearRect(0,0,pw,ph);
       v.context.drawImage(renderer.domElement,0,0,pw,ph);
