@@ -199,25 +199,103 @@
 .appearance button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #33234527;color:#14101d}
 @media(max-height:630px){.lock{padding-top:calc(var(--safe-top) + 7px)}.lock-clock{gap:5px}.lock-clock time{font-size:clamp(3.7rem,16vh,6rem)}.lock-shortcuts{grid-template-columns:40px 1fr 40px}.lock-action{width:40px;min-height:40px}}
 @media(max-width:600px) and (orientation:portrait){.island{top:max(9px,calc(env(safe-area-inset-top) + 3px))}}
+
+/* Wallpaper composition and system chrome, matched to the supplied iPhone screens. */
+.screen{container-type:size;--photo-size:max(124cqw,58cqh);--photo-top:25.5cqh;--photo:url('/assets/sharath-lockscreen.webp');--hair:polygon(23.6% 100%,23.2% 35%,23.5% 28%,24.1% 25%,23.3% 22%,24.1% 19%,24.7% 16%,27% 14%,28% 12.7%,30% 10.5%,32.7% 9.8%,34.5% 7.3%,36% 6.8%,38.5% 6.1%,40.6% 6.4%,42.5% 6.05%,44.8% 6.7%,46.4% 5.7%,48% 6.8%,49.1% 5.5%,51.1% 6.6%,53.5% 6.5%,55.4% 7.5%,57.8% 7.1%,60% 8.5%,63.5% 9.4%,66.4% 10.7%,68% 12.8%,69.7% 13.4%,71.4% 15.9%,72.5% 19.1%,73.1% 23.5%,74.1% 26.7%,74.4% 30.1%,73.8% 35%,75% 100%)}
+body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
+.device{background:linear-gradient(145deg,#88837a,#322f2a 20%,#100f0d 80%,#68645e);box-shadow:0 0 0 1px #91887b,0 0 0 3px #403a336b,0 23px 65px #000a,inset 0 1px 2px #fff5}
+.wallpaper,.lock-wall{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#6a685d 0%,#716e61 35%,#61473f 82%,#554038)}
+.wallpaper::before,.lock-wall::before{content:"";position:absolute;inset:-14%;transform:none;border-radius:0;background:var(--photo) center bottom/cover no-repeat;filter:blur(45px) brightness(.66) saturate(.66);opacity:.48}
+.wallpaper::after,.lock-wall::after{content:"";position:absolute;inset:0;transform:none;border-radius:0;pointer-events:none;opacity:1;background:linear-gradient(180deg,#1918154d 0%,transparent 36%,transparent 61%,#17131042)}
+.wallpaper .portrait,.lock-wall .portrait,.portrait-depth{position:absolute;display:block;inset:auto;top:var(--photo-top);left:50%;translate:-50% 0;width:var(--photo-size);height:var(--photo-size);object-fit:contain;pointer-events:none;user-select:none}
+.wallpaper .portrait,.lock-wall .portrait{z-index:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent)}
+.wallpaper .portrait{filter:brightness(.83) saturate(.87)}
+.wallpaper::after{background:linear-gradient(180deg,#1918155c,transparent 24%,#17141012 48%,#19141038)}
+.lock-wall{z-index:0}
+.lock{isolation:isolate;background:#666358;padding:0}
+.lock::after{display:none}
+.portrait-depth{z-index:2;background:var(--photo) center/100% 100% no-repeat;clip-path:var(--hair);-webkit-mask-image:linear-gradient(#000 0 28%,transparent 44%);mask-image:linear-gradient(#000 0 28%,transparent 44%)}
+.lock-clock{position:absolute;z-index:1;top:max(calc(var(--safe-top) + 8px),11.2cqh);width:100%;display:grid;justify-items:center;gap:1cqh;text-shadow:none}
+.lock-clock span{color:#fffdf7;font-family:var(--system-font);font-weight:720;font-size:clamp(15px,5.25cqw,25px);letter-spacing:-.034em;line-height:1.16;text-shadow:0 1px 5px #0003}
+.lock-clock time{background:none;filter:none;padding:0;display:block;width:79cqw;height:27.3cqh;max-height:60cqw;font-size:0}
+.lock-clock svg{display:block;width:100%;height:100%;overflow:visible}
+.clock-edge{stroke:url(#clock-edge);stroke-width:15.2}
+.clock-face{stroke:url(#clock-glass);stroke-width:14}
+.lock-shortcuts{position:absolute;z-index:3;bottom:max(calc(env(safe-area-inset-bottom) + 19px),6.5cqh);width:76cqw;max-width:none;grid-template-columns:clamp(42px,14.9cqw,63px) 1fr clamp(42px,14.9cqw,63px);gap:6px}
+.lock-action{width:100%;min-height:0;height:auto;border:1px solid #ffffff30;background:#171613d9;box-shadow:inset 0 1px 0 #fff2}
+.lock-action svg{width:46%;height:46%}
+.lock-action:hover,.lock-action:focus-visible{background:#35312cdd}
+.lock-shortcuts .unlock{min-height:44px;align-self:end;font-size:clamp(10px,2.9cqw,13px);font-weight:630;opacity:.93}
+.lock-shortcuts .unlock span{display:none}
+.home-indicator{width:38cqw;min-height:22px;bottom:max(0px,calc(env(safe-area-inset-bottom) - 10px))}
+.home-indicator span{width:35.5cqw;max-width:150px;height:4.5px;opacity:.98}
+.status{padding-inline:6cqw;font-size:clamp(11px,3.75cqw,16px);font-weight:720;letter-spacing:-.035em}
+.device[data-state="lock"] .status time{display:none}
+.lock-status{display:none}
+.device[data-state="lock"] .lock-status{display:block}
+.status-right svg{width:clamp(44px,17cqw,67px);height:auto}
+.home{--widget-gap:5.4cqw;padding: max(calc(var(--safe-top) + 5px),7.8cqh) 0 max(calc(env(safe-area-inset-bottom) + 10px),2.8cqh);gap:clamp(10px,2.15cqh,23px)}
+.home-widgets{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--widget-gap);margin-inline:7cqw}
+.widget-cell{min-width:0;display:grid;justify-items:stretch;gap:5px;text-align:center}
+.widget-label{font-size:clamp(10px,3.05cqw,15px);font-weight:630;line-height:1.18;text-shadow:0 1px 4px #000a}
+.home-widgets .widget{aspect-ratio:1;min-height:0;height:auto;align-content:start;text-align:left;border-radius:23%;padding:3.65cqw 3.8cqw;border:1px solid #ffffff2b;box-shadow:inset 0 1px 0 #ffffff27;overflow:hidden;gap:.8cqw}
+.widget-notes{background:linear-gradient(#ffc800 0 27%,#222222 27% 100%);color:#fff}
+.widget-notes span,.widget-gallery span{font:700 clamp(11px,3.65cqw,17px)/1.1 var(--system-font);letter-spacing:-.025em;color:#fff;text-shadow:0 1px 3px #0003}
+.widget-notes span{display:flex;align-items:center;gap:2.1cqw}
+.widget-notes span svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7}
+.widget-notes strong{margin-top:5.4cqw;font-size:clamp(10px,3.35cqw,15px);letter-spacing:-.015em}
+.widget-notes small{color:#d2d2d2;font-size:clamp(9px,2.8cqw,13px)}
+.widget-notes small:last-child{margin-top:auto;color:#a5a5a5}
+.widget-gallery{background:linear-gradient(150deg,#171629,#222d49);color:white}
+.widget-gallery svg{width:81%;height:64%;top:27%;right:-8%;opacity:.65}
+.home-widgets .widget-gallery strong{font:500 clamp(21px,10cqw,44px)/.98 var(--system-font);margin:0;letter-spacing:-.07em}
+.widget-gallery small{margin-top:4.9cqw;font-size:clamp(9px,2.85cqw,13px);font-weight:650}
+.app-grid{margin-inline:5.5cqw;column-gap:0;row-gap:clamp(10px,2.15cqh,22px)}
+.tile,.dock .tile{width:clamp(35px,15.4cqw,68px);filter:none}
+.tile::before{background:radial-gradient(ellipse at 36% -8%,#ffffff61,transparent 57%),radial-gradient(ellipse at 82% 111%,#00023a40,transparent 62%)}
+.tile::after{border-color:#ffffff65}
+.icon .tile svg{width:74%;height:74%}
+.icon-name{font-size:clamp(10px,3.1cqw,15px);font-weight:600;letter-spacing:-.016em;text-shadow:0 1px 4px #000b}
+.icon{gap:5px}
+.icon-notes .tile{background:linear-gradient(180deg,#ffdb4b 0 27%,#fffefb 27% 100%)}
+.icon-notes .tile::before{z-index:0;inset:29% 13% 19%;opacity:1;background:linear-gradient(#b3b1ac,#b3b1ac) center 47%/100% 1px no-repeat,linear-gradient(#b3b1ac,#b3b1ac) center 97%/100% 1px no-repeat,repeating-linear-gradient(90deg,#b7aa82 0 1px,transparent 1px 4px) top center/100% 1px no-repeat}
+.icon-guardrails .tile{--hi:#68f66d;--lo:#14b63b}
+.icon-kannada .tile{--hi:#ffb252;--lo:#f65d2d}
+.icon-graphrag .tile{--hi:#38d4ff;--lo:#075de9}
+.icon-n8n-rag .tile{--hi:#ff8299;--lo:#d52361}
+.icon-gallery .tile{--hi:#8486ff;--lo:#4934cc}
+.icon-mail .tile{--hi:#62f468;--lo:#13b93b}
+.icon-mail .tile svg path{stroke:#28a949}
+.icon-linkedin .tile{--hi:#48c8fa;--lo:#0865a7}
+.icon-resume .tile{--hi:#fff;--lo:#dedfe4}
+.icon-lock .tile{--hi:#d9dadd;--lo:#68696e}
+.home-end{gap:clamp(8px,1.6cqh,19px);width:100%;flex-shrink:0}
+.home-search{display:flex;align-items:center;justify-content:center;gap:.34em;min-height:31px;padding:0 .75em;border:1px solid #fff2;border-radius:30px;background:#25241ed0;color:#f6f4ef;font-size:clamp(10px,3.2cqw,14px);font-weight:630;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.home-search svg{width:.88em;height:.88em;fill:none;stroke:currentColor;stroke-width:1.8}
+.dock{width:94cqw;border-radius:clamp(24px,8cqw,43px);padding:clamp(8px,4.4cqw,19px) clamp(4px,2.25cqw,10px);background:#1e1c17d7;border:1px solid #ffffff21;box-shadow:0 1px 2px #0002;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%)}
+.portfolio-search{width:100%;margin:0 0 12px;padding:11px;border-radius:10px;border:1px solid #827e9040;font:inherit;background:#fff;color:#161320}
+@media(max-height:660px){.home{gap:clamp(4px,1.4cqh,12px)}.home-widgets .widget{aspect-ratio:auto;height:min(19.4cqh,40cqw);border-radius:19px;padding:2.6cqw 3cqw}.widget-notes strong{margin-top:2.9cqw}.widget-gallery small{margin-top:1.9cqw}.dock{padding-block:7px}.app-grid{row-gap:clamp(4px,1.25cqh,12px)}.tile,.dock .tile{width:min(14cqw,9.7cqh)}.home-end{gap:5px}.home-search{min-height:25px}}
+@media(max-width:600px) and (orientation:portrait){.island{display:none}.home{padding-top:max(calc(env(safe-area-inset-top) + 45px),7.8cqh)}}
+@media(max-height:430px){.home-widgets .widget{height:17cqh}.widget-notes small:last-child,.widget-gallery small{display:none}.home-search{min-height:21px}.home{gap:4px}.app-grid{row-gap:4px}}
 </style>
 </head>
 <body>
 <main class="device" id="device" data-state="home" aria-label="Sharath M B’s iPhone portfolio">
   <i class="side side-a" aria-hidden="true"></i><i class="side side-b" aria-hidden="true"></i>
   <div class="screen" id="screen">
-    <div class="wallpaper" aria-hidden="true"></div>
-    <header class="status" aria-hidden="true"><time data-time>--:--</time><span class="island"><i></i></span><span class="status-right"><svg viewBox="0 0 65 18" width="56" height="16" fill="currentColor"><rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/><rect x="11" y="5" width="3" height="11" rx="1"/><rect x="16" y="2" width="3" height="14" rx="1"/><path d="M23 6a10 10 0 0 1 15 0l-1.5 1.5a8 8 0 0 0-12 0Zm2.8 3a6.2 6.2 0 0 1 9.4 0l-1.6 1.5a4 4 0 0 0-6.2 0Zm2.6 3a2.6 2.6 0 0 1 4.3 0l-2.1 2.6Z"/><rect x="43" y="4" width="17" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="6" width="13" height="6" rx="1"/><path d="M62 7h1v4h-1z"/></svg></span></header>
+    <div class="wallpaper" aria-hidden="true"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="" width="940" height="940" draggable="false"></div>
+    <header class="status" aria-hidden="true"><time data-time>--:--</time><span class="lock-status">Portfolio</span><span class="island"><i></i></span><span class="status-right"><svg viewBox="0 0 65 18" width="56" height="16" fill="currentColor"><rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/><rect x="11" y="5" width="3" height="11" rx="1"/><rect x="16" y="2" width="3" height="14" rx="1"/><path d="M23 6a10 10 0 0 1 15 0l-1.5 1.5a8 8 0 0 0-12 0Zm2.8 3a6.2 6.2 0 0 1 9.4 0l-1.6 1.5a4 4 0 0 0-6.2 0Zm2.6 3a2.6 2.6 0 0 1 4.3 0l-2.1 2.6Z"/><rect x="43" y="4" width="17" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="6" width="13" height="6" rx="1"/><path d="M62 7h1v4h-1z"/></svg></span></header>
     <section class="home layer" id="home" aria-label="Home screen">
       <div class="home-widgets">
-        <a href="#notes" class="widget widget-notes" data-app="notes"><span><i></i> NOTES</span><strong>Hi, I’m Sharath.</strong><small>I build and test AI systems. Here’s what I’ve worked on.</small></a>
-        <a href="#gallery" class="widget widget-gallery" data-app="gallery"><span>OBJECTS IN 3D</span><svg viewBox="0 0 144 90" fill="none" aria-hidden="true"><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(-22 76 49)" stroke="#85bbff"/><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(30 76 49)" stroke="#c1bdff"/><path d="M76 16 100 48 76 79 52 48zM76 16v63M52 48l24 12 24-12-24-13z" stroke="#e2efff" stroke-width="1.15"/><circle cx="100" cy="48" r="3" fill="#e2efff"/><circle cx="52" cy="48" r="2" fill="#c8b7ff"/></svg><strong>4 models</strong></a>
+        <div class="widget-cell"><a href="#notes" class="widget widget-notes" data-app="notes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg>Notes</span><strong>About me</strong><small>Hi, I’m Sharath.</small><small>AI &amp; Data Science</small></a><span class="widget-label" aria-hidden="true">Notes</span></div>
+        <div class="widget-cell"><a href="#gallery" class="widget widget-gallery" data-app="gallery"><span>Gallery</span><svg viewBox="0 0 144 90" fill="none" aria-hidden="true"><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(-22 76 49)" stroke="#85bbff"/><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(30 76 49)" stroke="#c1bdff"/><path d="M76 16 100 48 76 79 52 48zM76 16v63M52 48l24 12 24-12-24-13z" stroke="#e2efff" stroke-width="1.15"/><circle cx="100" cy="48" r="3" fill="#e2efff"/><circle cx="52" cy="48" r="2" fill="#c8b7ff"/></svg><strong>4</strong><small>Interactive models</small></a><span class="widget-label" aria-hidden="true">3D Gallery</span></div>
       </div>
       <div class="app-grid" aria-label="Portfolio apps">
         <a class="icon icon-notes" data-app="notes" href="#notes"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="icon-name">Notes</span></a><a class="icon icon-guardrails" data-app="guardrails" href="#guardrails"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5 38 12v11c0 8-4.7 13.3-14 18.2C14.7 36.3 10 31 10 23V12z" fill="#ffffff23" stroke="#ebfff4" stroke-width="2"/><path d="m16.8 23.5 4.9 4.9 10-10.7" fill="none" stroke="#ebfff4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Guardrails</span></a><a class="icon icon-kannada" data-app="kannada" href="#kannada"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 39h29" stroke="#fff4dc" stroke-opacity=".75" stroke-width="1.55" stroke-linecap="round"/><path d="M316 -12Q228 -12 170.5 10.0Q113 32 85.5 67.5Q58 103 58 146Q58 182 69.0 207.5Q80 233 107 257L36 256V358H245Q264 366 275.5 377.5Q287 389 287 403Q287 415 280 426H35V552H336Q390 552 412.0 556.0Q434 560 444 567Q458 575 462.0 586.0Q466 597 466 613Q466 641 452.0 667.0Q438 693 412 723L523 788Q571 728 588.5 682.0Q606 636 606 586Q606 563 597.5 531.5Q589 500 563 475Q538 453 503.0 441.0Q468 429 408 427Q415 413 415 402Q415 376 402 358H601V256L530 257Q583 216 583 148Q583 105 556.0 68.5Q529 32 470.5 10.0Q412 -12 316 -12ZM320 112Q384 112 411.0 135.5Q438 159 438 191Q438 227 408.5 249.0Q379 271 320 271Q260 271 231.5 248.5Q203 226 203 191Q203 156 232.0 134.0Q261 112 320 112Z" transform="translate(14.786 33.655) scale(0.02875 -0.02875)" fill="#fff8e8"/><circle cx="36" cy="10.7" r="1.4" fill="#fff4db"/></svg></span><span class="icon-name">Kannada</span></a><a class="icon icon-graphrag" data-app="graphrag" href="#graphrag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14" stroke="#f4e9ff" stroke-width="1.8" fill="none"/><g fill="#f6efff"><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.5"/><circle cx="23" cy="24" r="3"/><circle cx="36" cy="18" r="2.4"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.5"/><circle cx="10" cy="28" r="2.1"/></g></svg></span><span class="icon-name">GraphRAG</span></a>
         <a class="icon icon-n8n-rag" data-app="n8n-rag" href="#n8n-rag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff1f6" stroke="#fff3fa" stroke-width="1.8" stroke-linecap="round"><path d="M15 24h7c7 0 3-10.5 10-10.5m-10 10.5c7 0 3 10.5 10 10.5" fill="none"/><rect x="7" y="20" width="9" height="8" rx="3"/><rect x="31" y="9.5" width="9" height="8" rx="3"/><rect x="31" y="30.5" width="9" height="8" rx="3"/></g></svg></span><span class="icon-name">n8n RAG</span></a><a class="icon icon-gallery" data-app="gallery" href="#gallery"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 14 8v16l-14 8-14-8V16z" fill="#fff5" stroke="#f3f9ff" stroke-width="1.8"/><path d="m10 16 14 8 14-8M24 24v16m7-20v7" stroke="#f3f9ff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></span><span class="icon-name">3D Gallery</span></a><a class="icon icon-resume" data-app="resume" href="#resume"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h14l8 8v26H12V9a2 2 0 0 1 2-2z" fill="#fffefc"/><path d="M28 7v9h8" fill="#9cb6de"/><path d="M17 22h13m-13 5h13m-13 5h10" stroke="#4c6285" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="icon-name">Résumé</span></a><a class="icon icon-links" data-app="links" href="#links"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff5ec" stroke-width="2.6" stroke-linecap="round"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></g></svg></span><span class="icon-name">Links</span></a>
       </div>
       <div class="home-end">
-        <div class="page-indicator" aria-hidden="true"><span></span></div>
+        <a class="home-search" data-app="search" href="#search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg> Search</a>
         <div class="dock" aria-label="Contact dock">
           <a class="icon icon-mail" href="mailto:smb81980@gmail.com" aria-label="Email Sharath" title="Email Sharath"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="13" width="32" height="22" rx="4" fill="#fff"/><path d="m9.5 15 14.5 11 14.5-11" fill="none" stroke="#257bec" stroke-width="1.9" stroke-linejoin="round"/></svg></span></a><a class="icon icon-github" href="https://github.com/sharathmb07" aria-label="GitHub profile" title="GitHub profile" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(8 8) scale(1.333)"><path fill="#fff" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54l-.01-2.1c-3.13.68-3.79-1.32-3.79-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.15-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.73 10.73 0 0 1 5.62 0c2.15-1.46 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.79 1.15 3.02 0 4.33-2.63 5.29-5.14 5.57.4.35.76 1.03.76 2.07v3.13c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></g></svg></span></a><a class="icon icon-linkedin" href="https://www.linkedin.com/in/sharathmb07" aria-label="LinkedIn profile" title="LinkedIn profile" target="_blank" rel="noopener noreferrer"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="15" r="2.6" fill="#fff"/><path d="M15 21v15m9-15v15m0-9c0-8 12-9 12 1v8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></span></a>
           <button type="button" class="icon icon-lock" id="lock-again" aria-label="Return to lock screen"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="22" width="22" height="17" rx="4" fill="#fff"/><path d="M17 22v-6a7 7 0 1 1 14 0v6" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M24 28v5" stroke="#514d63" stroke-width="2.1" stroke-linecap="round"/></svg></span></button>
@@ -244,9 +322,9 @@
       </div>
     </section>
     <section class="lock layer" id="lock-screen" aria-label="Lock screen" inert>
-      <img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false">
-      <div class="lock-clock"><span data-date>Portfolio</span><time data-time>--:--</time></div>
-      <div class="notification"><div class="notification-app"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>PORTFOLIO</span></div><strong>Sharath M B</strong><p>Applied AI &amp; Data Science · 4 projects</p></div>
+      <div class="lock-wall"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
+      <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
+      <div class="portrait-depth" aria-hidden="true"></div>
       <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
     </section>
     <button id="home-indicator" class="home-indicator" type="button" aria-label="Go to home screen"><span></span></button>
@@ -287,12 +365,52 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let gesture=null,lastLauncher=null,current=null,lastModel='guardrails',shallowGallery=false;
   const timeFmt=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'});
-  const dateFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'});
+  const dateFmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',month:'short',day:'numeric'});
   const timeFor=now=>timeFmt.formatToParts(now).filter(p=>p.type==='hour'||p.type==='minute'||p.type==='literal'&&p.value.includes(':')).map(p=>p.value).join('');
+  // Tall rounded display numerals, drawn as vectors so no system font is redistributed.
+  const digitShape={
+    0:'M29 9C15 9 8 19 8 35V113C8 130 15 139 29 139S50 130 50 113V35C50 19 43 9 29 9Z',
+    1:'M9 25 27 9V139',
+    2:'M8 44V34C8 18 17 9 29 9c13 0 21 9 21 24 0 17-8 33-16 48L8 139h42',
+    3:'M9 25C13 14 20 9 29 9c12 0 21 9 21 27v10c0 15-9 26-21 26h-6 6c13 0 22 9 22 25v16c0 17-9 26-22 26-10 0-18-5-22-14',
+    4:'M40 139V9L7 94h46',
+    5:'M50 9H11L8 72c7-6 14-9 22-9 13 0 20 11 20 28v23c0 17-9 25-22 25-10 0-17-5-21-14',
+    6:'M49 20C44 12 38 9 29 9 15 9 8 19 8 37v77c0 16 8 25 21 25s21-9 21-25V92c0-15-8-25-20-25S8 77 8 92',
+    7:'M6 9H51L18 139',
+    8:'M29 73C16 73 9 64 9 48V34C9 18 16 9 29 9s20 9 20 25v14c0 16-7 25-20 25s-21 10-21 26v14c0 17 7 26 21 26s21-9 21-26V99c0-16-7-26-21-26Z',
+    9:'M9 127c5 8 11 12 20 12 14 0 21-10 21-28V35C50 18 42 9 29 9S8 18 8 35v21c0 15 8 25 20 25S50 71 50 56'
+  };
+  const lockTime=document.querySelector('[data-lock-time]');
+  const clockDigits=document.querySelector('[data-clock-digits]');
+  const svgNS='http://www.w3.org/2000/svg';
+  let priorClock='';
+  function drawClock(display,now){
+    if(display===priorClock)return;
+    priorClock=display;
+    lockTime.dateTime=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    lockTime.setAttribute('aria-label',display);
+    const glyphs=display.split('').filter(x=>x===':'||Object.hasOwn(digitShape,x));
+    if(!glyphs.length)return;
+    let dx=0;
+    const paths=[];
+    for(const ch of glyphs){
+      const d=ch===':'?'M11 42h.01 M11 101h.01':digitShape[ch];
+      for(const cls of ['clock-edge','clock-face']){
+        const path=document.createElementNS(svgNS,'path');
+        path.setAttribute('class',cls);path.setAttribute('d',d);path.setAttribute('transform','translate('+dx+' 0)');
+        paths.push(path);
+      }
+      dx+=ch===':'?28:ch==='1'?42:63;
+    }
+    lockTime.querySelector('svg').setAttribute('viewBox','0 0 '+(dx-3)+' 148');
+    lockTime.style.width=(glyphs.length===4?'79':'87')+'cqw';
+    clockDigits.replaceChildren(...paths);
+  }
   const drawTime=()=>{
     const now=new Date();
     document.querySelectorAll('[data-time]').forEach(x=>x.textContent=timeFor(now));
-    document.querySelector('[data-date]').textContent=dateFmt.format(now);
+    drawClock(now.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hourCycle:'h12',numberingSystem:'latn'}).match(/[0-9]+:[0-9]+/)?.[0]||timeFor(now),now);
+    document.querySelector('[data-date]').textContent=dateFmt.format(now).replace(',','');
   };
   drawTime();setInterval(drawTime,15000);
   const textEl=(tag,s,c)=>{const el=document.createElement(tag);el.textContent=s;if(c)el.className=c;return el;};
@@ -335,7 +453,7 @@
   document.querySelectorAll('[data-model-choice]').forEach(el=>el.addEventListener('click',()=>activateModel(el.dataset.modelChoice)));
   function openApp(id,origin,keyboard=false,writeHash=true,subModel=null){
     const project=projects.get(id);
-    if(!project&&!['notes','links','resume','gallery'].includes(id))return false;
+    if(!project&&!['notes','links','resume','gallery','search'].includes(id))return false;
     if(origin&&home.contains(origin)){
       lastLauncher=origin;
       const r=origin.getBoundingClientRect(), box=phone.getBoundingClientRect();
@@ -371,6 +489,33 @@
       heading('Selected projects');list(data.projects.map(p=>p.name+': '+p.summary),'app-list');
       heading('Skills');para('Python, SQL, PyTorch, Hugging Face, FastAPI, QLoRA, GraphRAG, Ragas, DeepEval, Docker and GitHub Actions.');
       heading('Contact');platformLinks.forEach(l=>link(l.name,l.href,l.note));
+    }else if(id==='search'){
+      name.textContent='Search';tag('Portfolio');
+      const input=textEl('input','','portfolio-search');
+      input.type='search';input.placeholder='Projects, tools, or apps';input.setAttribute('aria-label','Search portfolio');input.autocomplete='off';
+      const results=textEl('div');results.setAttribute('role','region');results.setAttribute('aria-label','Search results');
+      const catalog=[
+        {id:'notes',name:'Notes',terms:['about','education','skills','sharath']},
+        ...data.projects,
+        {id:'gallery',name:'3D Gallery',terms:['3d','models']},
+        {id:'resume',name:'Résumé',terms:['resume','cv','education','skills']},
+        {id:'links',name:'Links',terms:['github','linkedin','email','contact','appearance']}
+      ];
+      function filterSearch(){
+        const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const hits=catalog.filter(entry=>words.every(word=>[entry.name,...(entry.terms||[]),...(entry.tech_stack||[])].join(' ').toLowerCase().includes(word)));
+        const links=hits.map(entry=>{
+          const a=textEl('a',entry.name+' ›','app-link');
+          a.href='#'+entry.id;
+          a.addEventListener('click',event=>{
+            if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+            if(openApp(entry.id,null,event.detail===0))event.preventDefault();
+          });
+          return a;
+        });
+        results.replaceChildren(...(links.length?links:[textEl('p','No matches. Try a project name or a tool.','help')]));
+      }
+      input.addEventListener('input',filterSearch);filterSearch();copy.append(input,results);
     }else if(id==='links'){
       name.textContent='Find me';tag('Links');para('My code, professional profile, and email.','lead');
       platformLinks.forEach(l=>link(l.name,l.href,l.note));
