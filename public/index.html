@@ -189,6 +189,120 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
  .editor-grid .case:nth-of-type(2),.editor-grid .case:nth-of-type(4){margin-top:0}.editor-grid .case-visual,.editor-grid .case:nth-of-type(even) .case-visual{height:clamp(240px,64vw,380px)}
 }
 @media(max-width:360px){.shell{width:calc(100% - 26px)}.hero .mast h1{font-size:2.94rem}.hero-scene .scene-object{max-width:calc(100% - 121px)}}
+
+/* Interactive portfolio workspace */
+.workspace{padding:21px 0 clamp(45px,6vw,80px)}
+.workspace-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--burgundy);font:500 .64rem/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.workspace-top span b{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:5px}
+.workspace-top a{letter-spacing:.01em;padding:4px 0}
+.device{
+ position:relative;isolation:isolate;color:var(--offwhite);text-align:left;display:flex;flex-direction:column;padding:clamp(13px,2.05vw,28px) clamp(12px,2vw,28px) 27px;
+ min-height:clamp(550px,46.6vw,715px);border:clamp(6px,1.08vw,15px) solid #3d1022;border-radius:clamp(24px,4vw,62px);
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 640'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23f5d5d8' stop-opacity='.14'/%3E%3Cstop offset='.54' stop-color='%23d9839d' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%23fae4db' stop-opacity='.47'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23r)'%3E%3Cpath stroke-width='39' d='M1256-130C861-275 533-20 711 164s494 172 513 422S968 798 783 828'/%3E%3Cpath stroke-width='12' d='M1341-65C882-261 505-20 679 163s488 172 505 421S915 802 750 806'/%3E%3Cpath stroke-width='2' d='M1200-165C776-248 555 4 722 169c156 155 487 193 461 439M1234-83C789-279 503 32 654 178c182 177 490 189 469 394s-172 180-274 280'/%3E%3Cpath stroke-width='58' d='M-204 537C-2 279 152 459 332 322S378 34 565-91'/%3E%3Cpath stroke-width='6' d='M-123 566C70 298 183 495 374 314s1-332 222-421'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,
+  radial-gradient(ellipse at 69% 33%,#a35472 0%,#722a46 38%,#3d1022 77%);
+ box-shadow:0 0 0 1px #641b3573,0 28px 60px -38px #3d1022bb,inset 0 0 52px #3d102260;
+}
+.device-status{z-index:5;position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;color:#f9eee9;min-height:24px;font:600 .69rem/1.2 var(--sans);pointer-events:none}
+.device-status time{font-weight:700;font-variant-numeric:tabular-nums;display:inline-block;min-width:30px}
+.device-date{font-weight:500;opacity:.86;margin-left:5px}
+.status-name{font:500 .61rem/1.2 var(--mono);letter-spacing:.12em;color:#fae7e2}
+.device-status i{display:inline-block;width:6px;height:6px;background:#f8e1db;border-radius:50%;margin-right:.24rem}
+.device-home-indicator{z-index:5;position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#f8e8e3b5;height:3px;width:min(116px,31%);border-radius:99px;pointer-events:none}
+.device-screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(21px,3vw,39px);min-width:0;padding:12px clamp(9px,4.2vw,56px) 0}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(17px,4.35vw,65px);align-items:center}
+.home-widgets{min-width:0;display:grid;gap:10px;grid-template-columns:1fr}
+.home-widget{min-width:0;position:relative;overflow:hidden;display:block;border-radius:clamp(13px,2.25vw,27px);border:1px solid #f7f3ee47;background:linear-gradient(145deg,#f9eee3eb,#ecd5d6ee);color:var(--deep);box-shadow:0 10px 25px #2a081736,inset 0 1px #fff9}
+.note-widget{padding:clamp(17px,2.4vw,30px)}
+.note-widget h1{font:700 clamp(1.7rem,3vw,3.15rem)/1.08 var(--sans);letter-spacing:-.06em;margin:.4em 0 .34em}
+.note-widget>p:not(.widget-kicker){font-size:clamp(.8rem,1.2vw,1.04rem);line-height:1.45;color:#583342}
+.note-rule{height:1px;background:#641b3540;margin:11px 0 7px}
+.note-widget .note-meta{font-size:.69rem!important;font-weight:600}
+.widget-kicker{color:var(--burgundy);font:500 .64rem/1.35 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.widget-kicker span{display:inline-block;width:6px;height:6px;background:var(--burgundy);border-radius:50%;margin-right:.25rem}
+.widget-link{display:inline-flex;align-items:center;gap:4px;color:var(--burgundy);font-size:.73rem;font-weight:700;margin-top:8px;min-height:27px}
+.small-widgets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.small-widgets .home-widget{min-height:137px;padding:clamp(11px,1.5vw,19px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px}
+.small-widgets .home-widget:hover{text-decoration:none;box-shadow:0 16px 30px #2a081759,inset 0 1px #fff9}
+.metric-widget strong{font:700 clamp(1.8rem,4vw,3.8rem)/.91 var(--sans);letter-spacing:-.09em}
+.metric-widget>span:nth-of-type(2),.preview-widget>span:last-child{font-size:.67rem;line-height:1.27}
+.metric-tags{display:flex;gap:4px;margin-top:4px}
+.metric-tags small{font:500 .53rem var(--mono);border:1px solid #641b3544;border-radius:5px;padding:2px 4px}
+.small-widgets .preview-widget{background:linear-gradient(140deg,#60233d,#411428);color:var(--offwhite);border-color:#f1dde25e;padding-right:9px}
+.preview-widget .widget-kicker{color:#efd0d4}
+.preview-widget strong{font-size:clamp(.88rem,1.3vw,1.25rem);line-height:1.15}
+.preview-icon{width:42px;height:42px;display:block;color:#f6d0d9}
+.preview-icon svg{display:block;width:100%;height:100%}
+.home-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(20px,4vw,50px);column-gap:clamp(5px,2vw,26px);align-items:start}
+.app-icon{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:start;gap:6px;text-align:center;color:#fff5ef;text-shadow:0 2px 8px #38091de0;line-height:1.13}
+.app-icon:hover{text-decoration:none}
+.app-tile{--tile-start:#f4dbdc;--tile-stop:#a24261;--tile-ink:#ffede7;width:clamp(54px,7.1vw,100px);aspect-ratio:1;border-radius:25%;display:grid;place-items:center;color:var(--tile-ink);background:radial-gradient(ellipse at 25% 14%,#fff8 0%,transparent 49%),linear-gradient(155deg,var(--tile-start),var(--tile-stop));border:1px solid #f7f3ee63;box-shadow:inset 0 1px 1px #ffffff72,0 8px 18px #3d1022a0;transition:transform .25s cubic-bezier(.2,.7,.25,1.3),box-shadow .25s ease}
+.app-tile svg{width:60%;height:60%;filter:drop-shadow(0 2px 4px #3d102242)}
+.app-label{display:block;font:600 clamp(.62rem,1.06vw,.9rem)/1.13 var(--sans);min-height:2em}
+.app-icon:hover .app-tile,.app-icon:focus-visible .app-tile{transform:translateY(-5px) scale(1.055);box-shadow:0 13px 28px #3d1022b0}
+.app-icon:active .app-tile{transform:scale(.91)}
+.app-guardrails .app-tile{--tile-start:#aa516c;--tile-stop:#60203c}
+.app-kannada .app-tile{--tile-start:#ffe7e4;--tile-stop:#d595a3;--tile-ink:#641b35}
+.app-graphrag .app-tile{--tile-start:#dca4b4;--tile-stop:#76334e}
+.app-n8n-rag .app-tile{--tile-start:#96516c;--tile-stop:#4e1c38}
+.app-gallery .app-tile{--tile-start:#f4d7cd;--tile-stop:#c990a2;--tile-ink:#641b35}
+.app-resume .app-tile{--tile-start:#f9ece1;--tile-stop:#e3b9ba;--tile-ink:#641b35}
+.dock-wrap{display:flex;justify-content:center}
+.home-dock{display:flex;gap:clamp(8px,1.3vw,17px);padding:clamp(7px,1vw,12px);border-radius:20px;background:#f7f3ee23;border:1px solid #f7f3ee55;box-shadow:0 12px 22px #3d102287;backdrop-filter:blur(12px)}
+.dock-link{width:clamp(38px,4.15vw,58px);aspect-ratio:1;padding:0;display:grid;place-items:center;border-radius:13px;border:1px solid #f5e5e249;color:#fff5ec;background:linear-gradient(155deg,#a85c77,#61233e);box-shadow:inset 0 1px 1px #fff5;transition:transform .2s ease}
+.dock-link:hover{transform:translateY(-3px);text-decoration:none}
+.dock-link svg{width:62%;height:62%}
+.device :focus-visible{outline-color:#fff5f0;outline-offset:4px}
+.home-widget:focus-visible{outline-color:#fff5f0}
+.device-cover{position:absolute;inset:0;z-index:4;border-radius:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:38px 14px 27px;color:var(--offwhite);background:radial-gradient(ellipse at 67% 30%,#ba6b87bf,transparent 48%),linear-gradient(160deg,#4b1629ed,#7a2a47e8 48%,#3d1022ef);backdrop-filter:blur(24px)}
+.device.is-locked .device-screen{visibility:hidden}
+.cover-hero p:first-child{color:#fce6e4;font:600 clamp(.95rem,1.7vw,1.38rem)/1.1 var(--sans);margin:0 0 3px}
+.cover-hero time{font:700 clamp(5rem,12vw,10.8rem)/.9 var(--sans);letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:#fff5ee;text-shadow:0 12px 29px #3b0d2352}
+.cover-hero .cover-name{font:500 .68rem/1.4 var(--mono);letter-spacing:.2em;margin-top:15px}
+.cover-card{min-width:0;display:flex;max-width:min(440px,90%);text-align:left;align-items:center;gap:9px;padding:11px 13px;margin:clamp(20px,4vw,49px) 0 18px;background:#f7f3ee25;border:1px solid #f7f3ee53;box-shadow:0 10px 20px #3d10225e;border-radius:14px}
+.cover-icon{display:grid;place-items:center;flex:0 0 38px;aspect-ratio:1;border-radius:10px;background:#f7f3eee7;color:var(--burgundy)}
+.cover-icon svg{width:74%}
+.cover-card strong{font-size:.91rem;line-height:1.2;display:block}
+.cover-card p{font-size:.72rem;line-height:1.25;margin-top:4px;color:#f8e3e2}
+.cover-actions{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cover-actions button{font-size:.88rem;font-weight:700;line-height:1.2;border:1px solid #ffffff60;background:var(--offwhite);color:var(--deep);padding:10px 17px;min-height:43px;border-radius:99px}
+.unlock-chevron{font-weight:700;margin-right:4px}
+.cover-actions a{font-size:.72rem;text-decoration:underline;text-underline-offset:.24em;color:#fae8e2;padding:4px}
+.project-window{width:min(780px,calc(100% - 20px))}
+.project-window .cv-body h2{margin-bottom:4px}
+.project-window-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-bottom:18px}
+.project-window-head .app-icon{pointer-events:none}
+.project-window-head .app-label{display:none}
+.project-window-head .app-tile{width:clamp(45px,8vw,68px)}
+.project-window .breakdown{display:grid;grid-template-columns:1fr;gap:9px}
+.project-window .breakdown p{line-height:1.37}
+.project-window .project-window-actions{display:flex;gap:9px 13px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.project-window .project-window-actions .primary{margin:0}
+.project-window .project-window-actions a{font-size:.79rem;color:var(--burgundy)}
+.gallery-window{width:min(1000px,calc(100% - 18px));max-width:1000px}
+.gallery-window .exhibit{border-radius:0;border:0;box-shadow:none}
+.gallery-window .hero-scene{height:clamp(290px,46vw,490px)}
+#work{margin-top:0}
+@media(max-width:900px){.device-screen{padding-inline:9px}.home-grid{gap:22px}}
+@media(max-width:640px){
+ .workspace{padding-top:15px;padding-bottom:42px}
+ .device{padding:11px 11px 23px;min-height:640px;border-radius:31px}
+ .device-date{display:none}.status-name{font-size:.5rem}
+ .device-screen{justify-content:flex-start;padding:8px 3px 0;gap:12px}
+ .home-grid{grid-template-columns:1fr;gap:12px}
+ .home-widgets{display:contents}
+ .note-widget{grid-row:1;padding:13px 14px}.note-widget h1{font-size:1.74rem;margin:5px 0}
+ .note-widget>p:not(.widget-kicker){font-size:.82rem}
+ .note-rule{margin:7px 0 5px}.note-widget .note-meta{font-size:.64rem!important}.widget-link{margin-top:3px;min-height:22px}
+ .home-apps{grid-row:2;row-gap:9px}.app-tile{width:55px}.app-label{font-size:.65rem;min-height:1.1em}.app-icon{gap:4px}
+ .small-widgets{grid-row:3;gap:7px}.small-widgets .home-widget{min-height:74px;padding:8px 9px;gap:3px}.widget-kicker{font-size:.51rem}
+ .metric-widget strong{font-size:1.8rem}.metric-widget>span:nth-of-type(2),.preview-widget>span:last-child{font-size:.56rem}.metric-tags{display:none}
+ .small-widgets .preview-widget{padding-right:40px}.preview-icon{position:absolute;right:7px;top:14px;width:32px;height:32px}
+ .cover-card{margin-block:26px 16px}
+ .gallery-window .hero-scene{height:clamp(280px,79vw,385px)}.gallery-window .hero-scene .scene-object{top:auto}
+}
+@media(max-width:360px){.status-name{display:none}.app-tile{width:49px}.device{min-height:612px}.workspace-top{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.dock-link,.app-tile{transition:none}.app-icon:hover .app-tile,.dock-link:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -201,41 +315,69 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <main id="top">
-  <section id="hero" class="hero shell" aria-labelledby="hero-title">
-    <div class="mast">
-      <div class="issue-line"><span>PORTFOLIO / APPLIED AI</span><span class="issue-center">SELECTED PROJECTS</span><span>KARNATAKA, INDIA</span></div>
-      <div class="mast-matrix">
-        <h1 id="hero-title">Sharath <em>M B</em></h1>
-        <div class="mast-note">
-          <strong>AI &amp; DATA SCIENCE · VTU 2027</strong>
-          <p>I build models and retrieval systems, then test how well they work.</p>
-          <div class="mast-links"><a href="#work">View work <span aria-hidden="true">↘</span></a><a href="#resume" data-dialog="resume">Résumé <span aria-hidden="true">↗</span></a></div>
+  <section id="hero" class="workspace shell" aria-label="Sharath M B portfolio workspace">
+  <div class="workspace-top"><span><b></b> PORTFOLIO WORKSPACE</span><a href="#work">Skip to case studies <span aria-hidden="true">↘</span></a></div>
+  <div class="device">
+    <div class="device-status"><span><time data-clock="time">—</time> <span class="device-date" data-clock="short">Portfolio</span></span><span class="status-name">SHARATH M B</span><span><i></i> Workspace</span></div>
+    <div class="device-screen" id="workspace-home">
+      <div class="home-grid">
+        <div class="home-widgets">
+          <article class="home-widget note-widget">
+            <p class="widget-kicker"><span></span> Profile notes</p>
+            <h1 id="hero-title">Hi, I’m Sharath.</h1>
+            <p>I build and test AI systems, from Kannada language models to knowledge-graph retrieval.</p>
+            <div class="note-rule"></div>
+            <p class="note-meta">B.E. AI &amp; Data Science · VTU 2027</p>
+            <a href="#profile" class="widget-link">About me <span aria-hidden="true">↗</span></a>
+          </article>
+          <div class="small-widgets">
+            <a class="home-widget metric-widget" href="#kannada" data-open-project="kannada">
+              <span class="widget-kicker">Training Notebook</span>
+              <strong>300+</strong>
+              <span>Kannada instruction examples</span>
+              <span class="metric-tags"><small>QLoRA</small><small>4-bit</small></span>
+            </a>
+            <a class="home-widget preview-widget" href="#work" data-launch-gallery>
+              <span class="widget-kicker">Interactive</span>
+              <span class="preview-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span>
+              <strong>3D Gallery</strong>
+              <span>Rotate four models ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="home-apps" aria-label="Portfolio apps">
+          <a class="app-icon app-guardrails" href="#guardrails" data-open-project="guardrails"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7 39 13v9c0 9-5.7 15.4-15 20-9.3-4.6-15-11-15-20v-9z"/><path d="m17 24 5 5 10-11"/></svg></span><span class="app-label">Guardrails</span></a>
+          <a class="app-icon app-kannada" href="#kannada" data-open-project="kannada"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 32h30M11 35h26M11 14h26l3 8-3 5H11l-3-5z"/><path d="M16 18h2m5 0h2m5 0h2m-13 5h10"/></svg></span><span class="app-label">Kannada Q&A</span></a>
+          <a class="app-icon app-graphrag" href="#graphrag" data-open-project="graphrag"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14"/><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.7"/><circle cx="23" cy="24" r="2.7"/><circle cx="36" cy="18" r="2.7"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.7"/></svg></span><span class="app-label">GraphRAG</span></a>
+          <a class="app-icon app-n8n-rag" href="#n8n-rag" data-open-project="n8n-rag"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="9" height="9" rx="2"/><rect x="32" y="9" width="9" height="9" rx="2"/><rect x="32" y="30" width="9" height="9" rx="2"/><path d="M16 23.5h6c7 0 3-10 10-10M22 23.5c7 0 3 11 10 11"/></svg></span><span class="app-label">n8n RAG</span></a>
+          <a class="app-icon app-gallery" href="#work" data-launch-gallery><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span><span class="app-label">3D Gallery</span></a>
+          <a class="app-icon app-resume" href="#resume" data-dialog="resume"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h15l7 7v27H12V7zM28 7v9h8M18 24h12m-12 6h12m-12 6h8"/></svg></span><span class="app-label">Résumé</span></a>
+        </div>
+      </div>
+      <div class="dock-wrap">
+        <div class="home-dock" aria-label="Quick links">
+          <a class="dock-link" href="mailto:smb81980@gmail.com" aria-label="Email Sharath" title="Email"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="34" height="24" rx="4"/><path d="m8 14 16 13 16-13"/></svg></a>
+          <a class="dock-link" href="https://github.com/sharathmb07" aria-label="Sharath on GitHub" title="GitHub"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 38a17 17 0 1 1 20 0M19 40v-5c-6 2-7-4-10-5m20 10v-5c0-2-1-3-2-4 6-1 9-4 9-8 0-2-1-4-2-5 .3-1.8.1-3.8-.6-5.2-2.2.2-4 1.6-5 2.3a15 15 0 0 0-8.8 0c-1-.7-2.8-2.1-5-2.3-.7 1.4-.9 3.4-.6 5.2a8 8 0 0 0-2 5c0 4 3 7 9 8-1 1-2 2-2 4"/></svg></a>
+          <a class="dock-link" href="https://www.linkedin.com/in/sharathmb07" aria-label="Sharath on LinkedIn" title="LinkedIn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v17m10 0V20m0 8c0-11 15-11 15 0v9"/><circle cx="12" cy="12" r="2"/></svg></a>
+          <button class="dock-link" type="button" id="workspace-lock" aria-label="Return to lock screen" title="Lock screen"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="4"/><path d="M17 22v-6a7 7 0 1 1 14 0v6m-7 7v4"/></svg></button>
         </div>
       </div>
     </div>
-    <div class="exhibit" style="--accent:#f1d9d0">
-      <figure class="scene hero-scene" data-model="guardrails">
-        <div class="scene-label"><span><b></b> INTERACTIVE MODEL GALLERY</span><span id="exhibit-number">01 / 04</span></div>
-        <svg class="plate-art" viewBox="0 0 750 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#eed2ce">
-          <circle cx="372" cy="230" r="150" stroke-opacity=".36"/>
-          <circle cx="372" cy="230" r="195" stroke-opacity=".42" stroke-dasharray="2 8"/>
-          <circle cx="372" cy="230" r="222" stroke-opacity=".19"/>
-          <path d="M0 230h750M372 0v460M129 38l482 385M610 37 130 423" stroke-opacity=".13"/>
-          <path d="M595 226v8m-223 215h9m-233-220v8m224-224h9" stroke-opacity=".72"/>
-          <path d="M72 390h76v-16m452-326h56v17m-34 324h49v-40" stroke-opacity=".34"/>
-          <path d="M79 102h14m-7-7v14m564 214h14m-7-7v14" stroke-opacity=".55"/>
-        </svg>
-        <div class="plate-stamp" aria-hidden="true"><span class="bars"></span> SYSTEM STUDIES / 001–004</div>
-        <div class="hero-fallback" data-art="guardrails"><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg></div><div class="hero-fallback" data-art="kannada" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg></div><div class="hero-fallback" data-art="graphrag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg></div><div class="hero-fallback" data-art="n8n-rag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg></div>
-        <canvas aria-hidden="true"></canvas>
-        <figcaption class="scene-foot"><div class="scene-object"><small>FEATURED EXHIBIT</small><strong id="featured-name" aria-live="polite">LLM Evaluation &amp; Guardrails</strong><p id="featured-note">How a model response moves through evaluation and validation.</p></div><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
-      </figure>
-      <div class="exhibit-index" role="group" aria-label="Select a project model">
-        <button type="button" style="--swatch:#f1d9d0" data-select="guardrails" aria-pressed="true"><span>01</span>Guardrails</button><button type="button" style="--swatch:#ffbfd2" data-select="kannada" aria-pressed="false"><span>02</span>Kannada Q&amp;A</button><button type="button" style="--swatch:#f7e4e5" data-select="graphrag" aria-pressed="false"><span>03</span>GraphRAG</button><button type="button" style="--swatch:#edc3cb" data-select="n8n-rag" aria-pressed="false"><span>04</span>n8n RAG</button>
+    <div class="device-cover" id="workspace-cover" hidden aria-label="Portfolio lock screen">
+      <div class="cover-hero">
+        <p data-clock="date">Portfolio workspace</p>
+        <time data-clock="time">—</time>
+        <p class="cover-name">SHARATH M B</p>
       </div>
-      <a class="exhibit-link" id="featured-link" href="#guardrails">Case study <span aria-hidden="true">↗</span></a>
+      <div class="cover-card"><span class="cover-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span><div><strong>Applied AI &amp; Data Science</strong><p>Four projects with interactive 3D models</p></div></div>
+      <div class="cover-actions">
+        <button id="workspace-enter" type="button"><span class="unlock-chevron" aria-hidden="true">⌃</span> Enter workspace</button>
+        <a href="#work" id="workspace-skip">Go straight to projects</a>
+      </div>
     </div>
-  </section>
+    <span class="device-home-indicator" aria-hidden="true"></span>
+  </div>
+</section>
   <section id="work" class="shell work" aria-labelledby="work-title">
     <span id="projects" aria-hidden="true"></span>
     <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four applied AI projects. Rotate the models, then open a case study for the architecture, tools and evaluation.</p></div>
@@ -361,6 +503,39 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
       <div class="footerline"><span>SHARATH M B · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></div>
     </div>
   </footer>
+<dialog class="modal gallery-window" id="gallery-window" aria-label="3D project gallery">
+  <div class="modal-bar"><span>3D PROJECT GALLERY</span><form method="dialog"><button aria-label="Close 3D gallery">×</button></form></div>
+    <div class="exhibit" style="--accent:#f1d9d0">
+      <figure class="scene hero-scene" data-model="guardrails">
+        <div class="scene-label"><span><b></b> INTERACTIVE MODEL GALLERY</span><span id="exhibit-number">01 / 04</span></div>
+        <svg class="plate-art" viewBox="0 0 750 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#eed2ce">
+          <circle cx="372" cy="230" r="150" stroke-opacity=".36"/>
+          <circle cx="372" cy="230" r="195" stroke-opacity=".42" stroke-dasharray="2 8"/>
+          <circle cx="372" cy="230" r="222" stroke-opacity=".19"/>
+          <path d="M0 230h750M372 0v460M129 38l482 385M610 37 130 423" stroke-opacity=".13"/>
+          <path d="M595 226v8m-223 215h9m-233-220v8m224-224h9" stroke-opacity=".72"/>
+          <path d="M72 390h76v-16m452-326h56v17m-34 324h49v-40" stroke-opacity=".34"/>
+          <path d="M79 102h14m-7-7v14m564 214h14m-7-7v14" stroke-opacity=".55"/>
+        </svg>
+        <div class="plate-stamp" aria-hidden="true"><span class="bars"></span> SYSTEM STUDIES / 001–004</div>
+        <div class="hero-fallback" data-art="guardrails"><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg></div><div class="hero-fallback" data-art="kannada" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg></div><div class="hero-fallback" data-art="graphrag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg></div><div class="hero-fallback" data-art="n8n-rag" hidden><svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg></div>
+        <canvas aria-hidden="true"></canvas>
+        <figcaption class="scene-foot"><div class="scene-object"><small>FEATURED EXHIBIT</small><strong id="featured-name" aria-live="polite">LLM Evaluation &amp; Guardrails</strong><p id="featured-note">How a model response moves through evaluation and validation.</p></div><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+      </figure>
+      <div class="exhibit-index" role="group" aria-label="Select a project model">
+        <button type="button" style="--swatch:#f1d9d0" data-select="guardrails" aria-pressed="true"><span>01</span>Guardrails</button><button type="button" style="--swatch:#ffbfd2" data-select="kannada" aria-pressed="false"><span>02</span>Kannada Q&amp;A</button><button type="button" style="--swatch:#f7e4e5" data-select="graphrag" aria-pressed="false"><span>03</span>GraphRAG</button><button type="button" style="--swatch:#edc3cb" data-select="n8n-rag" aria-pressed="false"><span>04</span>n8n RAG</button>
+      </div>
+      <a class="exhibit-link" id="featured-link" href="#guardrails">Case study <span aria-hidden="true">↗</span></a>
+    </div>
+</dialog>
+<dialog class="modal project-window" id="project-window" aria-labelledby="project-window-title">
+  <div class="modal-bar"><span id="project-window-kind">PROJECT</span><form method="dialog"><button aria-label="Close project window">×</button></form></div>
+  <div class="cv-body">
+    <div class="project-window-head"><div id="project-window-icon" aria-hidden="true"></div><div><h2 id="project-window-title"></h2><p id="project-window-summary"></p></div></div>
+    <div id="project-window-details"></div>
+    <div class="project-window-actions"><button type="button" class="primary" id="project-rotate">View 3D model <span aria-hidden="true">↗</span></button><a id="project-permalink" href="#work">Read on page <span aria-hidden="true">↘</span></a><a id="project-source" hidden>Source code <span aria-hidden="true">↗</span></a></div>
+  </div>
+</dialog>
 <dialog id="resume" class="modal" aria-labelledby="resume-title">
   <div class="modal-bar"><span>PUBLIC RÉSUMÉ SUMMARY</span><form method="dialog"><button aria-label="Close résumé">×</button></form></div>
   <div class="cv-body">
@@ -788,6 +963,95 @@ function buildModels(T) {
     else reveal.observe(el);
   });
   root.classList.add('motion-ready');
+})();
+</script>
+<script>
+(() => {
+  const device=document.querySelector('.device'), cover=document.getElementById('workspace-cover');
+  const home=document.getElementById('workspace-home'), enter=document.getElementById('workspace-enter');
+  const lock=document.getElementById('workspace-lock'), skip=document.getElementById('workspace-skip');
+  const gallery=document.getElementById('gallery-window'), project=document.getElementById('project-window');
+  const archive=new Map([...document.querySelectorAll('.case')].map(el=>[el.id,el]));
+  let lastProject='guardrails', lastLaunch=null, returnFromGallery=null;
+  const formats={
+    time:new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
+    short:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}),
+    date:new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long'})
+  };
+  function clock(){
+    const now=new Date();
+    document.querySelectorAll('[data-clock]').forEach(e=>{e.textContent=formats[e.dataset.clock].format(now);});
+  }
+  clock();setInterval(clock,15000);
+  function setLocked(value, focus=false) {
+    device.classList.toggle('is-locked',value);
+    home.inert=value;
+    cover.hidden=!value;
+    if(value&&focus)enter.focus({preventScroll:true});
+    if(!value){
+      try{sessionStorage.setItem('portfolio-workspace-opened','yes');}catch{}
+      if(focus)home.querySelector('.home-apps a').focus({preventScroll:true});
+    }
+  }
+  let first=true;
+  try{first=!sessionStorage.getItem('portfolio-workspace-opened');}catch{}
+  if(first&&!location.hash)setLocked(true);
+  enter.addEventListener('click',()=>setLocked(false,true));
+  lock.addEventListener('click',()=>setLocked(true,true));
+  skip.addEventListener('click',()=>setLocked(false));
+  cover.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>7)setLocked(false);},{passive:true});
+  let touchStart=null;
+  cover.addEventListener('touchstart',e=>{touchStart=e.touches[0]?.clientY??null;},{passive:true});
+  cover.addEventListener('touchend',e=>{
+    if(touchStart!==null&&touchStart-(e.changedTouches[0]?.clientY??touchStart)>27)setLocked(false);
+    touchStart=null;
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!cover.hidden&&device.contains(document.activeElement))setLocked(false,true);
+  });
+  window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#hero'&&!cover.hidden)setLocked(false);});
+  function renderProject(slug, launch) {
+    const card=archive.get(slug);
+    if(!card||typeof project.showModal!=='function')return false;
+    lastProject=slug;lastLaunch=launch;
+    document.getElementById('project-window-title').textContent=card.querySelector('h3').textContent;
+    document.getElementById('project-window-summary').textContent=card.querySelector('.case-summary').textContent;
+    document.getElementById('project-window-kind').textContent=card.querySelector('.case-kicker').textContent.trim();
+    const tile=home.querySelector('.home-apps [data-open-project="'+slug+'"] .app-tile');
+    const icon=document.createElement('div');icon.className='app-icon app-'+slug;
+    if(tile)icon.append(tile.cloneNode(true));
+    document.getElementById('project-window-icon').replaceChildren(icon);
+    const inner=document.getElementById('project-window-details');
+    inner.replaceChildren(...[...card.querySelectorAll('.flow,.breakdown')].map(el=>el.cloneNode(true)));
+    document.getElementById('project-permalink').href='#'+slug;
+    const source=card.querySelector('.sub-link'), dest=document.getElementById('project-source');
+    dest.hidden=!source;
+    if(source)dest.href=source.href;else dest.removeAttribute('href');
+    project.showModal();
+    return true;
+  }
+  function renderGallery(slug) {
+    if(typeof gallery.showModal!=='function')return false;
+    if(slug)gallery.querySelector('[data-select="'+slug+'"]')?.click();
+    gallery.showModal();
+    return true;
+  }
+  document.querySelectorAll('[data-open-project]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(renderProject(a.dataset.openProject,a))e.preventDefault();
+  }));
+  document.querySelectorAll('[data-launch-gallery]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(renderGallery())e.preventDefault();
+  }));
+  // Switch windows without leaving keyboard focus in the hidden sheet.
+  document.getElementById('project-rotate').addEventListener('click',()=>{
+    returnFromGallery=lastLaunch;
+    project.close('gallery');
+    renderGallery(lastProject);
+  });
+  document.querySelectorAll('#project-permalink,#featured-link').forEach(a=>a.addEventListener('click',()=>a.closest('dialog').close('link')));
+  gallery.addEventListener('close',()=>{if(gallery.returnValue!=='link'&&returnFromGallery?.isConnected)returnFromGallery.focus({preventScroll:true});returnFromGallery=null;gallery.returnValue='';});
 })();
 </script>
 </body>
