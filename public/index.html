@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F3EE">
   <title>Sharath M B · Applied AI &amp; Data Science</title>
-  <meta name="description" content="Explore Sharath M B's applied AI work: LLM evaluation, Kannada Q&amp;A, local GraphRAG, and document automation.">
+  <meta name="description" content="An interactive phone portfolio by Sharath M B. Open Notes, explore four applied AI projects, and rotate their 3D models.">
   <meta property="og:title" content="Sharath M B · Applied AI &amp; Data Science">
   <meta property="og:description" content="Four applied AI projects, each with an interactive 3D model and a technical case study.">
   <meta property="og:type" content="website">
@@ -398,59 +398,188 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
 @media(max-width:410px){.story-mode .nav nav a[href="#profile"]{display:none}.story-tool{font-size:.64rem}.story-mode .nav nav{gap:8px}}
 @media(prefers-reduced-motion:reduce){.intro-orbit{transform:none;transition:none}}
 @media print{.story-rail{display:none!important}.story-mode{padding-bottom:0}}
+
+/* Portrait phone portfolio. Assets can opt into a real lock-screen photograph via --portrait. */
+.story-mode.phone-mode{padding-bottom:0}
+.phone-mode .header{z-index:9}
+.phone-hero{background:radial-gradient(ellipse at 70% 38%,#ecd6d7,#f7f3ee 61%);border-bottom:1px solid #641b353b}
+.phone-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);align-items:center;justify-items:center;gap:clamp(18px,5vw,95px);padding:clamp(28px,4.4vw,68px) 0 18px}
+.phone-intro{width:100%;max-width:640px}
+.phone-edition{display:flex;justify-content:space-between;gap:10px;border-block:1px solid #641b3551;padding:7px 0;margin-bottom:clamp(23px,5vw,70px);color:#641b35;font:500 .61rem/1.3 var(--mono);letter-spacing:.1em}
+.phone-edition i{display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:currentColor;margin-right:5px}
+.phone-intro h1{font:700 clamp(3.55rem,7.7vw,8.1rem)/.86 var(--sans);letter-spacing:-.095em;margin:13px 0 16px;color:#3d1022}
+.phone-intro h1 em{font:500 italic .88em/.9 var(--serif);color:#641b35;letter-spacing:-.065em}
+.phone-intro-lede{color:var(--muted);font-size:clamp(.97rem,1.5vw,1.19rem);max-width:28rem}
+.phone-intro-links{display:flex;gap:7px 14px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.phone-intro-links a{display:inline-flex;min-height:40px;align-items:center;gap:5px;color:#641b35;font-size:.85rem;font-weight:700}
+.phone-intro-links a:first-child{background:#641b35;color:#f7f3ee;border-radius:3px;padding:5px 10px}
+.phone-intro-links a:first-child:hover{background:#3d1022;text-decoration:none}
+.phone-footnote{grid-column:1/-1;font:400 .64rem/1.5 var(--mono);color:#6c4a57;text-align:center}
+.phone-footnote a{text-decoration:underline;text-underline-offset:.23em}
+.phone-device{width:min(100%,405px);height:clamp(588px,calc(100svh - 125px),757px);position:relative;isolation:isolate;color:#f7f3ee;border-radius:clamp(37px,5vw,55px);box-shadow:0 24px 52px -27px #3d1022bd,0 0 0 1px #936c7f,0 0 0 4px #3d102218;background:#2c0e1b;padding:8px;}
+.phone-side{position:absolute;background:#6d4356;width:3px;z-index:-1}
+.phone-side-left{left:-3px;top:116px;height:54px;border-radius:2px 0 0 2px;box-shadow:0 68px 0 #6d4356}
+.phone-side-right{right:-3px;top:151px;height:67px;border-radius:0 2px 2px 0}
+.phone-display{position:relative;height:100%;border-radius:inherit;isolation:isolate;overflow:hidden;overflow:clip;background:#531a31;box-shadow:inset 0 0 0 1px #f7f3ee39}
+.ph-wallpaper,.ph-lockscreen{--ph-base:radial-gradient(ellipse at 84% 62%,#a95370 0%,#67243f 45%,#3d1022 79%)}
+.ph-wallpaper{position:absolute;inset:0;z-index:0;background:var(--ph-base)}
+.ph-wallpaper::before{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(ellipse at 119% 39%,transparent 0 29px,#f7eeed15 30px 31px,transparent 32px 56px);transform:rotate(23deg)}
+.ph-status{position:absolute;z-index:7;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:7px 21px;color:#fff6f0;font:700 .69rem/1 var(--sans);pointer-events:none;text-shadow:0 1px 7px #3d1022}
+.ph-status time{font-variant-numeric:tabular-nums;min-width:36px}
+.ph-island{position:absolute;left:50%;transform:translateX(-50%);top:11px;width:84px;height:24px;border-radius:30px;background:#261019;box-shadow:0 1px 0 #f8dce332}
+.ph-island i{position:absolute;width:6px;height:6px;right:11px;top:9px;border-radius:50%;background:#624257;box-shadow:inset 0 0 2px #867484}
+.ph-status-right{font:500 .55rem/1 var(--mono);letter-spacing:.07em}
+.ph-status-right i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#f3cbd1;margin-right:4px}
+.ph-home,.ph-app,.ph-lockscreen{position:absolute;inset:0;transition:transform .46s cubic-bezier(.24,.72,.28,1),opacity .38s ease,visibility 0s linear .46s}
+.ph-home{z-index:1;display:flex;flex-direction:column;gap:16px;padding:56px 13px 32px;transform:scale(.91);opacity:0;visibility:hidden}
+.phone-device[data-state="home"] .ph-home{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.phone-device[data-state="app"] .ph-home{visibility:visible;opacity:.55;transform:scale(.94);transition-delay:0s}
+.ph-widgets{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:8px}
+.ph-widgets a{min-width:0;display:grid;align-content:center;border:1px solid #f7f3ee57;box-shadow:0 5px 13px #3d102246;border-radius:17px;min-height:clamp(99px,16vh,137px);padding:9px 10px;line-height:1.3}
+.ph-widgets a:hover{text-decoration:none;box-shadow:0 8px 18px #3d102276}
+.ph-notes-preview{background:linear-gradient(150deg,#f7f3ee,#ead6dc);color:#3d1022}
+.ph-notes-preview>span{font:500 .57rem var(--mono);letter-spacing:.07em;color:#641b35}
+.ph-notes-preview>span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor}
+.ph-notes-preview strong{font-size:clamp(1rem,4.8vw,1.45rem);line-height:1.16;letter-spacing:-.05em;margin:5px 0}
+.ph-widgets small{font-size:.63rem;line-height:1.2}
+.ph-gallery-preview{background:linear-gradient(145deg,#852f50,#501931);color:#f7f3ee}
+.ph-gallery-preview svg{width:30px;height:30px;margin-bottom:3px}
+.ph-gallery-preview span{font-size:.85rem;font-weight:700}
+.ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(13px,3vh,26px) 5px;margin-top:clamp(6px,3vh,25px)}
+.phone-icon{min-width:0;display:grid;justify-items:center;align-content:start;gap:5px;text-align:center;color:#fff5ef;text-shadow:0 2px 5px #3d1022b9;line-height:1.1;font-size:.64rem;font-weight:650}
+.phone-icon:hover{text-decoration:none}
+.ph-tile{--a:#d5a0b0;--b:#7c3652;--fg:#fff2e9;display:grid;place-items:center;width:clamp(42px,14.5vw,59px);aspect-ratio:1;border-radius:26%;border:1px solid #f7f3ee72;background:radial-gradient(ellipse at 27% 14%,#fff8,transparent 59%),linear-gradient(150deg,var(--a),var(--b));box-shadow:0 5px 12px #3d10227c,inset 0 1px 0 #fff7;color:var(--fg);transition:transform .19s cubic-bezier(.22,.7,.25,1.25)}
+.ph-tile svg{width:62%;height:62%}
+.phone-icon:hover .ph-tile,.ph-dock-icon:hover .ph-tile{transform:translateY(-3px)}
+.phone-icon:active .ph-tile,.ph-dock-icon:active .ph-tile{transform:scale(.93)}
+.ph-guardrails .ph-tile{--a:#c5778e;--b:#6d2843}
+.ph-kannada .ph-tile{--a:#f7e9df;--b:#e5abb9;--fg:#641b35}
+.ph-graphrag .ph-tile{--a:#d7a4b7;--b:#873854}
+.ph-n8n-rag .ph-tile{--a:#bc809a;--b:#632640}
+.ph-gallery .ph-tile,.ph-notes .ph-tile,.ph-resume .ph-tile{--a:#f7f3ee;--b:#ddb6bf;--fg:#641b35}
+.ph-links .ph-tile{--a:#d79cac;--b:#7c3d59}
+.ph-home-footer{margin-top:auto;display:grid;justify-items:center;gap:8px}
+.ph-page i{display:block;width:5px;height:5px;border-radius:50%;background:#f7f3eeab}
+.ph-dock{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;width:100%;padding:9px 5px;border:1px solid #f7f3ee64;border-radius:22px;background:#f7f3ee27;box-shadow:0 8px 18px #3d102265;backdrop-filter:blur(12px)}
+.ph-dock-icon{display:grid;place-items:center;padding:0;background:none;border:0}
+.ph-dock-icon .ph-tile{width:clamp(36px,12vw,49px);--a:#b6788e;--b:#6d2543}
+.ph-app{z-index:2;display:flex;flex-direction:column;background:#f7f3ee;color:#3d1022;transform:translateY(15%) scale(.92);opacity:0;visibility:hidden;padding:48px 0 30px;box-shadow:0 -15px 55px #3d102243}
+.phone-device[data-state="app"] .ph-app{visibility:visible;transform:none;opacity:1;transition-delay:0s}
+.phone-device[data-state="app"] .ph-status{color:#3d1022;text-shadow:none}
+.phone-device[data-state="app"] .ph-status-right i{background:#641b35}
+.ph-app-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #641b3536;background:#f7f3ee;padding:5px 10px}
+.ph-app-toolbar button{border:0;background:transparent;display:flex;align-items:center;gap:4px;font-size:.76rem;min-height:35px;color:#641b35;padding:0 4px;font-weight:700}
+.ph-app-toolbar button b{font-size:1.3rem;line-height:1}
+.ph-app-toolbar span{font:500 .56rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#641b35;text-align:right}
+.ph-app-body{overflow:auto;overscroll-behavior:contain;padding:13px 13px 16px;scrollbar-width:thin;color:#3d1022}
+.ph-app-body h2{font:500 clamp(1.66rem,5.8vw,2.1rem)/1.04 var(--serif);letter-spacing:-.052em;margin:4px 0 11px}
+.ph-app-body h3,.ph-app-body h4{font-size:.95rem;margin:14px 0 5px}
+.ph-app-body p{font-size:.82rem;line-height:1.48;margin-bottom:7px;color:#644652}
+.ph-app-body .ph-lede{font-size:.9rem;font-weight:600;color:#47202f}
+.ph-app-body .flow,.ph-app-body .breakdown{display:grid;grid-template-columns:1fr;margin:10px 0;gap:5px}
+.ph-app-body .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph-app-body .flow span{padding:5px;font-size:.64rem}
+.ph-app-body a:not(.primary){text-decoration:underline;text-underline-offset:.2em;color:#641b35;font-size:.82rem}
+.ph-app-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.ph-app-actions button{font-size:.76rem;min-height:38px}
+.ph-link-list{display:grid;gap:7px;list-style:none;padding:0;margin-top:9px}
+.ph-link-list a{display:block;border:1px solid #641b3545;border-radius:5px;padding:7px 8px;font-weight:700}
+.ph-link-list a span{display:block;color:#765864;font:400 .65rem/1.3 var(--mono);margin-top:3px}
+.ph-lockscreen{z-index:4;display:flex;flex-direction:column;align-items:center;padding:clamp(64px,10vh,95px) 16px 38px;text-align:center;
+ background:linear-gradient(180deg,#2b08183b 0%,transparent 40%,#3d102286 100%),var(--portrait,var(--ph-base));background-size:cover;background-position:center center;
+ touch-action:pan-x pinch-zoom;transform:translateY(-101%);opacity:.5;visibility:hidden;pointer-events:none}
+.phone-device[data-state="locked"] .ph-lockscreen{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.phone-device[data-state="locked"].ph-dragging .ph-lockscreen{transition:none;transform:translateY(var(--drag-y,0px));opacity:var(--drag-opacity,1)}
+.ph-lock-time{display:grid;justify-items:center;gap:5px;color:#fff6ee;text-shadow:0 4px 21px #3d10228c}
+.ph-lock-time span{font-size:clamp(.94rem,3.8vw,1.12rem);font-weight:650}
+.ph-lock-time time{font:700 clamp(3.7rem,20vw,6.6rem)/.87 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.105em;padding-right:.064em}
+.ph-notification{display:flex;align-items:center;gap:7px;text-align:left;width:100%;max-width:310px;margin:auto 0 19px;border-radius:15px;padding:10px 11px;box-shadow:0 8px 15px #3d102255;border:1px solid #f7f3ee55;background:#3d102290;backdrop-filter:blur(8px);color:#fff5ef}
+.ph-notification-icon{display:grid;place-items:center;width:35px;flex-shrink:0;aspect-ratio:1;background:#f7f3ee;color:#641b35;border-radius:10px}
+.ph-notification-icon svg{width:70%}
+.ph-notification div{display:grid;gap:2px;line-height:1.22}
+.ph-notification small{font:500 .54rem var(--mono);letter-spacing:.12em;color:#e9bdc9}
+.ph-notification strong{font-size:.81rem}.ph-notification div span{font-size:.70rem;color:#f6dce1}
+.ph-unlock{min-height:42px;background:#f7f3ee;color:#3d1022;border:1px solid #f7eeeac0;border-radius:99px;padding:6px 11px;font-size:.71rem;font-weight:700;touch-action:none}
+.ph-unlock span{font-size:.96rem;line-height:1;margin-right:3px}
+.ph-homebar{position:absolute;z-index:8;bottom:0;left:50%;transform:translateX(-50%);min-height:24px;width:134px;display:grid;place-items:center;border:0;background:transparent;padding:0;touch-action:none}
+.ph-homebar span{width:100px;height:4px;border-radius:10px;background:#fff6efc2;pointer-events:none}
+.phone-device[data-state="app"] .ph-homebar span{background:#3d1022c9}
+.phone-device :focus-visible{outline:2px solid #fff3eb;outline-offset:3px}.ph-app :focus-visible{outline-color:#641b35}.ph-homebar:focus-visible{outline-color:#c2778f}
+@media(max-width:770px){
+ .phone-stage{grid-template-columns:1fr;gap:12px;padding-top:14px}.phone-intro{max-width:420px}
+ .phone-edition{margin-bottom:8px;font-size:.51rem;padding:5px 0}.phone-intro>.eyebrow,.phone-intro h1,.phone-intro-lede{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .phone-intro-links{margin:0;justify-content:end}.phone-intro-links a:first-child{display:none}.phone-intro-links a{min-height:28px;font-size:.71rem}
+ .phone-device{height:clamp(584px,calc(100svh - 150px),723px);padding:6px}
+ .phone-footnote{margin-top:2px}
+}
+@media(max-width:365px){.ph-grid{gap:12px 4px}.ph-home{padding-inline:9px}.phone-icon{font-size:.56rem}.phone-stage{width:calc(100% - 20px)}.phone-edition{letter-spacing:.035em}}
+@media(prefers-reduced-motion:reduce){.ph-home,.ph-app,.ph-lockscreen,.ph-tile{transition:none!important}.phone-icon:hover .ph-tile,.ph-dock-icon:hover .ph-tile{transform:none}}
+
+.ph-lockscreen{--portrait:url("/assets/sharath-lockscreen.webp");background-position:center 48%}
 </style>
 </head>
-<body class="story-mode">
+<body class="story-mode phone-mode">
 <a class="skip" href="#work">Skip to projects</a>
 <header class="header">
   <div class="shell nav">
     <a href="#top" class="brand" aria-label="Sharath M B home"><span class="mark" aria-hidden="true">S/M</span><span>SHARATH M B <small>APPLIED AI &amp; DATA SCIENCE</small></span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#profile">Profile</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a><button class="story-tool" type="button" data-dialog="tablet-dialog">Tablet view</button></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#profile">Profile</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a><a class="story-tool" href="#resume" data-dialog="resume">Résumé</a></nav>
   </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <main id="top">
-  <section id="hero" class="story-intro" aria-labelledby="hero-title">
-    <div class="shell story-first">
-      <div class="story-edition"><span><b></b> ENGINEERING PORTFOLIO</span><span>AI &amp; DATA SCIENCE / KARNATAKA</span></div>
-      <div class="story-intro-main">
-        <div class="story-intro-copy">
-          <p class="eyebrow">00 / INTRO</p>
-          <h1 id="hero-title">Sharath<br><em>M B</em><span>.</span></h1>
-          <p class="story-lede">I build and test AI systems. Here are four projects, from a Kannada language model to a retrieval system that follows connections between facts.</p>
-          <div class="story-cover-actions"><a class="story-start" href="#guardrails">Start with the work <b aria-hidden="true">↓</b></a><a href="#resume" data-dialog="resume">Résumé <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="story-print" aria-hidden="true">
-          <svg viewBox="0 0 620 560" preserveAspectRatio="xMidYMid meet" fill="none">
-            <defs>
-              <linearGradient id="study-line" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3d5ca"/><stop offset=".45" stop-color="#b56f87"/><stop offset="1" stop-color="#f7f3ee"/></linearGradient>
-              <pattern id="study-grid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0v31" stroke="#f7f3ee" stroke-opacity=".14" stroke-width="1"/></pattern>
-            </defs>
-            <rect x="45" y="35" width="530" height="480" fill="url(#study-grid)" opacity=".74"/>
-            <g stroke="#f7f3ee" stroke-opacity=".28">
-              <rect x="45" y="35" width="530" height="480" rx="2"/>
-              <path d="M310 24v502M33 274h554M46 35l529 480m0-480L46 515" stroke-dasharray="1 6"/>
-              <circle cx="310" cy="274" r="187"/>
-              <circle cx="310" cy="274" r="226" stroke-dasharray="2 9"/>
-            </g>
-            <g class="intro-orbit" stroke="url(#study-line)">
-              <ellipse cx="310" cy="274" rx="205" ry="94" transform="rotate(-28 310 274)" stroke-width="3"/>
-              <ellipse cx="310" cy="274" rx="205" ry="94" transform="rotate(32 310 274)" stroke-width="2"/>
-              <ellipse cx="310" cy="274" rx="204" ry="55" transform="rotate(87 310 274)" stroke-width="1.4"/>
-              <g stroke-width="1.2"><path d="M310 126l119 176-119 109-119-109zM310 126v285M191 302l119-40 119 40-119 49zM310 126l58 184-58 101-56-100z"/><path d="m254 311 56-49 58 48"/></g>
-              <circle cx="429" cy="302" r="5" fill="#f7f3ee"/><circle cx="191" cy="302" r="4" fill="#e4aab4"/><circle cx="310" cy="126" r="4" fill="#f7f3ee"/>
-            </g>
-            <g stroke="#f7f3ee" stroke-opacity=".69"><path d="M45 61V35h26M550 35h25v26M45 489v26h26m479 0h25v-26"/><path d="M79 478h26m-13-13v26M515 95h29m-14-15v30"/></g>
-            <g fill="#f7f3ee" opacity=".78" font-size="9" letter-spacing="2.3" font-family="monospace"><text x="62" y="56">S / M B</text><text x="62" y="507">FIG. 00 · SYSTEM STUDIES</text><text x="518" y="507">000–004</text></g>
-          </svg>
+  <section id="hero" class="phone-hero" aria-labelledby="hero-title">
+    <div class="shell phone-stage">
+      <div class="phone-intro">
+        <div class="phone-edition"><span><i></i> PORTFOLIO / PERSONAL DEVICE</span><span>AI &amp; DATA SCIENCE</span></div>
+        <p class="eyebrow">SHARATH M B · VTU 2027</p>
+        <h1 id="hero-title">Work in<br><em>your hands.</em></h1>
+        <p class="phone-intro-lede">Unlock the phone to meet me in Notes, open a project, or get in touch.</p>
+        <div class="phone-intro-links"><a href="#phone-device">Try the phone <span aria-hidden="true">↘</span></a><a href="#work">Skip to case studies <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="phone-device" id="phone-device" data-state="home" aria-label="Interactive phone portfolio">
+        <i class="phone-side phone-side-left" aria-hidden="true"></i><i class="phone-side phone-side-right" aria-hidden="true"></i>
+        <div class="phone-display">
+          <div class="ph-wallpaper" aria-hidden="true"></div>
+          <div class="ph-status" aria-hidden="true"><time data-ph-clock>--:--</time><span class="ph-island"><i></i></span><span class="ph-status-right"><i></i> PORTFOLIO</span></div>
+          <div class="ph-home" id="phone-home">
+            <div class="ph-widgets">
+              <a href="#profile" data-phone-app="notes" class="ph-notes-preview"><span><i></i> NOTES</span><strong>Hi, I’m Sharath.</strong><small>About me and what I build.</small></a>
+              <a href="#work" data-phone-app="gallery" class="ph-gallery-preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg><span>3D gallery</span><small>Four models</small></a>
+            </div>
+            <div class="ph-grid" aria-label="Portfolio apps">
+              <a class="phone-icon ph-notes" href="#profile" data-phone-app="notes"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="5"/><path d="M10 17h28m-21 8h14m-14 5h14m-14 5h8"/></svg></span><span>Notes</span></a><a class="phone-icon ph-guardrails" href="#guardrails" data-phone-app="guardrails"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7 39 13v9c0 9-6 15-15 20C15 38 9 31 9 22v-9z"/><path d="m17 24 5 5 10-11"/></svg></span><span>Guardrails</span></a><a class="phone-icon ph-kannada" href="#kannada" data-phone-app="kannada"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 32h30M11 36h26M12 13h24l5 8-5 6H12l-5-6zM15 20h2m5 0h2m6 0h2"/></svg></span><span>Kannada Q&amp;A</span></a><a class="phone-icon ph-graphrag" href="#graphrag" data-phone-app="graphrag"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14"/><circle cx="24" cy="10" r="2.6"/><circle cx="23" cy="24" r="2.6"/><circle cx="34" cy="33" r="2.6"/></svg></span><span>GraphRAG</span></a>
+              <a class="phone-icon ph-n8n-rag" href="#n8n-rag" data-phone-app="n8n-rag"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="9" height="9" rx="2"/><rect x="32" y="9" width="9" height="9" rx="2"/><rect x="32" y="30" width="9" height="9" rx="2"/><path d="M16 23.5h6c7 0 3-10 10-10M22 23.5c7 0 3 11 10 11"/></svg></span><span>n8n RAG</span></a><a class="phone-icon ph-gallery" href="#work" data-phone-app="gallery"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span><span>3D Gallery</span></a><a class="phone-icon ph-resume" href="#resume" data-phone-app="resume"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h15l7 7v27H12V7zM28 7v9h8M18 24h12m-12 6h12m-12 6h8"/></svg></span><span>Résumé</span></a><a class="phone-icon ph-links" href="#contact" data-phone-app="links"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></svg></span><span>Links</span></a>
+            </div>
+            <div class="ph-home-footer">
+              <div class="ph-page" aria-hidden="true"><i></i></div>
+              <div class="ph-dock" aria-label="Contact dock">
+                <a class="ph-dock-icon ph-email" href="mailto:smb81980@gmail.com" aria-label="Email Sharath" title="Email Sharath"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="34" height="24" rx="4"/><path d="m8 14 16 13 16-13"/></svg></span></a><a class="ph-dock-icon ph-github" href="https://github.com/sharathmb07" aria-label="GitHub profile" title="GitHub profile"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 38a17 17 0 1 1 20 0M19 40v-5c-6 2-7-4-10-5m20 10v-5c0-2-1-3-2-4 6-1 9-4 9-8 0-2-1-4-2-5 .3-1.8.1-3.8-.6-5.2-2.2.2-4 1.6-5 2.3a15 15 0 0 0-8.8 0c-1-.7-2.8-2.1-5-2.3-.7 1.4-.9 3.4-.6 5.2a8 8 0 0 0-2 5c0 4 3 7 9 8-1 1-2 2-2 4"/></svg></span></a><a class="ph-dock-icon ph-linkedin" href="https://www.linkedin.com/in/sharathmb07" aria-label="LinkedIn profile" title="LinkedIn profile"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v17m10 0V20m0 8c0-11 15-11 15 0v9"/><circle cx="12" cy="12" r="2"/></svg></span></a>
+                <button class="ph-dock-icon ph-lock" type="button" id="phone-relock" aria-label="Lock the phone" title="Lock the phone"><span class="ph-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="4"/><path d="M17 22v-6a7 7 0 1 1 14 0v6m-7 7v4"/></svg></span></button>
+              </div>
+            </div>
+          </div>
+          <section id="phone-app" class="ph-app" aria-labelledby="ph-app-title" inert>
+            <div class="ph-app-toolbar"><button id="ph-back" type="button"><b aria-hidden="true">‹</b> Home</button><span id="ph-app-kicker">PORTFOLIO</span></div>
+            <div class="ph-app-body" id="ph-app-body" tabindex="0">
+              <h2 id="ph-app-title"></h2>
+              <div id="ph-app-content"></div>
+            </div>
+          </section>
+          <div class="ph-lockscreen" id="phone-lock" inert aria-label="Portfolio lock screen">
+            <div class="ph-lock-time"><span data-ph-date>Portfolio</span><time data-ph-clock>--:--</time></div>
+            <div class="ph-notification"><span class="ph-notification-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="5"/><path d="M10 17h28m-21 8h14m-14 5h14m-14 5h8"/></svg></span><div><small>PORTFOLIO</small><strong>Sharath M B</strong><span>Applied AI · 4 projects</span></div></div>
+            <button type="button" class="ph-unlock" id="phone-unlock"><span aria-hidden="true">⌃</span> Swipe up or tap to unlock</button>
+          </div>
+          <button type="button" class="ph-homebar" aria-label="Go home or unlock" id="ph-homebar"><span></span></button>
         </div>
       </div>
-      <a class="story-scroll-note" href="#guardrails"><span aria-hidden="true">↓</span> SCROLL OR SWIPE TO EXPLORE</a>
+      <p class="phone-footnote">Use touch, a mouse, or the keyboard. <a href="#work">Read the regular portfolio instead.</a></p>
     </div>
   </section>
   <section id="work" class="shell work" aria-labelledby="work-title">
     <span id="projects" aria-hidden="true"></span>
-    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four projects. Follow them in order, or jump to any chapter using the index.</p></div>
+    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four projects, with the full notes and 3D models available without unlocking the phone.</p></div>
 
     <div class="editor-grid">
       <article class="case" data-scroll-reveal id="guardrails" style="--accent:#f1d9d0" aria-labelledby="guardrails-title">
@@ -577,73 +706,24 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
       <div class="footerline"><span>SHARATH M B · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></div>
     </div>
   </footer>
-<nav class="story-rail" aria-label="Portfolio chapters" id="chapter-rail"><div class="story-rail-inner"><span class="rail-kicker">INDEX <strong id="rail-counter">00 / 06</strong></span><ol><li><a href="#hero" data-section="hero" aria-current="location"><span>00</span><b>Intro</b></a></li><li><a href="#guardrails" data-section="guardrails"><span>01</span><b>Guardrails</b></a></li><li><a href="#kannada" data-section="kannada"><span>02</span><b>Kannada</b></a></li><li><a href="#graphrag" data-section="graphrag"><span>03</span><b>GraphRAG</b></a></li><li><a href="#n8n-rag" data-section="n8n-rag"><span>04</span><b>n8n</b></a></li><li><a href="#profile" data-section="profile"><span>05</span><b>About</b></a></li><li><a href="#contact" data-section="contact"><span>06</span><b>Contact</b></a></li></ol></div></nav>
-<dialog class="modal tablet-dialog" id="tablet-dialog" aria-label="Tablet portfolio workspace">
-  <div class="modal-bar"><span>TABLET VIEW</span><form method="dialog"><button aria-label="Close tablet view">×</button></form></div>
-  <section id="hero" class="workspace shell" aria-label="Sharath M B portfolio workspace">
-  <div class="workspace-top"><span><b></b> PORTFOLIO WORKSPACE</span><a href="#work">Skip to case studies <span aria-hidden="true">↘</span></a></div>
-  <div class="device">
-    <div class="device-status"><span><time data-clock="time">—</time> <span class="device-date" data-clock="short">Portfolio</span></span><span class="status-name">SHARATH M B</span><span><i></i> Workspace</span></div>
-    <div class="device-screen" id="workspace-home">
-      <div class="home-grid">
-        <div class="home-widgets">
-          <article class="home-widget note-widget">
-            <p class="widget-kicker"><span></span> Profile notes</p>
-            <h2>Hi, I’m Sharath.</h2>
-            <p>I build and test AI systems, from Kannada language models to knowledge-graph retrieval.</p>
-            <div class="note-rule"></div>
-            <p class="note-meta">B.E. AI &amp; Data Science · VTU 2027</p>
-            <a href="#profile" class="widget-link">About me <span aria-hidden="true">↗</span></a>
-          </article>
-          <div class="small-widgets">
-            <a class="home-widget metric-widget" href="#kannada" data-open-project="kannada">
-              <span class="widget-kicker">Training Notebook</span>
-              <strong>300+</strong>
-              <span>Kannada instruction examples</span>
-              <span class="metric-tags"><small>QLoRA</small><small>4-bit</small></span>
-            </a>
-            <a class="home-widget preview-widget" href="#work" data-launch-gallery>
-              <span class="widget-kicker">Interactive</span>
-              <span class="preview-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span>
-              <strong>3D Gallery</strong>
-              <span>Rotate four models ↗</span>
-            </a>
-          </div>
-        </div>
-        <div class="home-apps" aria-label="Portfolio apps">
-          <a class="app-icon app-guardrails" href="#guardrails" data-open-project="guardrails"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 7 39 13v9c0 9-5.7 15.4-15 20-9.3-4.6-15-11-15-20v-9z"/><path d="m17 24 5 5 10-11"/></svg></span><span class="app-label">Guardrails</span></a>
-          <a class="app-icon app-kannada" href="#kannada" data-open-project="kannada"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 32h30M11 35h26M11 14h26l3 8-3 5H11l-3-5z"/><path d="M16 18h2m5 0h2m5 0h2m-13 5h10"/></svg></span><span class="app-label">Kannada Q&A</span></a>
-          <a class="app-icon app-graphrag" href="#graphrag" data-open-project="graphrag"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14"/><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.7"/><circle cx="23" cy="24" r="2.7"/><circle cx="36" cy="18" r="2.7"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.7"/></svg></span><span class="app-label">GraphRAG</span></a>
-          <a class="app-icon app-n8n-rag" href="#n8n-rag" data-open-project="n8n-rag"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="19" width="9" height="9" rx="2"/><rect x="32" y="9" width="9" height="9" rx="2"/><rect x="32" y="30" width="9" height="9" rx="2"/><path d="M16 23.5h6c7 0 3-10 10-10M22 23.5c7 0 3 11 10 11"/></svg></span><span class="app-label">n8n RAG</span></a>
-          <a class="app-icon app-gallery" href="#work" data-launch-gallery><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span><span class="app-label">3D Gallery</span></a>
-          <a class="app-icon app-resume" href="#resume" data-dialog="resume"><span class="app-tile"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h15l7 7v27H12V7zM28 7v9h8M18 24h12m-12 6h12m-12 6h8"/></svg></span><span class="app-label">Résumé</span></a>
-        </div>
-      </div>
-      <div class="dock-wrap">
-        <div class="home-dock" aria-label="Quick links">
-          <a class="dock-link" href="mailto:smb81980@gmail.com" aria-label="Email Sharath" title="Email"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="12" width="34" height="24" rx="4"/><path d="m8 14 16 13 16-13"/></svg></a>
-          <a class="dock-link" href="https://github.com/sharathmb07" aria-label="Sharath on GitHub" title="GitHub"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 38a17 17 0 1 1 20 0M19 40v-5c-6 2-7-4-10-5m20 10v-5c0-2-1-3-2-4 6-1 9-4 9-8 0-2-1-4-2-5 .3-1.8.1-3.8-.6-5.2-2.2.2-4 1.6-5 2.3a15 15 0 0 0-8.8 0c-1-.7-2.8-2.1-5-2.3-.7 1.4-.9 3.4-.6 5.2a8 8 0 0 0-2 5c0 4 3 7 9 8-1 1-2 2-2 4"/></svg></a>
-          <a class="dock-link" href="https://www.linkedin.com/in/sharathmb07" aria-label="Sharath on LinkedIn" title="LinkedIn"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v17m10 0V20m0 8c0-11 15-11 15 0v9"/><circle cx="12" cy="12" r="2"/></svg></a>
-          <button class="dock-link" type="button" id="workspace-lock" aria-label="Return to lock screen" title="Lock screen"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="22" width="24" height="18" rx="4"/><path d="M17 22v-6a7 7 0 1 1 14 0v6m-7 7v4"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <div class="device-cover" id="workspace-cover" hidden aria-label="Portfolio lock screen">
-      <div class="cover-hero">
-        <p data-clock="date">Portfolio workspace</p>
-        <time data-clock="time">—</time>
-        <p class="cover-name">SHARATH M B</p>
-      </div>
-      <div class="cover-card"><span class="cover-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 6 16 9v18l-16 9-16-9V15zM8 15l16 9 16-9M24 24v18m8-22.5V28"/></svg></span><div><strong>Applied AI &amp; Data Science</strong><p>Four projects with interactive 3D models</p></div></div>
-      <div class="cover-actions">
-        <button id="workspace-enter" type="button"><span class="unlock-chevron" aria-hidden="true">⌃</span> Enter workspace</button>
-        <a href="#work" id="workspace-skip">Go straight to projects</a>
-      </div>
-    </div>
-    <span class="device-home-indicator" aria-hidden="true"></span>
-  </div>
-</section>
-</dialog>
+<template id="ph-notes-template">
+  <p class="ph-lede">I’m Sharath M B, a final-year Artificial Intelligence and Data Science student from Karnataka.</p>
+  <h3>What I work on</h3>
+  <p>I fine-tune and evaluate language models and build retrieval pipelines. My projects include a Kannada policy Q&amp;A model, a local GraphRAG system, LLM guardrails, and an automated document Q&amp;A workflow.</p>
+  <h3>Education</h3>
+  <p>B.E. in Artificial Intelligence &amp; Data Science at Government Engineering College, Nargund, affiliated with VTU. Expected graduation: 2027.</p>
+  <h3>Tools I use</h3>
+  <p>Python, PyTorch, Hugging Face, FastAPI, GraphRAG, n8n, Docker, and GitHub Actions.</p>
+  <p><a href="#profile">More about me ↗</a></p>
+</template>
+<template id="ph-links-template">
+  <p class="ph-lede">Find my code, professional profile, and email.</p>
+  <ul class="ph-link-list">
+    <li><a href="https://github.com/sharathmb07">GitHub <span>sharathmb07 ↗</span></a></li>
+    <li><a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <span>Sharath M B ↗</span></a></li>
+    <li><a href="mailto:smb81980@gmail.com">Email <span>smb81980@gmail.com ↗</span></a></li>
+  </ul>
+</template>
 <dialog class="modal gallery-window" id="gallery-window" aria-label="3D project gallery">
   <div class="modal-bar"><span>3D PROJECT GALLERY</span><form method="dialog"><button aria-label="Close 3D gallery">×</button></form></div>
     <div class="exhibit" style="--accent:#f1d9d0">
@@ -1108,134 +1188,171 @@ function buildModels(T) {
 </script>
 <script>
 (() => {
-  const device=document.querySelector('.device'), cover=document.getElementById('workspace-cover');
-  const home=document.getElementById('workspace-home'), enter=document.getElementById('workspace-enter');
-  const lock=document.getElementById('workspace-lock'), skip=document.getElementById('workspace-skip');
-  const gallery=document.getElementById('gallery-window'), project=document.getElementById('project-window');
+  const device=document.getElementById('phone-device');
+  const viewport=device.querySelector('.phone-display');
+  const screen=document.getElementById('phone-home'), app=document.getElementById('phone-app'), lock=document.getElementById('phone-lock');
+  const unlock=document.getElementById('phone-unlock'), homeBar=document.getElementById('ph-homebar'), back=document.getElementById('ph-back');
+  const body=document.getElementById('ph-app-body'), content=document.getElementById('ph-app-content');
+  const gallery=document.getElementById('gallery-window'), detail=document.getElementById('project-window');
   const archive=new Map([...document.querySelectorAll('.case')].map(el=>[el.id,el]));
-  let lastProject='guardrails', lastLaunch=null, returnFromGallery=null;
-  const formats={
-    time:new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
-    short:new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short'}),
-    date:new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long'})
-  };
-  function clock(){
-    const now=new Date();
-    document.querySelectorAll('[data-clock]').forEach(e=>{e.textContent=formats[e.dataset.clock].format(now);});
-  }
-  clock();setInterval(clock,15000);
-  function setLocked(value, focus=false) {
-    device.classList.toggle('is-locked',value);
-    home.inert=value;
-    cover.hidden=!value;
-    if(value&&focus)enter.focus({preventScroll:true});
-    if(!value){
-      if(focus)home.querySelector('.home-apps a').focus({preventScroll:true});
+  let returnFocus=null,lastProject='guardrails',drag=null;
+  function setMode(mode,focus){
+    device.dataset.state=mode;
+    viewport.scrollLeft=viewport.scrollTop=0;
+    screen.inert=mode!=='home';
+    lock.inert=mode!=='locked';
+    app.inert=mode!=='app';
+    homeBar.setAttribute('aria-label',mode==='locked'?'Unlock the phone':'Return to phone home');
+    if(focus){
+      const target=mode==='locked'?unlock:mode==='app'?back:screen.querySelector('.ph-grid a');
+      requestAnimationFrame(()=>{target?.focus({preventScroll:true});viewport.scrollLeft=viewport.scrollTop=0;});
+    }
+    if(mode==='app'){
+      requestAnimationFrame(()=>{
+        if(device.dataset.state!=='app')return;
+        const top=device.getBoundingClientRect().top;
+        const safe=(document.querySelector('.header')?.offsetHeight||0)+7;
+        if(top<safe)window.scrollTo({top:Math.max(0,scrollY+top-safe),behavior:'instant'});
+      });
     }
   }
-  enter.addEventListener('click',()=>setLocked(false,true));
-  lock.addEventListener('click',()=>setLocked(true,true));
-  skip.addEventListener('click',()=>setLocked(false));
-  cover.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>7)setLocked(false);},{passive:true});
-  let touchStart=null;
-  cover.addEventListener('touchstart',e=>{touchStart=e.touches[0]?.clientY??null;},{passive:true});
-  cover.addEventListener('touchend',e=>{
-    if(touchStart!==null&&touchStart-(e.changedTouches[0]?.clientY??touchStart)>27)setLocked(false);
-    touchStart=null;
-  },{passive:true});
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!cover.hidden&&device.contains(document.activeElement))setLocked(false,true);
+  setMode('locked');
+  const hm=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const day=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long'});
+  function clock(){
+    const now=new Date();
+    document.querySelectorAll('[data-ph-clock]').forEach(el=>{el.textContent=hm.format(now);});
+    document.querySelectorAll('[data-ph-date]').forEach(el=>{el.textContent=day.format(now);});
+  }
+  clock();setInterval(clock,15000);
+  const mode=()=>device.dataset.state;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  unlock.addEventListener('click',e=>setMode('home',e.detail===0));
+  homeBar.addEventListener('click',e=>setMode('home',e.detail===0));
+  back.addEventListener('click',e=>setMode('home',e.detail===0));
+  document.getElementById('phone-relock').addEventListener('click',e=>setMode('locked',e.detail===0));
+
+  function swipeStart(e){
+    if(mode()!=='locked'||!e.isPrimary||e.button!==0)return;
+    drag={id:e.pointerId,start:e.clientY,current:e.clientY,target:e.target};
+    const target=e.target.closest('button')||e.currentTarget;
+    target.setPointerCapture?.(e.pointerId);
+  }
+  function swipeMove(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    drag.current=e.clientY;
+    const displacement=Math.min(0,drag.current-drag.start);
+    if(!reduced.matches&&displacement<-5){
+      device.classList.add('ph-dragging');
+      device.style.setProperty('--drag-y',displacement+'px');
+      device.style.setProperty('--drag-opacity',Math.max(.52,1+displacement/420));
+    }
+  }
+  function swipeEnd(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const moved=drag.start-e.clientY;
+    drag=null;
+    device.classList.remove('ph-dragging');
+    if(e.type==='pointerup'&&moved>48)setMode('home');
+    device.style.removeProperty('--drag-y');device.style.removeProperty('--drag-opacity');
+  }
+  [lock,homeBar].forEach(el=>{
+    el.addEventListener('pointerdown',swipeStart);
+    el.addEventListener('pointermove',swipeMove);
+    el.addEventListener('pointerup',swipeEnd);
+    el.addEventListener('pointercancel',swipeEnd);
   });
-  window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#hero'&&!cover.hidden)setLocked(false);});
-  function renderProject(slug, launch) {
-    const card=archive.get(slug);
-    if(!card||typeof project.showModal!=='function')return false;
-    lastProject=slug;lastLaunch=launch;
+  lock.addEventListener('wheel',e=>{if(mode()==='locked'&&e.deltaY>14){e.preventDefault();setMode('home');}},{passive:false});
+  device.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&mode()!=='home'&&!gallery.open){e.preventDefault();setMode('home',true);}
+  });
+
+  function button(label,callback) {
+    const el=document.createElement('button');
+    el.className='primary';el.type='button';el.textContent=label;el.addEventListener('click',callback);
+    return el;
+  }
+  const actions=()=>{const el=document.createElement('div');el.className='ph-app-actions';return el;};
+  function openGallery(slug,initiator){
+    if(typeof gallery.showModal!=='function')return;
+    returnFocus=initiator??document.activeElement;
+    if(slug)gallery.querySelector('[data-select="'+slug+'"]')?.click();
+    gallery.showModal();
+  }
+  function openPhoneApp(key,origin,keyboard){
+    const title=document.getElementById('ph-app-title'), kicker=document.getElementById('ph-app-kicker');
+    content.replaceChildren();
+    const project=archive.get(key);
+    if(project){
+      lastProject=key;
+      title.textContent=project.querySelector('h3').textContent;
+      kicker.textContent=project.querySelector('.case-kicker').textContent.trim();
+      const summary=project.querySelector('.case-summary').cloneNode(true);summary.className='ph-lede';
+      content.append(summary,...[...project.querySelectorAll('.tags,.flow,.breakdown')].map(el=>el.cloneNode(true)));
+      const links=actions();links.append(button('Rotate 3D model ↗',e=>openGallery(key,e.currentTarget)));
+      const source=project.querySelector('.sub-link');if(source)links.append(source.cloneNode(true));
+      content.append(links);
+    }else if(key==='notes'||key==='links'){
+      title.textContent=key==='notes'?'About me':'Connected platforms';
+      kicker.textContent=key==='notes'?'NOTES':'LINKS';
+      content.append(document.getElementById('ph-'+key+'-template').content.cloneNode(true));
+    }else if(key==='resume'){
+      title.textContent='Résumé';kicker.textContent='PROFILE';
+      const resume=document.querySelector('#resume .cv-body');
+      for(const el of resume.children){
+        if(el.tagName==='H2'||el.tagName==='BUTTON')continue;
+        const item=el.cloneNode(true);item.removeAttribute('id');content.append(item);
+      }
+      const links=actions();
+      links.append(button('Open printable résumé ↗',()=>document.querySelector('#resume').showModal()));
+      content.append(links);
+    }else if(key==='gallery'){
+      title.textContent='3D Gallery';kicker.textContent='MODEL VIEWER';
+      const summary=document.createElement('p');summary.className='ph-lede';
+      summary.textContent='Choose a project to rotate its model.';
+      const links=actions();
+      for(const [id,section] of archive)links.append(button(section.querySelector('h3').textContent+' ↗',e=>openGallery(id,e.currentTarget)));
+      content.append(summary,links);
+    }else return false;
+    body.scrollTop=0;
+    setMode('app',true);
+    return true;
+  }
+  device.querySelectorAll('[data-phone-app]').forEach(link=>link.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(openPhoneApp(link.dataset.phoneApp,link,e.detail===0))e.preventDefault();
+  }));
+
+  function renderCase(slug,launch){
+    const card=archive.get(slug);if(!card||typeof detail.showModal!=='function')return false;
+    lastProject=slug;
     document.getElementById('project-window-title').textContent=card.querySelector('h3').textContent;
     document.getElementById('project-window-summary').textContent=card.querySelector('.case-summary').textContent;
     document.getElementById('project-window-kind').textContent=card.querySelector('.case-kicker').textContent.trim();
-    const tile=home.querySelector('.home-apps [data-open-project="'+slug+'"] .app-tile');
-    const icon=document.createElement('div');icon.className='app-icon app-'+slug;
-    if(tile)icon.append(tile.cloneNode(true));
-    document.getElementById('project-window-icon').replaceChildren(icon);
-    const inner=document.getElementById('project-window-details');
-    inner.replaceChildren(...[...card.querySelectorAll('.flow,.breakdown')].map(el=>el.cloneNode(true)));
+    const tile=device.querySelector('[data-phone-app="'+slug+'"] .ph-tile');
+    const floating=document.createElement('span');floating.className='phone-icon ph-'+slug;
+    if(tile)floating.append(tile.cloneNode(true));
+    document.getElementById('project-window-icon').replaceChildren(floating);
+    document.getElementById('project-window-details').replaceChildren(...[...card.querySelectorAll('.flow,.breakdown')].map(el=>el.cloneNode(true)));
     document.getElementById('project-permalink').href='#'+slug+'-detail';
     const source=card.querySelector('.sub-link'), dest=document.getElementById('project-source');
     dest.hidden=!source;
     if(source)dest.href=source.href;else dest.removeAttribute('href');
-    project.showModal();
-    return true;
-  }
-  function renderGallery(slug) {
-    if(typeof gallery.showModal!=='function')return false;
-    if(slug)gallery.querySelector('[data-select="'+slug+'"]')?.click();
-    gallery.showModal();
+    detail.showModal();
     return true;
   }
   document.querySelectorAll('[data-open-project]').forEach(a=>a.addEventListener('click',e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(renderProject(a.dataset.openProject,a))e.preventDefault();
+    if(renderCase(a.dataset.openProject,a))e.preventDefault();
   }));
-  document.querySelectorAll('[data-launch-gallery]').forEach(a=>a.addEventListener('click',e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    if(renderGallery())e.preventDefault();
-  }));
-  // Switch windows without leaving keyboard focus in the hidden sheet.
   document.getElementById('project-rotate').addEventListener('click',()=>{
-    returnFromGallery=lastLaunch;
-    project.close('gallery');
-    renderGallery(lastProject);
+    detail.close('gallery');openGallery(lastProject);
   });
   document.querySelectorAll('#project-permalink,#featured-link').forEach(a=>a.addEventListener('click',()=>a.closest('dialog').close('link')));
-  gallery.addEventListener('close',()=>{if(gallery.returnValue!=='link'&&returnFromGallery?.isConnected)returnFromGallery.focus({preventScroll:true});returnFromGallery=null;gallery.returnValue='';});
-})();
-</script>
-<script>
-(() => {
-  const rail=document.getElementById('chapter-rail'), line=rail.querySelector('ol');
-  const nodes=[...rail.querySelectorAll('[data-section]')].map(a=>({a,s:document.getElementById(a.dataset.section)}));
-  const counter=document.getElementById('rail-counter'), start=document.getElementById('hero');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const tablet=document.getElementById('tablet-dialog');
-  tablet.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-    if(e.defaultPrevented||a.dataset.dialog||a.dataset.openProject||a.hasAttribute('data-launch-gallery'))return;
-    if(tablet.open)tablet.close('navigate');
-  }));
-  let active=-1,frame=0,retainUntil=0;
-  line.addEventListener('pointerdown',()=>{retainUntil=Date.now()+1700;},{passive:true});
-  function update(){
-    frame=0;
-    const scale=innerHeight;
-    const marker=Math.max(140,scale*.40);
-    let n=0;
-    for(let i=1;i<nodes.length;i++)if(nodes[i].s.getBoundingClientRect().top<=marker)n=i;
-    const room=document.documentElement.scrollHeight-innerHeight;
-    if(room>0 && scrollY>=room-8)n=nodes.length-1;
-    if(active!==n){
-      const prior=active;
-      active=n;
-      nodes.forEach((item,i)=>{
-        if(i===n){item.a.setAttribute('aria-current','location');item.s.classList.add('chapter-current');}
-        else{item.a.removeAttribute('aria-current');item.s.classList.remove('chapter-current');}
-      });
-      counter.textContent=String(n).padStart(2,'0')+' / 06';
-      const item=nodes[n].a.closest('li');
-      if(line.scrollWidth>line.clientWidth&&Date.now()>retainUntil&&prior!==n){
-        const center=line.scrollLeft+item.getBoundingClientRect().left-line.getBoundingClientRect().left
-          +(item.offsetWidth-line.clientWidth)*.5;
-        line.scrollTo({left:center,behavior:reduce.matches?'auto':'smooth'});
-      }
-    }
-    if(!reduce.matches&&scrollY<start.offsetHeight)
-      start.style.setProperty('--orbit-drift',Math.min(scrollY/45,12).toFixed(1)+'deg');
-  }
-  const queue=()=>{if(!frame)frame=requestAnimationFrame(update);};
-  addEventListener('scroll',queue,{passive:true});
-  addEventListener('resize',queue,{passive:true});
-  addEventListener('hashchange',queue);
-  document.addEventListener('toggle',queue,true);
-  queue();
+  gallery.addEventListener('close',()=>{
+    if(gallery.returnValue!=='link'&&returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
+    returnFocus=null;gallery.returnValue='';
+  });
 })();
 </script>
 </body>

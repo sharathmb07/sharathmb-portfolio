@@ -193,3 +193,10 @@ async def serve_frontend():
     if not FRONTEND_PATH.exists():
         raise HTTPException(status_code=404, detail="public/index.html not found")
     return FileResponse(FRONTEND_PATH)
+
+@app.get("/assets/sharath-lockscreen.webp", include_in_schema=False)
+async def serve_lockscreen_portrait():
+    image = BASE_DIR / "public" / "assets" / "sharath-lockscreen.webp"
+    if not image.is_file():
+        raise HTTPException(status_code=404, detail="Portrait not found")
+    return FileResponse(image, media_type="image/webp")
