@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fafaf8">
+<title>Local Agentic GraphRAG — Sharath M B</title>
+<meta name="description" content="A local retrieval system that follows relationships between facts to ground multi-hop answers.">
+<link rel="icon" href="../../fieldnotes/art/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fieldnotes/lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fieldnotes/lib/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fieldnotes/design.css">
+<script type="module" src="../../fieldnotes/site.js"></script>
+</head>
+<body id="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="../../#overview" class="brand" aria-label="SMB · Sharath M B home"><img src="../../fieldnotes/art/mark.svg" alt="" width="39" height="39">SMB</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="../../#overview">Overview</a>
+      <a href="../../#projects" aria-current="location">Projects</a>
+      <a href="../../#lab">Graph Lab</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a href="../../#contact" class="pill dark">Get in touch <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="circle menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap study">
+  <a href="../../#projects" class="text-link"><svg class="icon left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> All projects</a>
+  <div class="study-top">
+    <div>
+      <p class="micro">Case study 01 / Graph retrieval</p>
+      <h1>Local Agentic GraphRAG</h1>
+      <p>A local retrieval system that follows relationships between facts to ground multi-hop answers.</p>
+    </div>
+    <img src="../art/graphrag.svg" alt="" width="720" height="460">
+  </div>
+  <div class="study-body">
+    <aside><h2 class="micro">Built with</h2>
+      <ul><li>Python</li><li>GraphRAG</li><li>Knowledge Graphs</li><li>Local LLMs</li><li>Agentic Workflows</li></ul>
+
+      <a class="text-link" href="../../#lab">Explore Graph Lab <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </aside>
+    <div>
+      <section><h2>Problem</h2><p>A similarity search can find relevant passages but miss links across documents when a question depends on several connected facts.</p></section>
+      <section id="method"><h2>Method</h2><p>I extracted entities and relationships from the documents and stored them in a knowledge graph. A node represents an entity, such as a person or a place. A link describes how two entities relate.</p><p>Specialized agents follow those links to gather connected facts. A language model running locally then uses that context to write an answer.</p></section>
+      <section><h2>Limitations</h2><p>The path depends on what the graph contains. If a relationship is missing, following the graph alone cannot recover that link. This approach focuses on questions that need several facts.</p></section>
+    </div>
+  </div>
+  <a class="next-study" href="kannada.html"><span class="micro">Next project</span><span>Kannada Policy Q&amp;A with QLoRA <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+</article>
+</main>
+<footer id="contact">
+
+  <div class="wrap">
+    <h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:smb81980@gmail.com">smb81980@gmail.com <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="footline">
+      <div class="social">
+  <a href="https://github.com/sharathmb07">GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+      <div class="controls"><a href="#overview" class="back">Back to top <svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fafaf8">
+<title>Document Q&amp;A with n8n — Sharath M B</title>
+<meta name="description" content="A document Q&amp;A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.">
+<link rel="icon" href="../../fieldnotes/art/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fieldnotes/lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fieldnotes/lib/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fieldnotes/design.css">
+<script type="module" src="../../fieldnotes/site.js"></script>
+</head>
+<body id="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="../../#overview" class="brand" aria-label="SMB · Sharath M B home"><img src="../../fieldnotes/art/mark.svg" alt="" width="39" height="39">SMB</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="../../#overview">Overview</a>
+      <a href="../../#projects" aria-current="location">Projects</a>
+      <a href="../../#lab">Graph Lab</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a href="../../#contact" class="pill dark">Get in touch <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="circle menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap study">
+  <a href="../../#projects" class="text-link"><svg class="icon left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> All projects</a>
+  <div class="study-top">
+    <div>
+      <p class="micro">Case study 04 / Automation</p>
+      <h1>Document Q&amp;A with n8n</h1>
+      <p>A document Q&amp;A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.</p>
+    </div>
+    <img src="../art/n8n-rag.svg" alt="" width="720" height="460">
+  </div>
+  <div class="study-body">
+    <aside><h2 class="micro">Built with</h2>
+      <ul><li>n8n</li><li>Python</li><li>Gemini API</li><li>ChromaDB</li><li>LangChain</li></ul>
+      <a class="text-link" href="https://github.com/sharathmb07/RAG-using-LLM-n8n-">Source on GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+
+    </aside>
+    <div>
+      <section><h2>Problem</h2><p>Manually moving files and passing results between tools makes document Q&amp;A harder to repeat and validate.</p></section>
+      <section id="method"><h2>Method</h2><p>I used n8n to connect the stages of document Q&amp;A. The workflow ingests and indexes files, retrieves relevant passages from ChromaDB, then passes that context to Gemini to generate a response.</p><p>I added structured JSON validation so the next step in the workflow can read the output in a predictable format.</p></section>
+      <section><h2>Limitations</h2><p>JSON validation checks the structure of the answer. It cannot establish whether a claim is true. If retrieval misses the relevant passage, the generated answer may lack the evidence it needs.</p></section>
+    </div>
+  </div>
+  <a class="next-study" href="graphrag.html"><span class="micro">Next project</span><span>Local Agentic GraphRAG <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+</article>
+</main>
+<footer id="contact">
+
+  <div class="wrap">
+    <h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:smb81980@gmail.com">smb81980@gmail.com <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="footline">
+      <div class="social">
+  <a href="https://github.com/sharathmb07">GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+      <div class="controls"><a href="#overview" class="back">Back to top <svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

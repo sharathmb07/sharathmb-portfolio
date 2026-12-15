@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fafaf8">
+<title>LLM Evaluation &amp; Guardrails — Sharath M B</title>
+<meta name="description" content="An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.">
+<link rel="icon" href="../../fieldnotes/art/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fieldnotes/lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fieldnotes/lib/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fieldnotes/design.css">
+<script type="module" src="../../fieldnotes/site.js"></script>
+</head>
+<body id="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="../../#overview" class="brand" aria-label="SMB · Sharath M B home"><img src="../../fieldnotes/art/mark.svg" alt="" width="39" height="39">SMB</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="../../#overview">Overview</a>
+      <a href="../../#projects" aria-current="location">Projects</a>
+      <a href="../../#lab">Graph Lab</a>
+      <a href="../../#about">About</a>
+    </nav>
+    <a href="../../#contact" class="pill dark">Get in touch <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="circle menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<article class="wrap study">
+  <a href="../../#projects" class="text-link"><svg class="icon left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg> All projects</a>
+  <div class="study-top">
+    <div>
+      <p class="micro">Case study 03 / Model evaluation</p>
+      <h1>LLM Evaluation &amp; Guardrails</h1>
+      <p>An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.</p>
+    </div>
+    <img src="../art/guardrails.svg" alt="" width="720" height="460">
+  </div>
+  <div class="study-body">
+    <aside><h2 class="micro">Built with</h2>
+      <ul><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Ragas</li><li>DeepEval</li><li>Guardrails AI</li><li>Docker</li><li>GitHub Actions</li></ul>
+
+
+    </aside>
+    <div>
+      <section><h2>Problem</h2><p>A model can look great in a demo and still fail when a prompt is unusual or a new version changes its behavior.</p></section>
+      <section id="method"><h2>Method</h2><p>I used Ragas and DeepEval to automate checks for unsupported answers, prompt injection and changes in model behavior. I added checks to the continuous integration workflow so a regression can surface before deployment.</p><p>I also built a FastAPI proxy. It uses Pydantic and Guardrails AI to validate outputs as they pass through the proxy.</p></section>
+      <section><h2>Limitations</h2><p>The tests can flag failures they cover. A new prompt may still trigger unexpected behavior, and passing the checks cannot guarantee a safe or accurate response.</p></section>
+    </div>
+  </div>
+  <a class="next-study" href="n8n-rag.html"><span class="micro">Next project</span><span>Document Q&amp;A with n8n <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a>
+</article>
+</main>
+<footer id="contact">
+
+  <div class="wrap">
+    <h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:smb81980@gmail.com">smb81980@gmail.com <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="footline">
+      <div class="social">
+  <a href="https://github.com/sharathmb07">GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+      <div class="controls"><a href="#overview" class="back">Back to top <svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

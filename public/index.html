@@ -4,93 +4,196 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#f3f1ea">
-<title>Sharath M B — AI Field Notes</title>
-<meta name="description" content="Sharath M B’s selected AI and data science projects: GraphRAG, Kannada language models, guardrails and document automation.">
-<meta property="og:title" content="Sharath M B — AI Field Notes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,510&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Kannada:wght@700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#fafaf8">
+<title>Sharath M B — Applied AI &amp; Data Science</title>
+<meta name="description" content="AI and data science projects by Sharath M B, covering graph retrieval, Kannada fine-tuning, language model evaluation and document Q&amp;A.">
+<link rel="icon" href="fieldnotes/art/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fieldnotes/lib/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fieldnotes/lib/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fieldnotes/design.css">
 <script type="module" src="fieldnotes/site.js"></script>
 </head>
-<body>
-<a class="skip" href="#work">Skip to work</a>
-<header class="top wrap">
-<a href="#top" class="signature" aria-label="Sharath M B home"><span class="stamp">SM<span>↗</span></span><span>SHARATH M B<small>AI FIELD NOTES</small></span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav>
+<body id="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="#overview" class="brand" aria-label="SMB · Sharath M B home"><img src="fieldnotes/art/mark.svg" alt="" width="39" height="39">SMB</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#projects">Projects</a>
+      <a href="#lab">Graph Lab</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#contact" class="pill dark">Get in touch <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button class="circle menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
 </header>
-<main id="top">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-type">
-<p class="eyebrow"><span class="pulse"></span> PORTFOLIO / AI &amp; DATA SCIENCE</p>
-<h1 id="hero-title" data-enter>Finding the <em>signal.</em></h1>
-<p class="intro" data-enter>I’m <strong>Sharath M B</strong>. I build AI systems that find the right context, connect what matters, and are easier to test.</p>
-<div class="hero-links" data-enter><a class="pill solid" href="#work">Explore the work <span>↘</span></a><a class="textlink" href="https://github.com/sharathmb07">GitHub ↗</a></div>
-</div>
-<figure id="graph-scene" class="graph" aria-labelledby="graph-caption">
-<div class="scene-top"><span><i></i> SIGNAL LAB</span><span>FIG. 01 / GRAPH RETRIEVAL</span></div>
-<svg class="graph-poster" viewBox="0 0 480 440" aria-hidden="true">
-<defs>
-<radialGradient id="halo"><stop stop-color="#3d5df3" stop-opacity=".66"/><stop offset="1" stop-color="#11123c" stop-opacity="0"/></radialGradient>
-<pattern id="scatter" x="0" y="0" width="31" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="4" r=".65" fill="#9ea4ff"/><circle cx="18" cy="17" r=".52" fill="#787cec"/><circle cx="28" cy="8" r=".43" fill="#fff"/></pattern>
-<clipPath id="orbit-clip"><ellipse cx="244" cy="222" rx="153" ry="153"/></clipPath>
-</defs>
-<circle cx="245" cy="222" r="182" fill="url(#halo)"/>
-<circle cx="244" cy="222" r="150" fill="url(#scatter)" opacity=".85"/>
-<g fill="none" stroke="#939bff" stroke-width=".7" opacity=".7">
-<ellipse cx="244" cy="222" rx="154" ry="106" transform="rotate(-28 244 222)"/><ellipse cx="244" cy="222" rx="154" ry="53" transform="rotate(-28 244 222)"/><ellipse cx="244" cy="222" rx="80" ry="152" transform="rotate(-28 244 222)"/><circle cx="244" cy="222" r="153"/>
-<path d="m132 172 83-80 94 38 63 86-82 88-118 26-40-158 90 25 87-67m-94-38 7 105 68 107m-118 26 50-133 150 19"/>
-</g><g fill="#cbd1ff"><circle cx="132" cy="172" r="3.2"/><circle cx="215" cy="92" r="4"/><circle cx="309" cy="130" r="4.6"/><circle cx="372" cy="216" r="3"/><circle cx="290" cy="304" r="4.6"/><circle cx="172" cy="330" r="3.4"/><circle cx="222" cy="197" r="6" fill="#e4ff82"/></g>
-</svg>
-<p id="graph-status" class="scene-note" aria-hidden="true">CONTEXT → RELATIONSHIPS → ANSWER</p>
-<figcaption id="graph-caption"><div><strong>Connected evidence</strong><span>A visual model of a knowledge graph.</span></div><button id="motion" type="button" hidden aria-pressed="true">Motion on</button></figcaption>
-</figure>
+<main id="main">
+<section class="wrap hero" aria-labelledby="name">
+  <div class="intro">
+    <div class="byline micro"><img src="assets/sharath-lockscreen.webp" width="44" height="44" alt="Portrait of Sharath M B"><span>B.E. Student</span><b></b>Karnataka, India</div>
+    <h1 id="name">Sharath M B <em>AI &amp; Data Science</em></h1>
+    <p>I build AI systems that connect facts across documents, answer questions in Kannada, and check the reliability of language models.</p>
+    <div class="actions">
+      <a class="pill primary" href="#projects">Explore projects <svg class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+      <a class="external" href="https://github.com/sharathmb07"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.85.5 12.2c0 5.08 3.3 9.39 7.86 10.91.58.11.78-.25.78-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18.92-.26 1.9-.38 2.88-.38s1.96.12 2.88.38c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.13c0 .3.21.66.79.55a11.51 11.51 0 0 0-3.63-22.4Z"/></svg> GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </div>
+  <figure class="graph">
+    <div class="field">
+      <img width="1440" height="1140" src="fieldnotes/art/network.webp" fetchpriority="high" alt="A blue particle knot with a network of linked nodes.">
+    </div>
+    <figcaption>
+      <span class="micro"><span>Fig. 01</span> Knowledge graph</span>
+      <div class="controls">
+        <span class="drag" aria-hidden="true">Drag to rotate</span>
+        <button class="circle replay" hidden aria-label="Replay graph assembly" title="Replay graph assembly"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 4v6h6M3.7 10a8.4 8.4 0 1 1 .9 6"/></svg></button>
+        <button type="button" class="circle motion" hidden title="Pause motion" aria-label="Pause motion"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </figcaption>
+  </figure>
 </section>
-<div class="indexline wrap"><span>01 / SELECTED WORK</span><span>Four projects · 2026</span></div>
-<section class="work wrap" id="work" aria-labelledby="work-title">
-<div class="section-head"><div><p class="eyebrow">BUILT TO BE UNDERSTOOD</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Each project starts with a practical problem. Here’s what I built and how I approached it.</p></div>
-<div id="carousel" class="project-rail" aria-label="Selected projects" tabindex="0">
-<div data-slider>
-<article class="slide" aria-label="Local Agentic GraphRAG">
-<div class="card-graphic graph-thumb"><span>FIG. 02 / RETRIEVAL</span><svg viewBox="0 0 320 180" aria-hidden="true"><g stroke="#b9bfff" stroke-width="1.2" fill="none"><path d="M56 104 111 50 177 87 243 44 270 113 196 142 112 135 56 104 177 87 270 113M111 50l1 85 65-48 19 55 47-98"/></g><g fill="#bdc4ff"><circle cx="56" cy="104" r="6"/><circle cx="111" cy="50" r="8"/><circle cx="243" cy="44" r="7"/><circle cx="270" cy="113" r="5"/><circle cx="196" cy="142" r="6"/><circle cx="112" cy="135" r="4"/><circle cx="177" cy="87" r="11" fill="#e4ff82"/></g></svg></div>
-<div class="card-copy"><p class="eyebrow">01 / KNOWLEDGE RETRIEVAL</p><h3>Local Agentic GraphRAG</h3><p>Follow the relationships that ordinary document search can miss.</p><a href="#graphrag" class="textlink">Read GraphRAG case study ↗</a></div>
-</article>
-<article class="slide" aria-label="Kannada Policy Q&amp;A">
-<div class="card-graphic kannada-thumb"><span>FIG. 03 / LANGUAGE</span><strong lang="kn">ಕನ್ನಡ</strong></div>
-<div class="card-copy"><p class="eyebrow">02 / LANGUAGE MODELS</p><h3>Kannada Policy Q&amp;A</h3><p>Fine-tune a Kannada model for questions about Karnataka public services.</p><a href="#kannada" class="textlink">Read Kannada case study ↗</a></div>
-</article>
-<article class="slide" aria-label="LLM Evaluation and Guardrails">
-<div class="card-graphic shield-thumb"><span>FIG. 04 / EVALUATION</span><svg viewBox="0 0 320 180" aria-hidden="true"><path d="M159 28 219 48v43c0 31-17 51-60 73-43-22-60-42-60-73V48Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m130 91 18 18 39-42" fill="none" stroke="#165645" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="159" cy="90" r="79" fill="none" stroke="#165645" stroke-opacity=".4" stroke-dasharray="3 6"/></svg></div>
-<div class="card-copy"><p class="eyebrow">03 / MODEL RELIABILITY</p><h3>LLM Evaluation &amp; Guardrails</h3><p>Check model outputs and catch known regressions before release.</p><a href="#guardrails" class="textlink">Read Guardrails case study ↗</a></div>
-</article>
-<article class="slide" aria-label="Document Q&amp;A with n8n">
-<div class="card-graphic workflow-thumb"><span>FIG. 05 / AUTOMATION</span><svg viewBox="0 0 320 180" aria-hidden="true"><g fill="none" stroke="#582b69" stroke-width="3"><path d="M96 90h29c35 0 27-38 57-38h26m-83 38c35 0 27 38 57 38h26"/><rect x="52" y="65" width="44" height="50" rx="12"/><rect x="208" y="30" width="48" height="44" rx="12"/><rect x="208" y="106" width="48" height="44" rx="12"/></g><circle cx="125" cy="90" r="7" fill="#782c91"/></svg></div>
-<div class="card-copy"><p class="eyebrow">04 / WORKFLOW AUTOMATION</p><h3>Document Q&amp;A with n8n</h3><p>Automate the path from a document to an answer backed by its contents.</p><a href="#n8n-rag" class="textlink">Read n8n case study ↗</a></div>
-</article>
-</div>
-</div>
-<div class="rail-controls" hidden><span id="rail-status" class="eyebrow" aria-live="polite">01 / 04</span><div><button id="rail-prev" type="button" aria-label="Previous project">←</button><button id="rail-next" type="button" aria-label="Next project">→</button></div></div>
-<div class="case-list" aria-label="Project details">
-<details id="graphrag"><summary><span>01</span>Local Agentic GraphRAG<i aria-hidden="true">+</i></summary><div><p><strong>Problem:</strong> Similarity search can return useful passages but miss facts spread across documents.</p><p><strong>Approach:</strong> Extract entities and relationships into a knowledge graph. Specialized agents traverse connected evidence before a local language model synthesizes an answer.</p><p class="stack">Python / GraphRAG / Knowledge graphs / Local LLMs</p></div></details>
-<details id="kannada"><summary><span>02</span>Kannada Policy Q&amp;A<i aria-hidden="true">+</i></summary><div><p><strong>Problem:</strong> General-purpose models can fragment Kannada text, miss policy details, or invent an answer.</p><p><strong>Approach:</strong> Curated 300+ Kannada examples and used 4-bit QLoRA on an open-source model. Compared factual accuracy, script retention, refusals, and chrF++. This is a prototype, not official policy advice.</p><p class="stack">Python / PyTorch / Hugging Face / Unsloth / QLoRA</p></div></details>
-<details id="guardrails"><summary><span>03</span>LLM Evaluation &amp; Guardrails<i aria-hidden="true">+</i></summary><div><p><strong>Problem:</strong> A model update or an unusual prompt can cause regressions that a demo misses.</p><p><strong>Approach:</strong> Built evaluations using Ragas and DeepEval, with a FastAPI proxy for inline output validation. Added checks to CI. The checks reduce risk, not eliminate it.</p><p class="stack">FastAPI / Ragas / DeepEval / Pydantic / Guardrails AI</p></div></details>
-<details id="n8n-rag"><summary><span>04</span>Document Q&amp;A with n8n<i aria-hidden="true">+</i></summary><div><p><strong>Problem:</strong> Manually moving documents and model outputs makes Q&amp;A harder to repeat or validate.</p><p><strong>Approach:</strong> Used n8n to connect document ingestion, ChromaDB retrieval, Gemini generation, and structured JSON validation.</p><p class="stack">n8n / ChromaDB / Gemini API / Python</p><a class="textlink" href="https://github.com/sharathmb07/RAG-using-LLM-n8n-">View source code ↗</a></div></details>
-</div>
+<section class="wrap block projects" id="projects" aria-labelledby="project-title">
+  <div class="heading">
+    <h2 id="project-title">Selected projects<sup class="micro">(04)</sup></h2>
+    <div class="controls steps" hidden>
+      <button class="circle prev" aria-label="Previous project" aria-controls="rail"><svg class="icon left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      <button class="circle next" aria-label="Next project" aria-controls="rail"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="rail" id="rail" role="region" aria-label="Case studies">
+    <div class="track">
+      <article class="slide">
+        <a href="fieldnotes/cases/graphrag.html" draggable="false">
+          <div class="cover">
+            <img src="fieldnotes/art/graphrag.svg" alt="" width="720" height="460" draggable="false">
+            <span class="number micro">01</span>
+            <span class="jump"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+          <div class="category micro">Graph retrieval</div>
+          <h3>Local Agentic GraphRAG</h3>
+          <p>A local retrieval system that follows relationships between facts to ground multi-hop answers.</p>
+        </a>
+      </article>
+      <article class="slide">
+        <a href="fieldnotes/cases/kannada.html" draggable="false">
+          <div class="cover">
+            <img src="fieldnotes/art/kannada.svg" alt="" width="720" height="460" draggable="false">
+            <span class="number micro">02</span>
+            <span class="jump"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+          <div class="category micro">Fine-tuning</div>
+          <h3>Kannada Policy Q&amp;A with QLoRA</h3>
+          <p>A model fine-tuned in Kannada to answer questions about Karnataka public services and say when it lacks enough information.</p>
+        </a>
+      </article>
+      <article class="slide">
+        <a href="fieldnotes/cases/guardrails.html" draggable="false">
+          <div class="cover">
+            <img src="fieldnotes/art/guardrails.svg" alt="" width="720" height="460" draggable="false">
+            <span class="number micro">03</span>
+            <span class="jump"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+          <div class="category micro">Model evaluation</div>
+          <h3>LLM Evaluation &amp; Guardrails</h3>
+          <p>An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.</p>
+        </a>
+      </article>
+      <article class="slide">
+        <a href="fieldnotes/cases/n8n-rag.html" draggable="false">
+          <div class="cover">
+            <img src="fieldnotes/art/n8n-rag.svg" alt="" width="720" height="460" draggable="false">
+            <span class="number micro">04</span>
+            <span class="jump"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          </div>
+          <div class="category micro">Automation</div>
+          <h3>Document Q&amp;A with n8n</h3>
+          <p>A document Q&amp;A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.</p>
+        </a>
+      </article>
+    </div>
+  </div>
+  <span id="status" class="sr-only" role="status" aria-atomic="true"></span>
 </section>
-<div class="indexline wrap"><span>02 / PROFILE</span><span>Nargund · Karnataka</span></div>
-<section class="about wrap" id="about" aria-labelledby="about-title">
-<figure class="portrait"><img alt="Portrait of Sharath M B" src="assets/sharath-lockscreen.webp" width="940" height="940" loading="lazy"><figcaption>FIG. 06 / SHARATH M B</figcaption></figure>
-<div><p class="eyebrow">THE PERSON BEHIND THE WORK</p><h2 id="about-title">Hi, I’m <em>Sharath.</em></h2><p>I’m studying Artificial Intelligence &amp; Data Science at Government Engineering College, Nargund (VTU). My projects focus on language models, retrieval, evaluation, and automation.</p><p>I’m interested in AI, ML, and NLP roles where I can work on systems that are useful and testable.</p><a class="textlink" href="https://www.linkedin.com/in/sharathmb07">More on LinkedIn ↗</a></div>
+<section class="wrap block lab" id="lab" aria-labelledby="lab-title">
+  <div class="heading">
+    <h2 id="lab-title">Graph Lab</h2>
+    <span class="micro">Illustrative GraphRAG trace</span>
+  </div>
+  <div class="experiment">
+    <div class="experiment-copy">
+      <h3>From a question<br>to its <em>evidence.</em></h3>
+      <p>Follow two connections through my project notes. This example uses fixed text and runs entirely in your browser.</p>
+      <a class="text-link" href="fieldnotes/cases/graphrag.html">Read the GraphRAG case study <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="walk">
+      <div class="tabs" hidden>
+        <button id="step-0" aria-controls="panel-0"><span>01</span> Query</button><button id="step-1" aria-controls="panel-1"><span>02</span> Graph</button><button id="step-2" aria-controls="panel-2"><span>03</span> Evidence</button>
+      </div>
+      <div class="panels">
+        <section id="panel-0">
+          <h4 class="micro">Query</h4>
+          <p class="question">Which database retrieves passages for the document workflow that uses Gemini?</p>
+          <p>Start with the fact we know. Gemini generates the answer. We need to identify the workflow first, then find its retrieval step.</p>
+        </section>
+        <section id="panel-1">
+          <h4 class="micro">Graph</h4>
+          <ol class="hops">
+            <li><span>Gemini</span> generates answers for</li>
+            <li><span>Document Q&amp;A with n8n</span> retrieves passages from</li>
+            <li><span>ChromaDB</span></li>
+          </ol>
+          <p>The workflow links the language model to the database.</p>
+        </section>
+        <section id="panel-2">
+          <h4 class="micro">Evidence</h4>
+          <p class="answer">The database is <strong>ChromaDB.</strong></p>
+          <ol class="sources">
+            <li>In the n8n workflow, Gemini generates the response.</li>
+            <li>That same workflow retrieves relevant passages from ChromaDB.</li>
+          </ol>
+          <a href="fieldnotes/cases/n8n-rag.html#method" class="text-link">Source · Document Q&amp;A method <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </section>
+      </div>
+      <button hidden class="advance"></button>
+    </div>
+  </div>
 </section>
-<section class="contact wrap" id="contact" aria-labelledby="contact-title">
-<div class="contact-surface">
-<div id="contact-effect" aria-hidden="true"></div>
-<div class="contact-content"><p class="eyebrow">03 / CONTACT</p><h2 id="contact-title">Let’s <em>connect.</em></h2><p>For AI engineering, research, or an interesting problem to work on.</p>
-<div class="contact-links"><a class="pill light" href="mailto:smb81980@gmail.com">Email me ↗</a><a href="https://github.com/sharathmb07">GitHub ↗</a><a href="https://www.linkedin.com/in/sharathmb07">LinkedIn ↗</a></div></div>
-</div>
+<section class="wrap block about" id="about" aria-labelledby="about-title">
+  <div class="portrait">
+    <img src="assets/sharath-lockscreen.webp" width="940" height="940" loading="lazy" alt="Sharath M B">
+    <p class="micro"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Karnataka, India</p>
+  </div>
+  <div class="bio">
+    <h2 id="about-title">About <em>me</em></h2>
+    <p>I’m Sharath, an engineering student in Karnataka. My projects explore how language models use evidence and when they should say “I don’t know.”</p>
+    <div class="education">
+      <h3 class="micro">Education · Expected 2027</h3>
+      <p>Bachelor of Engineering (B.E.) in Artificial Intelligence and Data Science</p>
+      <span>Government Engineering College, Nargund<br>Visvesvaraya Technological University (VTU)</span>
+    </div>
+    <details><summary>Certifications</summary>
+      <ul><li>Agentic AI Certified Foundations Associate <span>· Oracle</span></li><li>AI &amp; Data Engineering <span>· Skill India Digital Hub</span></li><li>Programming &amp; Software Design <span>· Sololearn</span></li></ul>
+    </details>
+    <details><summary>Tools &amp; technologies</summary>
+      <ul><li>Generative AI · LLMs · Hugging Face Transformers · PEFT · TRL · Unsloth · PyTorch · QLoRA</li><li>RAG · GraphRAG · Agentic AI · Embeddings · LangChain · ChromaDB</li><li>Python · SQL · FastAPI · Pydantic · n8n · Pandas · NumPy</li><li>AWS · Docker · Git · GitHub Actions · Google Colab</li><li>Ragas · DeepEval · Guardrails AI</li></ul>
+    </details>
+  </div>
 </section>
 </main>
-<footer class="footer wrap"><span>SHARATH M B / AI FIELD NOTES</span><a href="#top">Back to top ↑</a></footer>
+<footer id="contact">
+  <div id="fluted" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:smb81980@gmail.com">smb81980@gmail.com <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <div class="footline">
+      <div class="social">
+  <a href="https://github.com/sharathmb07">GitHub <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+      <div class="controls"><button type="button" class="circle motion" hidden title="Pause motion" aria-label="Pause motion"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg><svg class="icon " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></svg></button><a href="#overview" class="back">Back to top <svg class="icon up" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
