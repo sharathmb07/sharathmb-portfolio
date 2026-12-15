@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sharathmb-portfolio.vercel.app/sitemap.xml

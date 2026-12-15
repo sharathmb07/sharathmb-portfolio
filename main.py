@@ -200,3 +200,12 @@ async def serve_lockscreen_portrait():
     if not image.is_file():
         raise HTTPException(status_code=404, detail="Portrait not found")
     return FileResponse(image, media_type="image/webp")
+
+@app.get("/robots.txt", include_in_schema=False)
+async def serve_robots():
+    return FileResponse(BASE_DIR / "public" / "robots.txt", media_type="text/plain")
+
+
+@app.get("/sitemap.xml", include_in_schema=False)
+async def serve_sitemap():
+    return FileResponse(BASE_DIR / "public" / "sitemap.xml", media_type="application/xml")
