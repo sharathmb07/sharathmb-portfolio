@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -209,3 +210,6 @@ async def serve_robots():
 @app.get("/sitemap.xml", include_in_schema=False)
 async def serve_sitemap():
     return FileResponse(BASE_DIR / "public" / "sitemap.xml", media_type="application/xml")
+
+
+app.mount("/fieldnotes", StaticFiles(directory=BASE_DIR / "public" / "fieldnotes"), name="fieldnotes")

@@ -1,7 +1,7 @@
 {
   "functions": {
     "main.py": {
-      "includeFiles": "{frontend/**,backend/**,public/index.html,public/robots.txt,public/sitemap.xml,public/assets/sharath-lockscreen.webp}"
+      "includeFiles": "{frontend/**,backend/**,public/index.html,public/robots.txt,public/sitemap.xml,public/assets/sharath-lockscreen.webp,public/fieldnotes/**}"
     }
   }
 }
