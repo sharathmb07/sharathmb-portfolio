@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sharath M B — AI &amp; Data Science Engineer | Portfolio</title>
-  <meta name="description" content="Personal AI &amp; Data Science portfolio of Sharath M B featuring Local Multi-Agent RAG System using GraphRAG, RAG using LLM (n8n), Oracle Agentic AI certification, and an interactive 3D AI assistant." />
+  <meta name="description" content="Personal AI &amp; Data Science portfolio of Sharath M B featuring Local Multi-Agent RAG System using GraphRAG, RAG using LLM (n8n), Oracle Agentic AI certification, the Recurring Task &amp; Escalation Tracker, and an interactive 3D project gallery." />
   <meta property="og:title" content="Sharath M B — AI &amp; Data Science Engineer" />
   <meta property="og:description" content="Explore Sharath M B's Generative AI, GraphRAG, and n8n automation projects and chat with his portfolio AI assistant." />
   <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       theme: {
         extend: {
           colors: {
@@ -70,10 +70,6 @@
       box-shadow: 0 24px 48px -16px rgba(61, 16, 34, 0.14);
     }
 
-    .hero-gradient-overlay {
-      background: linear-gradient(180deg, rgba(247, 243, 238, 0.04) 0%, rgba(247, 243, 238, 0.18) 55%, rgba(247, 243, 238, 0.92) 100%);
-    }
-
     .arch-node {
       transition: transform 0.25s ease, filter 0.25s ease;
     }
@@ -110,10 +106,67 @@
     }
 
     @media print {
-      header, #robot-widget, #hero-canvas, .no-print {
+      header, #robot-widget, .no-print {
         display: none !important;
       }
     }
+
+    /* The AI Workshop */
+    .studio { background: radial-gradient(ellipse at 16% 10%,#fffaf3 0%,#f7f0e9 58%,#efdfd5 100%); color:#341320; }
+    .studio-shell { max-width:1380px; margin:auto; padding:clamp(104px,13vh,154px) clamp(24px,5vw,78px) clamp(46px,8vh,100px); display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.32fr); align-items:center; gap:clamp(24px,5vw,88px); }
+    .studio-kicker, .studio-note, .studio-meta, .studio-hint { font:600 .66rem/1.4 ui-monospace,monospace; letter-spacing:.11em; }
+    .studio-kicker { color:#742e49; margin:0 0 1.35rem; }
+    .studio-kicker span, .studio-meta b { display:inline-block; width:.55rem; height:.55rem; margin-right:.45rem; border-radius:50%; background:#a83c62; }
+    .studio h1 { font:400 clamp(3.7rem,7.65vw,8rem)/.83 Georgia,serif; letter-spacing:-.075em; margin:0 0 1.65rem; }
+    .studio h1 em { color:#8a3654; }
+    .studio-copy { max-width:28rem; margin:0; font-size:clamp(.95rem,1.3vw,1.1rem); line-height:1.65; color:#643e4d; }
+    .studio-actions { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center; margin:1.35rem 0 1.7rem; }
+    .studio-primary, .studio-link { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; font-size:.81rem; font-weight:700; border-radius:100px; }
+    .studio-primary { background:#641b35; color:#fff5ee; padding:.6rem .95rem; }
+    .studio-primary:hover { background:#45142a; }
+    .studio-link { color:#611a34; text-decoration:underline; text-underline-offset:.22em; }
+    .studio-note { color:#74495b; }
+    .studio-note span { margin:0 .35rem; }
+    .studio-gallery { min-width:0; color:#fff1e8; background:#24111c; overflow:hidden; border:1px solid #6b4256; border-radius:24px; box-shadow:0 20px 40px -19px #6d324c,0 45px 85px -54px #3d1022; }
+    .studio-view { position:relative; height:clamp(255px,32vw,430px); isolation:isolate; background:radial-gradient(ellipse at 49% 68%,#70364d 0%,#341627 46%,#21101a 82%); overflow:hidden; }
+    #studio-canvas { width:100%; height:100%; display:block; visibility:hidden; touch-action:pan-y pinch-zoom; cursor:grab; }
+    #studio-canvas:active { cursor:grabbing; }
+    .studio-live #studio-canvas { visibility:visible; }
+    .studio-meta { pointer-events:none; position:absolute; z-index:2; inset:17px 16px auto; display:flex; justify-content:space-between; gap:.5rem; color:#f3d6d5; }
+    .studio-meta b { background:#f3a68c; width:.4rem; height:.4rem; box-shadow:0 0 8px #e4a387; }
+    .studio-hint { pointer-events:none; position:absolute; z-index:2; bottom:13px; left:16px; max-width:calc(100% - 70px); color:#fae1dc; background:#24111ce8; border:1px solid #99697d; border-radius:999px; padding:.4rem .65rem; letter-spacing:.04em; }
+    #studio-reset { position:absolute; z-index:3; bottom:10px; right:13px; width:44px; height:44px; border-radius:50%; background:#261220; border:1px solid #a57687; color:#fce6dc; font-size:1.2rem; }
+    .studio-schematic { position:absolute; inset:0; display:flex; gap:8%; align-items:center; justify-content:center; pointer-events:none; perspective:450px; }
+    .studio-schematic::before { content:""; position:absolute; inset:20% 5% 0; background:repeating-linear-gradient(0deg,transparent 0px 24px,#ce8a9c35 25px 26px),repeating-linear-gradient(90deg,transparent 0px 24px,#ce8a9c35 25px 26px); transform:rotateX(57deg); mask-image:radial-gradient(black,transparent 72%); }
+    .studio-schematic i { width:16%; aspect-ratio:1; transform:rotateX(24deg) rotateZ(45deg); border:1px solid #f5af9c; background:#5e264c88; box-shadow:inset 0 0 14px #f6c6ae44,0 0 12px #f6c6ae44,9px 12px 0 #411f35,9px 12px 0 1px #996d7e; }
+    .studio-schematic i:nth-child(2) { border-radius:50%; width:19%; border-style:dashed; }
+    .studio-live .studio-schematic { display:none; }
+    .studio-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid #694050; }
+    .studio-controls button { min-height:51px; padding:7px 5px; font-size:clamp(.66rem,1.1vw,.83rem); text-align:center; color:#f5d9d6; }
+    .studio-controls button + button { border-left:1px solid #694050; }
+    .studio-controls button span { margin-right:.3em; color:#f8ad98; font:600 .66rem ui-monospace,monospace; }
+    .studio-controls button:hover, .studio-controls button[aria-pressed=true] { background:#693146; color:#fff5ed; }
+    .studio-controls button[aria-pressed=true] { box-shadow:inset 0 -2px #f8ad98; }
+    .studio-caption { min-height:6rem; display:flex; gap:.65rem 1rem; align-items:center; justify-content:space-between; padding:13px 17px; }
+    .studio-caption h2 { font-size:.9rem; line-height:1.3; font-weight:700; margin:0 0 .2rem; }
+    .studio-caption p { color:#e5c5ca; font-size:.75rem; line-height:1.5; margin:0; }
+    .studio-caption a { color:#ffe2cd; flex-shrink:0; font-size:.75rem; font-weight:700; text-decoration:underline; text-underline-offset:.25em; padding:.7rem .05rem; }
+    .studio :focus-visible { outline:2px solid #953659; outline-offset:4px; }
+    .studio-gallery :focus-visible { outline-color:#ffe1ca; outline-offset:-3px; }
+    [id^=project-]:is(article) { scroll-margin-top:5.5rem; }
+    .glass-nav { background:#f7f3eef5; border-bottom:1px solid #641b3519; }
+    @media(max-width:800px) {
+      .studio-shell { grid-template-columns:1fr; padding-top:94px; gap:24px; }
+      .studio h1 { font-size:clamp(3.4rem,12vw,6rem); margin-bottom:1.15rem; }
+      .studio-note { display:none; }
+      .studio-actions { margin-bottom:0; }
+      .studio-view { height:clamp(240px,56vw,370px); }
+      #studio-reset { top:40px; bottom:auto; }
+      #robot-toggle-btn { left:auto!important; top:auto!important; width:50px; height:50px; right:9px; bottom:max(12px,env(safe-area-inset-bottom)); }
+      #robot-toggle-btn #robot-canvas { width:50px; height:50px; }
+    }
+    @media(max-width:380px) { .studio-shell { padding-inline:16px; } .studio-caption { flex-wrap:wrap; } .studio-caption a { padding:.2rem 0 .35rem; } }
+    @media print { .studio-gallery { display:none!important; } }
   </style>
 </head>
 <body class="bg-offwhite text-dark-burgundy selection:bg-burgundy selection:text-offwhite">
@@ -152,45 +205,38 @@
     </div>
   </header>
 
-  <!-- Full-Screen 3D Hero Environment -->
-  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block" aria-hidden="true"></canvas>
-    <div class="hero-gradient-overlay absolute inset-0 pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 text-center py-20">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/90 border border-burgundy/15 text-burgundy text-xs font-medium tracking-wide mb-8 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-burgundy"></span>
-        <span>AI &amp; Data Science Engineer</span>
+  <!-- Interactive 3D portfolio -->
+  <section id="hero" class="studio" aria-labelledby="studio-title">
+    <div class="studio-shell">
+      <div class="studio-intro">
+        <p class="studio-kicker"><span></span> SHARATH M B / PORTFOLIO</p>
+        <h1 id="studio-title">The AI<br><em>workshop.</em></h1>
+        <p class="studio-copy">I build AI systems that connect information and automate work. Explore three projects, from knowledge graphs to operations automation.</p>
+        <div class="studio-actions">
+          <a class="studio-primary" href="#projects">View all projects <span aria-hidden="true">↘</span></a>
+          <button id="hero-resume-btn" class="studio-link" type="button">View résumé <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="studio-note">AI &amp; DATA SCIENCE <span>•</span> KARNATAKA, INDIA</p>
       </div>
-
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-dark-burgundy leading-[1.06] mb-6">
-        Building Intelligence.<br />
-        <span class="text-burgundy">Creating Possibilities.</span>
-      </h1>
-
-      <p class="text-lg sm:text-2xl font-medium text-dark-burgundy/90 tracking-tight mb-3">
-        Sharath M B
-      </p>
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-dark-burgundy/70 leading-relaxed mb-10">
-        Engineering Generative AI systems, Local Multi-Agent GraphRAG architectures, and automated LLM workflows with clean precision.
-      </p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-burgundy text-offwhite text-sm font-medium hover:bg-dark-burgundy transition-all shadow-lg shadow-burgundy/20">
-          Explore My Work
-        </a>
-        <button id="hero-resume-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-offwhite/90 text-dark-burgundy border border-burgundy/25 text-sm font-medium hover:bg-cream transition-all">
-          Download Resume
-        </button>
+      <div id="studio-gallery" class="studio-gallery">
+        <div class="studio-view">
+          <div class="studio-meta"><span><b></b> PROJECT GALLERY</span><span id="studio-mode">PROJECT INDEX</span></div>
+          <canvas id="studio-canvas" aria-hidden="true"></canvas>
+          <div class="studio-schematic" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p id="studio-hint" class="studio-hint">Pick a project below to learn more.</p>
+          <button id="studio-reset" type="button" hidden aria-label="Reset 3D view" title="Reset 3D view">↺</button>
+        </div>
+        <div class="studio-controls" role="group" aria-label="Select a project">
+          <button type="button" data-studio="0" aria-pressed="true"><span>01</span> GraphRAG</button>
+          <button type="button" data-studio="1" aria-pressed="false"><span>02</span> n8n RAG</button>
+          <button type="button" data-studio="2" aria-pressed="false"><span>03</span> Task Tracker</button>
+        </div>
+        <div class="studio-caption">
+          <div aria-live="polite"><h2 id="studio-project-name">Local Multi-Agent RAG System using GraphRAG</h2><p id="studio-project-detail">Knowledge-graph retrieval with local LLM reasoning.</p></div>
+          <a id="studio-project-link" href="#project-graphrag">Case study <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
-
-    <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-xs font-medium text-dark-burgundy/60 hover:text-burgundy transition-colors" aria-label="Scroll to About section">
-      <span>Scroll</span>
-      <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-      </svg>
-    </a>
   </section>
 
   <!-- About Me Section -->
@@ -687,6 +733,7 @@
 
       projects.forEach((proj) => {
         const card = document.createElement('article');
+        card.id = 'project-' + proj.id;
         card.className = 'reveal apple-card rounded-3xl bg-cream/65 border border-burgundy/12 p-8 sm:p-12';
         card.innerHTML = `
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
@@ -979,206 +1026,236 @@
       // ==========================================
       // 4. THREE.JS 3D HERO & 3D ROBOT SCENES
       // ==========================================
-      function initHero3D() {
+      function initStudio() {
+        const gallery = document.getElementById('studio-gallery');
+        const canvas = document.getElementById('studio-canvas');
+        const buttons = [...gallery.querySelectorAll('[data-studio]')];
+        const title = document.getElementById('studio-project-name');
+        const detail = document.getElementById('studio-project-detail');
+        const link = document.getElementById('studio-project-link');
+        const mode = document.getElementById('studio-mode');
+        const hint = document.getElementById('studio-hint');
+        const reset = document.getElementById('studio-reset');
+        let active = 0, repaint = () => {};
+        function select(i) {
+          const project = projects[i];
+          active = i;
+          buttons.forEach((btn, n) => btn.setAttribute('aria-pressed', String(n === i)));
+          title.textContent = project.title;
+          detail.textContent = project.tagline;
+          link.href = '#project-' + project.id;
+          repaint();
+        }
+        buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+        select(0);
         if (typeof THREE === 'undefined') return;
-        const canvas = document.getElementById('hero-canvas');
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        const T = THREE;
+        const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer.outputEncoding = T.sRGBEncoding;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
+        const scene = new T.Scene();
+        const camera = new T.PerspectiveCamera(40, 1, 0.1, 100);
+        scene.add(new T.HemisphereLight(0xffead0, 0x541d4b, 1.35));
+        const light = new T.DirectionalLight(0xffdec1, 1.55);
+        light.position.set(-4, 7, 3);
+        scene.add(light);
+        const rim = new T.DirectionalLight(0xfa72af, 1.9);
+        rim.position.set(2, 3, -5);
+        scene.add(rim);
 
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0xF7F3EE, 0.036);
+        const plinth = new T.MeshStandardMaterial({ color:0x642d4c, roughness:.55, metalness:.48 });
+        const inlay = new T.MeshStandardMaterial({ color:0xdeb2a3, roughness:.45, metalness:.52 });
+        const colors = [0xffb387, 0xe8a0cd, 0xf0d3ac];
+        const accents = colors.map(color => new T.MeshStandardMaterial({
+          color, roughness:.38, metalness:.44, emissive:color, emissiveIntensity:.12
+        }));
+        const wires = colors.map(color => new T.LineBasicMaterial({ color, transparent:true, opacity:.85 }));
+        const floor = new T.Mesh(new T.CylinderGeometry(5.25,5.12,.34,64), plinth);
+        floor.position.y = -.57;
+        scene.add(floor);
+        const top = new T.Mesh(new T.CylinderGeometry(5.19,5.19,.07,64), new T.MeshStandardMaterial({
+          color:new T.Color(0x472a3e).convertSRGBToLinear(), roughness:.92, metalness:.06
+        }));
+        top.position.y = -.365;
+        scene.add(top);
+        function ring(parent,r,y,mat) {
+          const item = new T.Mesh(new T.TorusGeometry(r,.018,8,76),mat);
+          item.rotation.x = Math.PI / 2;
+          item.position.y = y;
+          parent.add(item);
+          return item;
+        }
+        ring(scene,5.18,-.32,inlay);
+        ring(scene,4.92,-.32,plinth);
+        ring(scene,4.74,-.32,plinth);
+        const grid = new T.GridHelper(28,32,0xc1799e,0x915071);
+        grid.position.y = -.76;
+        grid.material.transparent = true;
+        grid.material.opacity = .24;
+        scene.add(grid);
 
-        const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0.4, 12.5);
-
-        // Soft studio lighting
-        scene.add(new THREE.AmbientLight(0xF7F3EE, 0.95));
-        const keyLight = new THREE.DirectionalLight(0xFFF9F3, 1.35);
-        keyLight.position.set(7, 9, 8);
-        scene.add(keyLight);
-
-        const burgundyLight = new THREE.PointLight(0x641B35, 2.4, 28);
-        burgundyLight.position.set(-6, 4, 5);
-        scene.add(burgundyLight);
-
-        const creamLight = new THREE.PointLight(0xEDE4DC, 1.8, 24);
-        creamLight.position.set(6, -3, 4);
-        scene.add(creamLight);
-
-        const graphGroup = new THREE.Group();
-        scene.add(graphGroup);
-
-        // Node materials matching Burgundy + Off-White identity
-        const hubMat = new THREE.MeshStandardMaterial({
-          color: 0x641B35,
-          metalness: 0.62,
-          roughness: 0.18,
+        function put(parent, geometry, material, x, y, z) {
+          const item = new T.Mesh(geometry, material);
+          item.position.set(x,y,z); parent.add(item); return item;
+        }
+        function path(parent, points, mat, closed) {
+          const g = new T.BufferGeometry().setFromPoints(points.map(p => new T.Vector3(...p)));
+          parent.add(closed ? new T.LineLoop(g,mat) : new T.Line(g,mat));
+        }
+        const sharedSphere = new T.IcosahedronGeometry(.135,1);
+        const stationData = [[-2.9,.05],[0,-1.03],[2.9,.05]];
+        const stations = stationData.map(([x,z],i) => {
+          const stand = new T.Group();
+          stand.position.set(x,0,z);
+          scene.add(stand);
+          put(stand,new T.CylinderGeometry(1.22,1.25,.22,8),plinth,0,-.22,0);
+          put(stand,new T.CylinderGeometry(1.12,1.12,.09,8),inlay,0,-.085,0);
+          put(stand,new T.CylinderGeometry(1.1,1.08,.12,8),plinth,0,-.02,0);
+          const halo=ring(stand,1.25,-.31,accents[i]);
+          const art = new T.Group();
+          art.position.y = .82;
+          stand.add(art);
+          const badge = put(stand,new T.BoxGeometry(.6,.16,.08),accents[i],0,-.13,1.13);
+          badge.rotation.x = -.25;
+          return {stand, art, halo};
         });
-        const anchorMat = new THREE.MeshStandardMaterial({
-          color: 0x3D1022,
-          metalness: 0.72,
-          roughness: 0.16,
+
+        // GraphRAG: a connected polyhedron with bright document/relationship nodes.
+        const nodePoints = [
+          [-.86,-.18,.14],[-.35,.64,.62],[.36,.54,-.62],[.77,.18,.37],
+          [.41,-.43,-.45],[-.47,-.44,-.55],[.05,.88,.08],[0,-.05,0]
+        ];
+        const graph = stations[0].art;
+        [[0,1],[0,5],[0,7],[1,3],[1,6],[1,7],[2,4],[2,5],[2,6],[2,7],
+         [3,4],[3,6],[3,7],[4,5],[4,7],[5,7]].forEach(([a,b])=>path(graph,[nodePoints[a],nodePoints[b]],wires[0]));
+        nodePoints.forEach(([x,y,z],i)=>{
+          const dot=put(graph,sharedSphere,accents[0],x,y,z);
+          if (i===7) dot.scale.setScalar(1.6);
         });
-        const glassNodeMat = new THREE.MeshPhysicalMaterial({
-          color: 0xF7F3EE,
-          metalness: 0.12,
-          roughness: 0.08,
-          transparent: true,
-          opacity: 0.78,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.06,
-        });
 
-        // Build deterministic 3D neural knowledge graph constellation
-        const NODE_COUNT = 42;
-        const nodes = [];
-        const sphereGeo = new THREE.SphereGeometry(1, 28, 28);
-
-        for (let i = 0; i < NODE_COUNT; i++) {
-          // Golden-angle Fibonacci distribution in a wide ellipsoid
-          const phi = Math.acos(1 - (2 * (i + 0.5)) / NODE_COUNT);
-          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-          const ringScale = 3.2 + (i % 4) * 1.15;
-          const bx = Math.sin(phi) * Math.cos(theta) * ringScale * 1.38;
-          const by = Math.cos(phi) * ringScale * 0.82;
-          const bz = Math.sin(phi) * Math.sin(theta) * ringScale * 0.92 - 0.8;
-
-          const isHub = i % 7 === 0;
-          const isAnchor = i % 5 === 0 && !isHub;
-          const radius = isHub ? 0.34 : isAnchor ? 0.24 : 0.16;
-          const mat = isHub ? hubMat : isAnchor ? anchorMat : glassNodeMat;
-
-          const mesh = new THREE.Mesh(sphereGeo, mat);
-          mesh.scale.setScalar(radius);
-          mesh.position.set(bx, by, bz);
-          mesh.userData = {
-            bx, by, bz,
-            phase: i * 0.73,
-            speed: 0.45 + (i % 5) * 0.12,
-            amp: 0.16 + (i % 3) * 0.06,
-          };
-          graphGroup.add(mesh);
-          nodes.push(mesh);
+        // n8n: a central LLM core with three orbiting workflow paths.
+        const core = stations[1].art;
+        put(core,new T.IcosahedronGeometry(.37,1),accents[1],0,.14,0);
+        for (let n=0;n<3;n++) {
+          const orbit = new T.Group(); core.add(orbit);
+          orbit.position.y=.14;
+          orbit.rotation.set(.42 + n*.64,n*1.05,n*.8);
+          const r=.63+n*.21;
+          const hoop=put(orbit,new T.TorusGeometry(r,.027,10,60),accents[1],0,0,0);
+          const p=.75+n*2.4;
+          put(orbit,sharedSphere,inlay,Math.cos(p)*r,Math.sin(p)*r,0).scale.setScalar(.74);
         }
 
-        // Connect nearby nodes into knowledge-graph edges
-        const edges = [];
-        const MAX_DIST = 3.85;
-        for (let i = 0; i < NODE_COUNT; i++) {
-          for (let j = i + 1; j < NODE_COUNT; j++) {
-            const d = nodes[i].position.distanceTo(nodes[j].position);
-            if (d < MAX_DIST && edges.length < 95) {
-              edges.push([i, j]);
-            }
-          }
-        }
-
-        const linePositions = new Float32Array(edges.length * 2 * 3);
-        const lineGeo = new THREE.BufferGeometry();
-        lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-        const lineMat = new THREE.LineBasicMaterial({
-          color: 0x641B35,
-          transparent: true,
-          opacity: 0.26,
-        });
-        const lineSegments = new THREE.LineSegments(lineGeo, lineMat);
-        graphGroup.add(lineSegments);
-
-        // Pulsing data packets traversing edges (Multi-Agent RAG / GraphRAG flow)
-        const pulseMat = new THREE.MeshBasicMaterial({ color: 0x641B35 });
-        const pulseGeo = new THREE.SphereGeometry(0.065, 12, 12);
-        const pulses = [];
-        const PULSE_COUNT = Math.min(20, edges.length);
-        for (let i = 0; i < PULSE_COUNT; i++) {
-          const edgeIdx = Math.floor((i / PULSE_COUNT) * edges.length);
-          const mesh = new THREE.Mesh(pulseGeo, pulseMat);
-          graphGroup.add(mesh);
-          pulses.push({
-            mesh,
-            edgeIdx,
-            t: (i * 0.19) % 1,
-            speed: 0.16 + (i % 4) * 0.05,
-            dir: i % 2 === 0 ? 1 : -1,
+        // Tracker: stacked spreadsheet layers with rows and escalation rails.
+        const sheet = stations[2].art;
+        [-.37,.09,.55].forEach((y,n)=>{
+          const layer = new T.Group(); layer.position.y=y; layer.rotation.y = (n-1)*.16; sheet.add(layer);
+          put(layer,new T.BoxGeometry(1.42,.14,1.06),n===2?inlay:plinth,0,0,0);
+          path(layer,[[-.71,.078,-.53],[-.71,.078,.53],[.71,.078,.53],[.71,.078,-.53]],wires[2],true);
+          [-.31,-.06,.19].forEach((z,i)=>{
+            put(layer,new T.BoxGeometry(.14,.035,.1),accents[2],-.47,.08,z);
+            put(layer,new T.BoxGeometry(.55+i*.1,.025,.035),n===2?plinth:accents[2],.06,.088,z);
           });
-        }
-
-        // Two subtle orbital rings for refined depth
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: 0x641B35,
-          transparent: true,
-          opacity: 0.12,
         });
-        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(5.6, 0.015, 12, 120), ringMat);
-        ring1.rotation.set(Math.PI * 0.42, 0.25, 0);
-        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.012, 12, 120), ringMat);
-        ring2.rotation.set(-Math.PI * 0.35, -0.35, 0.2);
-        graphGroup.add(ring1, ring2);
+        [-.81,.81].forEach(x=>put(sheet,new T.CylinderGeometry(.026,.026,.95,8),accents[2],x,.09,.41));
+        path(scene,[[-3.9,-.315,1.93],[-1.2,-.315,1.93],[-.48,-.315,2.5],[.48,-.315,2.5],[1.2,-.315,1.93],[3.9,-.315,1.93]],wires[1]);
 
-        function syncEdges() {
-          const posArr = lineGeo.attributes.position.array;
-          for (let k = 0; k < edges.length; k++) {
-            const a = nodes[edges[k][0]].position;
-            const b = nodes[edges[k][1]].position;
-            const idx = k * 6;
-            posArr[idx] = a.x;
-            posArr[idx + 1] = a.y;
-            posArr[idx + 2] = a.z;
-            posArr[idx + 3] = b.x;
-            posArr[idx + 4] = b.y;
-            posArr[idx + 5] = b.z;
-          }
-          lineGeo.attributes.position.needsUpdate = true;
-        }
-        syncEdges();
-
-        let pointerX = 0;
-        let pointerY = 0;
-        window.addEventListener('pointermove', (e) => {
-          pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-          pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+        // Mouse/touch hit regions cover the art and bases, not empty floor.
+        const hitBoxes = stations.map(({stand},i)=>{
+          const mesh=put(stand,new T.BoxGeometry(2.48,2.12,2.22),new T.MeshBasicMaterial({visible:false}),0,.72,0);
+          mesh.userData.index=i; return mesh;
         });
-
-        window.addEventListener('resize', () => {
-          camera.aspect = window.innerWidth / window.innerHeight;
+        const raycaster=new T.Raycaster(), pointer=new T.Vector2();
+        let angle=.01, targetAngle=.01, frame=0, stopped=false, visible=true, drag=null;
+        let distance=17;
+        function draw() {
+          if (stopped || !visible) return;
+          camera.position.set(Math.sin(angle)*distance,distance*.52,Math.cos(angle)*distance);
+          camera.lookAt(0,.07,0);
+          stations.forEach(({art,halo},i)=>{
+            const rotation=[.24,-.13,.42][i]+(i === active ? .13 : 0);
+            const scale=i === active ? 1.1 : .93;
+            art.rotation.y=rotation;
+            art.position.y=i === active ? .91 : .79;
+            art.scale.setScalar(scale);
+            halo.visible=i===active;
+            accents[i].emissiveIntensity=i === active ? .28 : .10;
+          });
+          renderer.render(scene,camera);
+        }
+        function tick() {
+          frame=0;
+          if (stopped || !visible) return;
+          angle = prefersReducedMotion ? targetAngle : angle+(targetAngle-angle)*.23;
+          if (Math.abs(targetAngle-angle)<.001) angle=targetAngle;
+          draw();
+          if (angle!==targetAngle) schedule();
+        }
+        function schedule() { if (!frame && !stopped && visible) frame=requestAnimationFrame(tick); }
+        repaint=schedule;
+        function layout() {
+          if (stopped) return;
+          const width=canvas.clientWidth,height=canvas.clientHeight;
+          if (!width||!height) return;
+          camera.aspect=width/height;
+          distance=Math.max(12.3,14.2/camera.aspect);
           camera.updateProjectionMatrix();
-          renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        const clock = new THREE.Clock();
-        function animate() {
-          requestAnimationFrame(animate);
-          const dt = Math.min(clock.getDelta(), 0.05);
-          const t = clock.getElapsedTime();
-
-          if (!prefersReducedMotion) {
-            for (let i = 0; i < nodes.length; i++) {
-              const m = nodes[i];
-              const u = m.userData;
-              m.position.x = u.bx + Math.sin(t * u.speed + u.phase) * u.amp;
-              m.position.y = u.by + Math.cos(t * u.speed * 0.85 + u.phase) * u.amp;
-              m.position.z = u.bz + Math.sin(t * u.speed * 0.7 + u.phase) * (u.amp * 0.6);
-            }
-            syncEdges();
-
-            for (let i = 0; i < pulses.length; i++) {
-              const p = pulses[i];
-              p.t += dt * p.speed * p.dir;
-              if (p.t > 1) { p.t = 1; p.dir = -1; }
-              if (p.t < 0) { p.t = 0; p.dir = 1; }
-              const e = edges[p.edgeIdx];
-              p.mesh.position.lerpVectors(nodes[e[0]].position, nodes[e[1]].position, p.t);
-            }
-
-            graphGroup.rotation.y += (pointerX * 0.35 + t * 0.045 - graphGroup.rotation.y) * 0.04;
-            graphGroup.rotation.x += (pointerY * 0.22 - graphGroup.rotation.x) * 0.04;
-            ring1.rotation.z += 0.0008;
-            ring2.rotation.z -= 0.0006;
-          }
-
-          renderer.render(scene, camera);
+          renderer.setSize(width,height,false);
+          schedule();
         }
-        animate();
+        function pick(e) {
+          const rect=canvas.getBoundingClientRect();
+          pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+          raycaster.setFromCamera(pointer,camera);
+          return raycaster.intersectObjects(hitBoxes,false)[0]?.object.userData.index;
+        }
+        canvas.addEventListener('pointerdown',e=>{
+          if (!e.isPrimary || e.button!==0) return;
+          drag={id:e.pointerId, x:e.clientX, y:e.clientY, angle:targetAngle, moved:false};
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener('pointermove',e=>{
+          if (!drag || drag.id!==e.pointerId) return;
+          const dx=e.clientX-drag.x;
+          if (Math.hypot(dx,e.clientY-drag.y)>7) drag.moved=true;
+          if (drag.moved) {
+            targetAngle=Math.max(-.65,Math.min(.65,drag.angle-dx*.0055));
+            schedule();
+          }
+        });
+        canvas.addEventListener('pointerup',e=>{
+          if (!drag || drag.id!==e.pointerId) return;
+          if (!drag.moved) {const index=pick(e); if (index!==undefined) select(index);}
+          drag=null;
+        });
+        canvas.addEventListener('pointercancel',()=>{drag=null;});
+        canvas.addEventListener('lostpointercapture',()=>{drag=null;});
+        reset.addEventListener('click',()=>{targetAngle=.01; schedule();});
+        const observer = typeof ResizeObserver==='undefined' ? null : new ResizeObserver(layout);
+        observer?.observe(canvas);
+        if (!observer) window.addEventListener('resize',layout);
+        const intersection = typeof IntersectionObserver==='undefined' ? null : new IntersectionObserver(([entry])=>{
+          visible=entry.isIntersecting;
+          if (visible) schedule();
+        });
+        intersection?.observe(canvas);
+        canvas.addEventListener('webglcontextlost',()=>{
+          stopped=true;
+          observer?.disconnect();
+          intersection?.disconnect();
+          window.removeEventListener('resize',layout);
+          if(frame)cancelAnimationFrame(frame);
+          gallery.classList.remove('studio-live');
+          reset.hidden=true;
+          mode.textContent='PROJECT INDEX';
+          hint.textContent='Pick a project below to learn more.';
+        },{once:true});
+        layout();
+        draw();
+        gallery.classList.add('studio-live');
+        reset.hidden=false;
+        mode.textContent='INTERACTIVE 3D';
+        hint.textContent='Drag to rotate · Tap a model';
       }
 
       function initRobot3D() {
@@ -1320,10 +1397,13 @@
         requestAnimationFrame(step);
       }
 
+      try { initStudio(); } catch (error) {
+        console.info('3D scene unavailable; text project selector remains active.', error);
+      }
       window.addEventListener('load', () => {
-        initHero3D();
-        initRobot3D();
-        initRobotRoaming();
+        // Keep a stable button on smaller screens and when reduced motion is requested.
+        try { initRobot3D(); } catch (error) { console.info('3D assistant icon unavailable.', error); }
+        if (!prefersReducedMotion && window.matchMedia('(min-width: 1024px)').matches) initRobotRoaming();
       });
     })();
   </script>
