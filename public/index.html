@@ -579,7 +579,7 @@
 
       <div id="chat-messages" class="chat-scroll p-4 h-72 overflow-y-auto space-y-3 text-xs">
         <div class="bg-cream text-dark-burgundy p-3.5 rounded-2xl rounded-tl-sm max-w-[88%] leading-relaxed">
-          Hi! I&rsquo;m Sharath&rsquo;s 3D portfolio assistant. Ask me about his <strong>Local Multi-Agent RAG System using GraphRAG</strong>, <strong>RAG using LLM (n8n)</strong>, skills, or certifications.
+          Hi! I&rsquo;m Sharath&rsquo;s 3D portfolio assistant. Ask me about his <strong>Local Multi-Agent RAG System using GraphRAG</strong>, <strong>RAG using LLM (n8n)</strong>, the <strong>Recurring Task &amp; Escalation Tracker</strong>, skills, or certifications.
         </div>
       </div>
 
@@ -639,6 +639,16 @@
           solution: 'Engineered an end-to-end n8n automation workflow integrating REST APIs, ChromaDB vector retrieval, and Gemini LLM synthesis with structured JSON validation.',
           github: 'https://github.com/sharathmb07/RAG-using-LLM-n8n-',
           nodes: ['n8n Webhook Trigger', 'ChromaDB Retrieval', 'Multi-Agent Router', 'Gemini API', 'Validated JSON Output']
+        },
+        {
+          id: "recurring-task-tracker",
+          index: "03",
+          title: "Recurring Task & Escalation Tracker",
+          tagline: "A Google Sheets and Apps Script prototype for tracking recurring operations tasks from due date to resolution.",
+          stack: ["Google Sheets", "Google Apps Script", "JavaScript", "Workflow Automation"],
+          problem: "Recurring tasks can slip through when due dates, completion evidence, and manager follow-ups are tracked separately.",
+          solution: "Designed a task queue with completion evidence, a manager dashboard, and staged escalation for unresolved tasks. The prototype passed 22 local tests, including eight required scenarios. Alerts were simulated; live Google Sheets triggers were not tested.",
+          nodes: ["Task Schedule", "Employee Queue", "Completion Evidence", "Manager Review", "Leadership Escalation"]
         }
       ];
 
@@ -727,11 +737,11 @@
             <div class="flex flex-wrap gap-2">
               ${proj.stack.map((t) => `<span class="px-3.5 py-1.5 rounded-full bg-offwhite border border-burgundy/15 text-xs font-medium text-dark-burgundy">${t}</span>`).join('')}
             </div>
-            <div class="flex items-center gap-3 shrink-0">
+            ${proj.github ? `<div class="flex items-center gap-3 shrink-0">
               <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-burgundy text-offwhite text-xs font-semibold hover:bg-dark-burgundy transition-colors">
                 View on GitHub
               </a>
-            </div>
+            </div>` : ''}
           </div>
         `;
         projectsContainer.appendChild(card);

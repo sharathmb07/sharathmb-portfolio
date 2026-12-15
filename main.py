@@ -21,8 +21,7 @@ with DATA_PATH.open("r", encoding="utf-8") as f:
 
 REFUSAL_MESSAGE = (
     "I can only answer questions about Sharath M B's portfolio — including his "
-    "AI & Data Science skills, projects (Local Multi-Agent RAG System using GraphRAG "
-    "and RAG using LLM (n8n)), education, certifications, and contact links. "
+    "AI & Data Science skills, projects, education, certifications, and contact links. "
     "What would you like to know about Sharath?"
 )
 
@@ -49,7 +48,8 @@ PORTFOLIO_ALLOW_KEYWORDS = {
     "graduation", "resume", "cv", "contact", "email", "linkedin", "hire", "hiring",
     "intern", "internship", "role", "job", "recruiter", "about", "who", "location",
     "karnataka", "india", "hello", "hi", "hey", "thanks", "thank", "help", "work",
-    "experience", "background", "multi-agent", "automation", "cloud"
+    "experience", "background", "multi-agent", "automation", "cloud",
+    "recurring task", "escalation", "apps script", "google sheets", "tracker"
 }
 
 
@@ -62,11 +62,15 @@ def is_likely_in_scope(message: str) -> bool:
 
 def fallback_portfolio_answer(message: str) -> str:
     q = message.lower()
+    if any(k in q for k in ("recurring task", "escalation", "apps script", "google sheets", "tracker")):
+        tracker = next(p for p in PORTFOLIO_DATA["projects"] if p["name"] == "Recurring Task & Escalation Tracker")
+        return f"{tracker['name']}: {tracker['summary']} {tracker['solution']}"
     if any(k in q for k in ("project", "graphrag", "rag", "n8n", "multi-agent")):
         return (
-            "Sharath showcases two core AI projects: Local Multi-Agent RAG System using GraphRAG "
+            "Sharath showcases three projects: Local Multi-Agent RAG System using GraphRAG "
             "(knowledge-graph retrieval with local multi-agent LLM reasoning) and RAG using LLM (n8n) "
-            "(automated workflow with n8n, Gemini API, and ChromaDB at github.com/sharathmb07/RAG-using-LLM-n8n-)."
+            "(automated workflow with n8n, Gemini API, and ChromaDB at github.com/sharathmb07/RAG-using-LLM-n8n-), "
+            "and a Recurring Task & Escalation Tracker built with Google Sheets and Apps Script."
         )
     if any(k in q for k in ("skill", "stack", "tech", "python", "fastapi", "aws", "docker", "git")):
         return (

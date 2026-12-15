@@ -56,6 +56,18 @@
       "solution": "Engineered an end-to-end n8n automation workflow integrating REST APIs, ChromaDB vector retrieval, and Gemini LLM synthesis with structured JSON validation.",
       "tech_stack": ["n8n", "Gemini API", "Google AI Studio", "ChromaDB", "LangChain"],
       "github": "https://github.com/sharathmb07/RAG-using-LLM-n8n-"
+    },
+    {
+      "name": "Recurring Task & Escalation Tracker",
+      "summary": "A Google Sheets and Apps Script prototype for tracking recurring operations tasks from due date to resolution.",
+      "problem": "Recurring tasks can slip through when due dates, completion evidence, and manager follow-ups are tracked separately.",
+      "solution": "Designed a task queue with completion evidence, a manager dashboard, and staged escalation for unresolved tasks. The prototype passed 22 local tests, including eight required scenarios. Alerts were simulated; live Google Sheets triggers were not tested.",
+      "tech_stack": [
+        "Google Sheets",
+        "Google Apps Script",
+        "JavaScript",
+        "Workflow Automation"
+      ]
     }
   ],
   "certifications": [
