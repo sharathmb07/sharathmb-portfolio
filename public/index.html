@@ -214,7 +214,7 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
 .home-widgets{min-width:0;display:grid;gap:10px;grid-template-columns:1fr}
 .home-widget{min-width:0;position:relative;overflow:hidden;display:block;border-radius:clamp(13px,2.25vw,27px);border:1px solid #f7f3ee47;background:linear-gradient(145deg,#f9eee3eb,#ecd5d6ee);color:var(--deep);box-shadow:0 10px 25px #2a081736,inset 0 1px #fff9}
 .note-widget{padding:clamp(17px,2.4vw,30px)}
-.note-widget h1{font:700 clamp(1.7rem,3vw,3.15rem)/1.08 var(--sans);letter-spacing:-.06em;margin:.4em 0 .34em}
+.note-widget :is(h1,h2){font:700 clamp(1.7rem,3vw,3.15rem)/1.08 var(--sans);letter-spacing:-.06em;margin:.4em 0 .34em}
 .note-widget>p:not(.widget-kicker){font-size:clamp(.8rem,1.2vw,1.04rem);line-height:1.45;color:#583342}
 .note-rule{height:1px;background:#641b3540;margin:11px 0 7px}
 .note-widget .note-meta{font-size:.69rem!important;font-weight:600}
@@ -291,7 +291,7 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
  .device-screen{justify-content:flex-start;padding:8px 3px 0;gap:12px}
  .home-grid{grid-template-columns:1fr;gap:12px}
  .home-widgets{display:contents}
- .note-widget{grid-row:1;padding:13px 14px}.note-widget h1{font-size:1.74rem;margin:5px 0}
+ .note-widget{grid-row:1;padding:13px 14px}.note-widget :is(h1,h2){font-size:1.74rem;margin:5px 0}
  .note-widget>p:not(.widget-kicker){font-size:.82rem}
  .note-rule{margin:7px 0 5px}.note-widget .note-meta{font-size:.64rem!important}.widget-link{margin-top:3px;min-height:22px}
  .home-apps{grid-row:2;row-gap:9px}.app-tile{width:55px}.app-label{font-size:.65rem;min-height:1.1em}.app-icon{gap:4px}
@@ -303,18 +303,283 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
 }
 @media(max-width:360px){.status-name{display:none}.app-tile{width:49px}.device{min-height:612px}.workspace-top{font-size:.55rem}}
 @media(prefers-reduced-motion:reduce){.dock-link,.app-tile{transition:none}.app-icon:hover .app-tile,.dock-link:hover{transform:none}}
+
+/* Section-by-section story. Native scroll, original burgundy and off-white. */
+.story-mode{--story-rail-height:65px;padding-bottom:var(--story-rail-height)}
+.story-mode .header{background:#f7f3eef7}
+.story-tool{border:1px solid #641b355b;border-radius:4px;padding:0 .58rem;min-height:33px;font-size:.73rem;font-weight:600;color:var(--burgundy);background:none;white-space:nowrap}
+.story-tool:hover{background:#641b3510}
+.story-intro{position:relative;isolation:isolate;background:radial-gradient(ellipse at 74% 52%,#7e3851 0%,#5b1c35 45%,#3d1022 86%);color:var(--offwhite);overflow:hidden}
+.story-intro::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#f7f3ee0a calc(12.5% - 1px) 12.5%);pointer-events:none}
+.story-first{position:relative;min-height:calc(100svh - 131px);padding:clamp(23px,3.4vw,55px) 0 clamp(26px,3.7vw,54px);display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+.story-edition{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #f7f3ee55;padding-top:8px;font:500 .65rem/1.3 var(--mono);letter-spacing:.125em;color:#f4d9da}
+.story-edition b{display:inline-block;width:6px;height:6px;background:#ebc2c8;transform:rotate(45deg);margin-right:5px}
+.story-intro-main{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(10px,4vw,56px);align-items:center}
+.story-intro-copy{padding-block:14px}
+.story-intro .eyebrow{color:#f1c7ce;font-size:.69rem;letter-spacing:.18em}
+.story-intro h1{font:700 clamp(4.8rem,11.25vw,11.1rem)/.78 var(--sans);letter-spacing:-.105em;margin:clamp(15px,3vw,37px) 0 clamp(13px,2vw,28px)}
+.story-intro h1 em{font:500 italic .82em/.85 var(--serif);letter-spacing:-.055em;color:#f0c6cc;word-spacing:.055em}
+.story-intro h1>span{color:#f7f3ee;letter-spacing:-.085em}
+.story-lede{max-width:33rem;font-size:clamp(.98rem,1.45vw,1.18rem);color:#f0dcdf;line-height:1.58}
+.story-cover-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-top:19px}
+.story-cover-actions a{font-size:.88rem;font-weight:700;display:inline-flex;gap:7px;align-items:center;min-height:43px}
+.story-cover-actions .story-start{padding:6px 12px;border:1px solid #f7f3ee7a;border-radius:3px;background:#f7f3ee;color:var(--deep)}
+.story-cover-actions .story-start:hover{background:#efd4d8;text-decoration:none}
+.story-print{align-self:center;min-width:0;max-height:575px;aspect-ratio:1.1;filter:drop-shadow(0 15px 30px #3d102281)}
+.story-print svg{display:block;width:100%;height:100%}
+.intro-orbit{transform-origin:50% 49%;transform:rotate(var(--orbit-drift,0deg));transition:transform .16s linear}
+.story-scroll-note{display:inline-flex;gap:6px;align-items:center;justify-content:flex-start;align-self:flex-start;min-height:32px;color:#efcdd3;font:500 .65rem var(--mono);letter-spacing:.115em}
+.story-scroll-note span{display:grid;place-items:center;width:22px;aspect-ratio:1;border:1px solid #f7f3ee55;border-radius:50%;font-size:.79rem}
+.story-intro :focus-visible{outline-color:#f7f3ee}
+.story-mode #work{padding-top:0;border-top:none}
+.story-mode .work>.section-head{padding:17px 0 12px;margin-top:16px;border-bottom:1px solid #641b3552}
+.story-mode .work>.section-head h2{font-size:clamp(1.25rem,2.7vw,2.5rem);line-height:1.02;letter-spacing:-.055em;margin-top:4px}
+.story-mode .work>.section-head>p{font-size:.82rem;line-height:1.45;padding-bottom:0}
+.story-mode .editor-grid{display:block}
+.story-mode .editor-grid .case,.story-mode .editor-grid .case:nth-of-type(even){
+ display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:0 clamp(17px,5vw,80px);align-items:center;align-content:center;
+ min-height:calc(100svh - 130px);margin:0;padding:clamp(28px,7vh,86px) 0;border-top:none;border-bottom:1px solid #641b3552;
+}
+.story-mode .editor-grid .case .case-copy,.story-mode .editor-grid .case:nth-of-type(even) .case-copy{grid-column:1;grid-row:1;padding:12px 0 18px}
+.story-mode .editor-grid .case .case-visual,.story-mode .editor-grid .case:nth-of-type(even) .case-visual{grid-column:2;grid-row:1;height:clamp(335px,45vw,560px);margin:0;border-radius:2px 22px 2px 2px;border:1px solid #3d1022}
+.story-mode .editor-grid .case .case-detail{grid-column:1/-1;grid-row:2;margin-top:15px;padding:6px 0;border:0;border-top:1px solid #641b3543}
+.story-mode .editor-grid .case-detail[open]{padding:6px 0 14px}
+.story-mode .editor-grid .case .breakdown{grid-template-columns:repeat(3,minmax(0,1fr))}
+.story-mode .editor-grid .case h3{font:500 clamp(2.9rem,6vw,6rem)/.94 var(--serif);letter-spacing:-.075em;max-width:12ch;margin:11px 0 14px}
+.story-mode .editor-grid .case-summary{font-size:clamp(.99rem,1.3vw,1.15rem);max-width:30rem;line-height:1.55}
+.story-mode .editor-grid .case-kicker span{border-radius:0;font:500 .70rem var(--mono);padding:.37em .47em}
+.story-mode .editor-grid .tags{margin-top:17px}
+.story-mode .editor-grid .case-actions{margin-top:16px}
+.story-mode .editor-grid .case-actions a:first-child{color:#f7f3ee;background:#641b35;border-radius:3px;text-decoration:none;padding:5px 11px;min-height:42px}
+.story-mode .editor-grid .case-actions a:first-child:hover{background:#3d1022}
+.story-mode .editor-grid .scene-foot>span{letter-spacing:.09em;text-transform:uppercase}
+.story-mode .editor-grid .case-visual::after{font-size:clamp(9rem,17vw,17rem);top:8%;opacity:.8}
+.story-mode .story-next{display:inline-flex;align-items:center;gap:5px;margin-top:14px;min-height:32px;color:var(--burgundy);font:500 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.story-mode .profile{min-height:65svh;display:grid;align-items:center}
+.story-mode .contact{min-height:65svh}
+.story-rail{position:fixed;z-index:9;bottom:0;left:0;right:0;min-height:var(--story-rail-height);padding:6px 21px max(6px,env(safe-area-inset-bottom));background:#3d1022f7;color:#f7f3ee;backdrop-filter:blur(15px);border-top:1px solid #f7f3ee49;box-shadow:0 -9px 30px #3d102236}
+.story-rail-inner{display:flex;align-items:center;gap:17px;margin-inline:auto;width:min(1180px,100%)}
+.rail-kicker{font:500 .61rem/1.2 var(--mono);letter-spacing:.11em;white-space:nowrap;color:#edc4ca;margin-right:4px}
+.rail-kicker strong{display:block;color:#f7f3ee;margin-top:3px;letter-spacing:.07em}
+.story-rail ol{display:flex;gap:5px;list-style:none;padding:1px 3px 2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.story-rail ol::-webkit-scrollbar{display:none}
+.story-rail li{min-width:83px;flex:1}
+.story-rail a{display:grid;gap:4px;align-content:center;min-height:45px;padding:4px 5px 4px 8px;border-left:1px solid #f7f3ee51;color:#f4dfe1;border-radius:0 3px 3px 0;font-size:.72rem;line-height:1.05;white-space:nowrap}
+.story-rail a span{font:500 .59rem var(--mono);color:#ecc0c8}
+.story-rail a[aria-current="location"]{background:#f7f3ee;color:#3d1022;border-left-color:#f7f3ee}
+.story-rail a[aria-current="location"] span{color:#641b35}
+.story-rail a:hover:not([aria-current]){background:#f7f3ee2d;text-decoration:none}
+.story-rail a:focus-visible{outline-color:#e9b9c7;outline-offset:1px}
+.tablet-dialog{width:min(1400px,calc(100% - 22px));max-width:1400px}
+.tablet-dialog .workspace{width:min(100% - 18px,1350px);padding:10px 0}
+.tablet-dialog .workspace-top{display:none}
+.tablet-dialog .device{min-height:clamp(510px,44vw,650px)}
+.tablet-dialog .modal-bar{position:sticky;top:0;background:#f7f3ee;z-index:7}
+@media(max-width:850px){.story-mode .nav nav{gap:11px}.story-rail{padding-inline:7px}.story-rail-inner{gap:7px}.rail-kicker{display:none}.story-rail li{min-width:66px}}
+@media(max-width:720px){
+ .story-mode{--story-rail-height:58px}.story-first{min-height:calc(100svh - 116px);gap:7px}.story-intro-main{grid-template-columns:1fr;gap:7px}.story-intro-copy{padding:7px 0 0}
+ .story-intro h1{font-size:clamp(3.5rem,13.9vw,6.3rem);line-height:.83;margin:12px 0}
+ .story-intro h1 br{display:none}.story-intro h1 em{margin-left:.21em;word-spacing:.1em}
+ .story-print{max-height:clamp(205px,72vw,380px);justify-self:center;width:min(95%,465px);margin:-2px 0 -10px}.story-lede{font-size:.87rem;line-height:1.46}.story-cover-actions{margin-top:10px}
+ .story-edition{font-size:.48rem;letter-spacing:.08em}.story-scroll-note{font-size:.56rem}
+ .story-mode .editor-grid .case,.story-mode .editor-grid .case:nth-of-type(even){grid-template-columns:1fr;min-height:0;padding:24px 0 31px}
+ .story-mode .editor-grid .case .case-copy,.story-mode .editor-grid .case:nth-of-type(even) .case-copy{grid-column:1;grid-row:1;padding:6px 0 17px}
+ .story-mode .editor-grid .case .case-visual,.story-mode .editor-grid .case:nth-of-type(even) .case-visual{grid-column:1;grid-row:2;height:clamp(249px,68vw,394px)}
+ .story-mode .editor-grid .case .case-detail{grid-column:1;grid-row:3}
+ .story-mode .editor-grid .case .breakdown{grid-template-columns:1fr}
+ .story-mode .editor-grid .case h3{font-size:clamp(2.47rem,9vw,4.25rem);max-width:none}
+ .story-mode .editor-grid .case-summary{font-size:.95rem}
+ .story-mode .editor-grid .case-actions{margin-top:10px}
+ .story-mode .profile,.story-mode .contact{min-height:0}
+ .story-rail li{min-width:57px}
+ .story-rail a{font-size:.64rem;padding-inline:5px;min-height:42px}
+ .tablet-dialog .device{min-height:640px}
+}
+@media(max-width:410px){.story-mode .nav nav a[href="#profile"]{display:none}.story-tool{font-size:.64rem}.story-mode .nav nav{gap:8px}}
+@media(prefers-reduced-motion:reduce){.intro-orbit{transform:none;transition:none}}
+@media print{.story-rail{display:none!important}.story-mode{padding-bottom:0}}
 </style>
 </head>
-<body>
+<body class="story-mode">
 <a class="skip" href="#work">Skip to projects</a>
 <header class="header">
   <div class="shell nav">
     <a href="#top" class="brand" aria-label="Sharath M B home"><span class="mark" aria-hidden="true">S/M</span><span>SHARATH M B <small>APPLIED AI &amp; DATA SCIENCE</small></span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#profile">Profile</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#profile">Profile</a><a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a><button class="story-tool" type="button" data-dialog="tablet-dialog">Tablet view</button></nav>
   </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
 </header>
 <main id="top">
+  <section id="hero" class="story-intro" aria-labelledby="hero-title">
+    <div class="shell story-first">
+      <div class="story-edition"><span><b></b> ENGINEERING PORTFOLIO</span><span>AI &amp; DATA SCIENCE / KARNATAKA</span></div>
+      <div class="story-intro-main">
+        <div class="story-intro-copy">
+          <p class="eyebrow">00 / INTRO</p>
+          <h1 id="hero-title">Sharath<br><em>M B</em><span>.</span></h1>
+          <p class="story-lede">I build and test AI systems. Here are four projects, from a Kannada language model to a retrieval system that follows connections between facts.</p>
+          <div class="story-cover-actions"><a class="story-start" href="#guardrails">Start with the work <b aria-hidden="true">↓</b></a><a href="#resume" data-dialog="resume">Résumé <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="story-print" aria-hidden="true">
+          <svg viewBox="0 0 620 560" preserveAspectRatio="xMidYMid meet" fill="none">
+            <defs>
+              <linearGradient id="study-line" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3d5ca"/><stop offset=".45" stop-color="#b56f87"/><stop offset="1" stop-color="#f7f3ee"/></linearGradient>
+              <pattern id="study-grid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0v31" stroke="#f7f3ee" stroke-opacity=".14" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="45" y="35" width="530" height="480" fill="url(#study-grid)" opacity=".74"/>
+            <g stroke="#f7f3ee" stroke-opacity=".28">
+              <rect x="45" y="35" width="530" height="480" rx="2"/>
+              <path d="M310 24v502M33 274h554M46 35l529 480m0-480L46 515" stroke-dasharray="1 6"/>
+              <circle cx="310" cy="274" r="187"/>
+              <circle cx="310" cy="274" r="226" stroke-dasharray="2 9"/>
+            </g>
+            <g class="intro-orbit" stroke="url(#study-line)">
+              <ellipse cx="310" cy="274" rx="205" ry="94" transform="rotate(-28 310 274)" stroke-width="3"/>
+              <ellipse cx="310" cy="274" rx="205" ry="94" transform="rotate(32 310 274)" stroke-width="2"/>
+              <ellipse cx="310" cy="274" rx="204" ry="55" transform="rotate(87 310 274)" stroke-width="1.4"/>
+              <g stroke-width="1.2"><path d="M310 126l119 176-119 109-119-109zM310 126v285M191 302l119-40 119 40-119 49zM310 126l58 184-58 101-56-100z"/><path d="m254 311 56-49 58 48"/></g>
+              <circle cx="429" cy="302" r="5" fill="#f7f3ee"/><circle cx="191" cy="302" r="4" fill="#e4aab4"/><circle cx="310" cy="126" r="4" fill="#f7f3ee"/>
+            </g>
+            <g stroke="#f7f3ee" stroke-opacity=".69"><path d="M45 61V35h26M550 35h25v26M45 489v26h26m479 0h25v-26"/><path d="M79 478h26m-13-13v26M515 95h29m-14-15v30"/></g>
+            <g fill="#f7f3ee" opacity=".78" font-size="9" letter-spacing="2.3" font-family="monospace"><text x="62" y="56">S / M B</text><text x="62" y="507">FIG. 00 · SYSTEM STUDIES</text><text x="518" y="507">000–004</text></g>
+          </svg>
+        </div>
+      </div>
+      <a class="story-scroll-note" href="#guardrails"><span aria-hidden="true">↓</span> SCROLL OR SWIPE TO EXPLORE</a>
+    </div>
+  </section>
+  <section id="work" class="shell work" aria-labelledby="work-title">
+    <span id="projects" aria-hidden="true"></span>
+    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four projects. Follow them in order, or jump to any chapter using the index.</p></div>
+
+    <div class="editor-grid">
+      <article class="case" data-scroll-reveal id="guardrails" style="--accent:#f1d9d0" aria-labelledby="guardrails-title">
+        <div class="case-copy">
+          <p class="eyebrow case-kicker"><span>01</span> MODEL RELIABILITY</p>
+          <h3 id="guardrails-title">LLM Evaluation &amp; Guardrails</h3>
+          <p class="case-summary">An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Ragas</li><li>DeepEval</li></ul>
+          <div class="case-actions"><a href="#guardrails-detail" data-open-project="guardrails">Open case study <span aria-hidden="true">↘</span></a></div>
+          <a class="story-next" href="#kannada">Next: Kannada Q&amp;A <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="scene case-visual" data-model="guardrails" data-plate="01">
+          <div class="scene-label"><span><b></b> Guardrails / SYSTEM MODEL</span><span>01 / 04</span></div>
+          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="scene-foot"><span>Layered review gates</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+        </figure>
+        <details class="case-detail" id="guardrails-detail">
+          <summary>Guardrails: problem, build and evaluation</summary>
+          <div class="flow" aria-label="System flow"><span><b>01</b>Model response</span><span><b>02</b>Run evaluations</span><span><b>03</b>Apply guardrails</span><span><b>04</b>Report regressions</span></div>
+          <div class="breakdown">
+            <div><h4>The problem</h4><p>A model can look great in a demo and still fail when a prompt is unusual or a new version changes its behavior.</p></div>
+            <div><h4>What I built</h4><p>Built automated evaluation with Ragas and DeepEval, and a FastAPI proxy using Pydantic and Guardrails AI for inline validation. Added checks to the CI workflow so regressions can be caught before deployment.</p></div>
+            <div><h4>Evaluation &amp; scope</h4><p>The project covers checks for prompt injection, unsupported answers and model regressions. These checks reduce risk; they are not a guarantee that a model will never fail.</p></div>
+          </div>
+        </details>
+      </article>
+      <article class="case" data-scroll-reveal id="kannada" style="--accent:#ffbfd2" aria-labelledby="kannada-title">
+        <div class="case-copy">
+          <p class="eyebrow case-kicker"><span>02</span> LANGUAGE MODEL FINE-TUNING</p>
+          <h3 id="kannada-title">Kannada Policy Q&amp;A</h3>
+          <p class="case-summary">A model fine-tuned in Kannada to answer questions about Karnataka public services and say when it lacks enough information.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Unsloth</li><li>QLoRA</li></ul>
+          <div class="case-actions"><a href="#kannada-detail" data-open-project="kannada">Open case study <span aria-hidden="true">↘</span></a></div>
+          <a class="story-next" href="#graphrag">Next: GraphRAG <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="scene case-visual" data-model="kannada" data-plate="02">
+          <div class="scene-label"><span><b></b> Kannada Q&amp;A / SYSTEM MODEL</span><span>02 / 04</span></div>
+          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="scene-foot"><span>Token stream and adapter</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+        </figure>
+        <details class="case-detail" id="kannada-detail">
+          <summary>Kannada Q&amp;A: problem, build and evaluation</summary>
+          <div class="flow" aria-label="System flow"><span><b>01</b>Kannada dataset</span><span><b>02</b>4-bit QLoRA</span><span><b>03</b>Policy answers</span><span><b>04</b>Base vs. tuned evaluation</span></div>
+          <div class="breakdown">
+            <div><h4>The problem</h4><p>General-purpose models can fragment Kannada text, miss details in local policies, and invent an answer instead of saying they don't know.</p></div>
+            <div><h4>What I built</h4><p>Curated 300+ native Kannada instruction examples, including questions the model should decline. Fine-tuned a 2B–4B open-source model with 4-bit QLoRA within a 16 GB GPU budget.</p></div>
+            <div><h4>Evaluation &amp; scope</h4><p>Compared the base and tuned models on factual accuracy, Kannada-script retention, appropriate refusals, and chrF++. This is a project prototype, not official policy advice.</p></div>
+          </div>
+        </details>
+      </article>
+      <article class="case" data-scroll-reveal id="graphrag" style="--accent:#f7e4e5" aria-labelledby="graphrag-title">
+        <div class="case-copy">
+          <p class="eyebrow case-kicker"><span>03</span> KNOWLEDGE RETRIEVAL</p>
+          <h3 id="graphrag-title">Local Agentic GraphRAG</h3>
+          <p class="case-summary">A local retrieval system that follows relationships between facts to ground multi-hop answers.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>GraphRAG</li><li>Knowledge Graphs</li><li>Local LLMs</li><li>Agentic Workflows</li></ul>
+          <div class="case-actions"><a href="#graphrag-detail" data-open-project="graphrag">Open case study <span aria-hidden="true">↘</span></a></div>
+          <a class="story-next" href="#n8n-rag">Next: n8n RAG <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="scene case-visual" data-model="graphrag" data-plate="03">
+          <div class="scene-label"><span><b></b> GraphRAG / SYSTEM MODEL</span><span>03 / 04</span></div>
+          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="scene-foot"><span>Connected knowledge graph</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+        </figure>
+        <details class="case-detail" id="graphrag-detail">
+          <summary>GraphRAG: problem, build and evaluation</summary>
+          <div class="flow" aria-label="System flow"><span><b>01</b>Ingest documents</span><span><b>02</b>Extract entities</span><span><b>03</b>Traverse the graph</span><span><b>04</b>Synthesize an answer</span></div>
+          <div class="breakdown">
+            <div><h4>The problem</h4><p>A similarity search can find relevant passages but miss links across documents when a question depends on several connected facts.</p></div>
+            <div><h4>What I built</h4><p>Extracted entities and relationships into a knowledge graph. Specialized agents traverse connected context before a local language model synthesizes the answer.</p></div>
+            <div><h4>Evaluation &amp; scope</h4><p>The local design combines graph traversal with agentic reasoning. Its focus is questions that require several related facts, not just a single matching passage.</p></div>
+          </div>
+        </details>
+      </article>
+      <article class="case" data-scroll-reveal id="n8n-rag" style="--accent:#edc3cb" aria-labelledby="n8n-rag-title">
+        <div class="case-copy">
+          <p class="eyebrow case-kicker"><span>04</span> WORKFLOW AUTOMATION</p>
+          <h3 id="n8n-rag-title">Document Q&amp;A with n8n</h3>
+          <p class="case-summary">A document Q&amp;A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.</p>
+          <ul class="tags" aria-label="Technologies"><li>n8n</li><li>Python</li><li>Gemini API</li><li>ChromaDB</li><li>LangChain</li></ul>
+          <div class="case-actions"><a href="#n8n-rag-detail" data-open-project="n8n-rag">Open case study <span aria-hidden="true">↘</span></a><a href="https://github.com/sharathmb07/RAG-using-LLM-n8n-" class="sub-link">View code <span aria-hidden="true">↗</span></a></div>
+          <a class="story-next" href="#profile">Next: About <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="scene case-visual" data-model="n8n-rag" data-plate="04">
+          <div class="scene-label"><span><b></b> n8n RAG / SYSTEM MODEL</span><span>04 / 04</span></div>
+          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption class="scene-foot"><span>Document-to-answer pipeline</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
+        </figure>
+        <details class="case-detail" id="n8n-rag-detail">
+          <summary>n8n RAG: problem, build and evaluation</summary>
+          <div class="flow" aria-label="System flow"><span><b>01</b>Ingest files</span><span><b>02</b>Retrieve passages</span><span><b>03</b>Generate with Gemini</span><span><b>04</b>Validate output</span></div>
+          <div class="breakdown">
+            <div><h4>The problem</h4><p>Manually moving files and passing results between tools makes document Q&amp;A harder to repeat and validate.</p></div>
+            <div><h4>What I built</h4><p>Used n8n to orchestrate document ingestion, ChromaDB retrieval and Gemini response generation. Structured JSON validation keeps the output predictable for downstream steps.</p></div>
+            <div><h4>Project scope</h4><p>The project links indexing, retrieval and generation in one repeatable workflow. The source repository is linked below.</p></div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section id="profile" class="profile" aria-labelledby="profile-title">
+    <div class="shell profile-grid">
+      <div class="profile-copy" data-scroll-reveal id="about"><p class="eyebrow">02 / PROFILE</p><h2 id="profile-title">A little<br><em>about me.</em></h2><p>I'm Sharath, a final-year B.E. Artificial Intelligence and Data Science student at Government Engineering College, Nargund (VTU). I’m interested in applied AI, generative AI and ML engineering roles where I can work on real systems and measure how well they work.</p><a class="text-link" href="#resume" data-dialog="resume">Read the résumé <span aria-hidden="true">↗</span></a></div>
+      <div class="toolbox" data-scroll-reveal id="skills">
+        <div><span>01 / BUILD</span><strong>Python, FastAPI, SQL</strong><p>APIs, data processing, typed validation and automation.</p></div>
+        <div><span>02 / TRAIN &amp; RETRIEVE</span><strong>PyTorch, QLoRA, GraphRAG</strong><p>Hugging Face, Unsloth, embeddings and knowledge graphs.</p></div>
+        <div><span>03 / TEST &amp; SHIP</span><strong>Ragas, DeepEval, Docker</strong><p>Model evaluations, guardrails and GitHub Actions.</p></div>
+        <div><span>04 / CREDENTIAL</span><strong>Oracle Agentic AI</strong><p>Certified Foundations Associate.</p></div>
+        <details class="credentials" id="certifications"><summary>Other credentials</summary><p><strong>Skill India Digital Hub:</strong> AI &amp; Data Engineering, Agentic AI and BigQuery ML labs.</p><p><strong>Sololearn:</strong> Programming &amp; Software Design.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer id="contact" class="contact">
+    <div class="shell">
+      <p class="eyebrow">03 / CONTACT</p>
+      <h2>Let’s <em>talk.</em></h2>
+      <p>Open to applied AI, machine learning and generative AI opportunities.</p>
+      <div class="contact-links" data-scroll-reveal><a class="primary" href="mailto:smb81980@gmail.com">Email me <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/sharathmb07">GitHub <span aria-hidden="true">↗</span></a><button class="ask" type="button" data-dialog="assistant">Ask about my work <span aria-hidden="true">↗</span></button></div>
+      <div class="footerline"><span>SHARATH M B · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></div>
+    </div>
+  </footer>
+<nav class="story-rail" aria-label="Portfolio chapters" id="chapter-rail"><div class="story-rail-inner"><span class="rail-kicker">INDEX <strong id="rail-counter">00 / 06</strong></span><ol><li><a href="#hero" data-section="hero" aria-current="location"><span>00</span><b>Intro</b></a></li><li><a href="#guardrails" data-section="guardrails"><span>01</span><b>Guardrails</b></a></li><li><a href="#kannada" data-section="kannada"><span>02</span><b>Kannada</b></a></li><li><a href="#graphrag" data-section="graphrag"><span>03</span><b>GraphRAG</b></a></li><li><a href="#n8n-rag" data-section="n8n-rag"><span>04</span><b>n8n</b></a></li><li><a href="#profile" data-section="profile"><span>05</span><b>About</b></a></li><li><a href="#contact" data-section="contact"><span>06</span><b>Contact</b></a></li></ol></div></nav>
+<dialog class="modal tablet-dialog" id="tablet-dialog" aria-label="Tablet portfolio workspace">
+  <div class="modal-bar"><span>TABLET VIEW</span><form method="dialog"><button aria-label="Close tablet view">×</button></form></div>
   <section id="hero" class="workspace shell" aria-label="Sharath M B portfolio workspace">
   <div class="workspace-top"><span><b></b> PORTFOLIO WORKSPACE</span><a href="#work">Skip to case studies <span aria-hidden="true">↘</span></a></div>
   <div class="device">
@@ -324,7 +589,7 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
         <div class="home-widgets">
           <article class="home-widget note-widget">
             <p class="widget-kicker"><span></span> Profile notes</p>
-            <h1 id="hero-title">Hi, I’m Sharath.</h1>
+            <h2>Hi, I’m Sharath.</h2>
             <p>I build and test AI systems, from Kannada language models to knowledge-graph retrieval.</p>
             <div class="note-rule"></div>
             <p class="note-meta">B.E. AI &amp; Data Science · VTU 2027</p>
@@ -378,131 +643,7 @@ a,button,summary{-webkit-tap-highlight-color:#641b352a}.scene a,.scene button,.e
     <span class="device-home-indicator" aria-hidden="true"></span>
   </div>
 </section>
-  <section id="work" class="shell work" aria-labelledby="work-title">
-    <span id="projects" aria-hidden="true"></span>
-    <div class="section-head" data-scroll-reveal><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">Selected <em>work.</em></h2></div><p>Four applied AI projects. Rotate the models, then open a case study for the architecture, tools and evaluation.</p></div>
-
-    <div class="editor-grid">
-      <article class="case" data-scroll-reveal id="guardrails" style="--accent:#f1d9d0" aria-labelledby="guardrails-title">
-        <div class="case-copy">
-          <p class="eyebrow case-kicker"><span>01</span> MODEL RELIABILITY</p>
-          <h3 id="guardrails-title">LLM Evaluation &amp; Guardrails</h3>
-          <p class="case-summary">An evaluation engine and a FastAPI guardrail proxy that help catch unsafe model outputs and regressions before release.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Ragas</li><li>DeepEval</li></ul>
-          <div class="case-actions"><a href="#guardrails-detail" data-expand="guardrails">Read case study <span aria-hidden="true">↘</span></a></div>
-        </div>
-        <figure class="scene case-visual" data-model="guardrails" data-plate="01">
-          <div class="scene-label"><span><b></b> Guardrails / SYSTEM MODEL</span><span>01 / 04</span></div>
-          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M80 45h160v129H80z M103 23h159v129 M58 68h159v129"/><path d="m116 119 26 26 62-62" stroke-width="5"/></svg>
-          <canvas aria-hidden="true"></canvas>
-          <figcaption class="scene-foot"><span>Layered review gates</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
-        </figure>
-        <details class="case-detail" id="guardrails-detail">
-          <summary>Guardrails: problem, build and evaluation</summary>
-          <div class="flow" aria-label="System flow"><span><b>01</b>Model response</span><span><b>02</b>Run evaluations</span><span><b>03</b>Apply guardrails</span><span><b>04</b>Report regressions</span></div>
-          <div class="breakdown">
-            <div><h4>The problem</h4><p>A model can look great in a demo and still fail when a prompt is unusual or a new version changes its behavior.</p></div>
-            <div><h4>What I built</h4><p>Built automated evaluation with Ragas and DeepEval, and a FastAPI proxy using Pydantic and Guardrails AI for inline validation. Added checks to the CI workflow so regressions can be caught before deployment.</p></div>
-            <div><h4>Evaluation &amp; scope</h4><p>The project covers checks for prompt injection, unsupported answers and model regressions. These checks reduce risk; they are not a guarantee that a model will never fail.</p></div>
-          </div>
-        </details>
-      </article>
-      <article class="case" data-scroll-reveal id="kannada" style="--accent:#ffbfd2" aria-labelledby="kannada-title">
-        <div class="case-copy">
-          <p class="eyebrow case-kicker"><span>02</span> LANGUAGE MODEL FINE-TUNING</p>
-          <h3 id="kannada-title">Kannada Policy Q&amp;A</h3>
-          <p class="case-summary">A model fine-tuned in Kannada to answer questions about Karnataka public services and say when it lacks enough information.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>Hugging Face</li><li>Unsloth</li><li>QLoRA</li></ul>
-          <div class="case-actions"><a href="#kannada-detail" data-expand="kannada">Read case study <span aria-hidden="true">↘</span></a></div>
-        </div>
-        <figure class="scene case-visual" data-model="kannada" data-plate="02">
-          <div class="scene-label"><span><b></b> Kannada Q&amp;A / SYSTEM MODEL</span><span>02 / 04</span></div>
-          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M52 121c52-45 164-56 218-28M57 150c62 33 164 23 206-19M71 79c67-32 161-32 196 8"/><text x="160" y="165" text-anchor="middle" font-size="90" fill="currentColor" stroke="none">ಕ</text></svg>
-          <canvas aria-hidden="true"></canvas>
-          <figcaption class="scene-foot"><span>Token stream and adapter</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
-        </figure>
-        <details class="case-detail" id="kannada-detail">
-          <summary>Kannada Q&amp;A: problem, build and evaluation</summary>
-          <div class="flow" aria-label="System flow"><span><b>01</b>Kannada dataset</span><span><b>02</b>4-bit QLoRA</span><span><b>03</b>Policy answers</span><span><b>04</b>Base vs. tuned evaluation</span></div>
-          <div class="breakdown">
-            <div><h4>The problem</h4><p>General-purpose models can fragment Kannada text, miss details in local policies, and invent an answer instead of saying they don't know.</p></div>
-            <div><h4>What I built</h4><p>Curated 300+ native Kannada instruction examples, including questions the model should decline. Fine-tuned a 2B–4B open-source model with 4-bit QLoRA within a 16 GB GPU budget.</p></div>
-            <div><h4>Evaluation &amp; scope</h4><p>Compared the base and tuned models on factual accuracy, Kannada-script retention, appropriate refusals, and chrF++. This is a project prototype, not official policy advice.</p></div>
-          </div>
-        </details>
-      </article>
-      <article class="case" data-scroll-reveal id="graphrag" style="--accent:#f7e4e5" aria-labelledby="graphrag-title">
-        <div class="case-copy">
-          <p class="eyebrow case-kicker"><span>03</span> KNOWLEDGE RETRIEVAL</p>
-          <h3 id="graphrag-title">Local Agentic GraphRAG</h3>
-          <p class="case-summary">A local retrieval system that follows relationships between facts to ground multi-hop answers.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>GraphRAG</li><li>Knowledge Graphs</li><li>Local LLMs</li><li>Agentic Workflows</li></ul>
-          <div class="case-actions"><a href="#graphrag-detail" data-expand="graphrag">Read case study <span aria-hidden="true">↘</span></a></div>
-        </div>
-        <figure class="scene case-visual" data-model="graphrag" data-plate="03">
-          <div class="scene-label"><span><b></b> GraphRAG / SYSTEM MODEL</span><span>03 / 04</span></div>
-          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m47 125 69-65 76 47 66-64M47 125l80 57 65-75 83 59M116 60l11 122m65-75 66 74"/><g fill="currentColor"><circle cx="47" cy="125" r="6"/><circle cx="116" cy="60" r="6"/><circle cx="127" cy="182" r="6"/><circle cx="192" cy="107" r="9"/><circle cx="258" cy="43" r="6"/><circle cx="275" cy="166" r="6"/></g></svg>
-          <canvas aria-hidden="true"></canvas>
-          <figcaption class="scene-foot"><span>Connected knowledge graph</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
-        </figure>
-        <details class="case-detail" id="graphrag-detail">
-          <summary>GraphRAG: problem, build and evaluation</summary>
-          <div class="flow" aria-label="System flow"><span><b>01</b>Ingest documents</span><span><b>02</b>Extract entities</span><span><b>03</b>Traverse the graph</span><span><b>04</b>Synthesize an answer</span></div>
-          <div class="breakdown">
-            <div><h4>The problem</h4><p>A similarity search can find relevant passages but miss links across documents when a question depends on several connected facts.</p></div>
-            <div><h4>What I built</h4><p>Extracted entities and relationships into a knowledge graph. Specialized agents traverse connected context before a local language model synthesizes the answer.</p></div>
-            <div><h4>Evaluation &amp; scope</h4><p>The local design combines graph traversal with agentic reasoning. Its focus is questions that require several related facts, not just a single matching passage.</p></div>
-          </div>
-        </details>
-      </article>
-      <article class="case" data-scroll-reveal id="n8n-rag" style="--accent:#edc3cb" aria-labelledby="n8n-rag-title">
-        <div class="case-copy">
-          <p class="eyebrow case-kicker"><span>04</span> WORKFLOW AUTOMATION</p>
-          <h3 id="n8n-rag-title">Document Q&amp;A with n8n</h3>
-          <p class="case-summary">A document Q&amp;A workflow that automatically ingests files, retrieves relevant passages and generates grounded answers.</p>
-          <ul class="tags" aria-label="Technologies"><li>n8n</li><li>Python</li><li>Gemini API</li><li>ChromaDB</li><li>LangChain</li></ul>
-          <div class="case-actions"><a href="#n8n-rag-detail" data-expand="n8n-rag">Read case study <span aria-hidden="true">↘</span></a><a href="https://github.com/sharathmb07/RAG-using-LLM-n8n-" class="sub-link">View code <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="scene case-visual" data-model="n8n-rag" data-plate="04">
-          <div class="scene-label"><span><b></b> n8n RAG / SYSTEM MODEL</span><span>04 / 04</span></div>
-          <svg viewBox="0 0 320 228" class="scene-fallback" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M30 85h65v58H30zM127 53h65v58h-65zM224 85h65v58h-65zM94 114h16V81h17m65 0h15v33h17"/><path d="M45 104h35m-35 13h26m98-40h-27m111 29h18m-18 13h25"/></svg>
-          <canvas aria-hidden="true"></canvas>
-          <figcaption class="scene-foot"><span>Document-to-answer pipeline</span><div class="orbit" hidden><button type="button" data-orbit="-1" aria-label="Rotate model left" title="Rotate left">‹</button><button type="button" data-orbit="0" aria-label="Reset model view" title="Reset view">↺</button><button type="button" data-orbit="1" aria-label="Rotate model right" title="Rotate right">›</button></div></figcaption>
-        </figure>
-        <details class="case-detail" id="n8n-rag-detail">
-          <summary>n8n RAG: problem, build and evaluation</summary>
-          <div class="flow" aria-label="System flow"><span><b>01</b>Ingest files</span><span><b>02</b>Retrieve passages</span><span><b>03</b>Generate with Gemini</span><span><b>04</b>Validate output</span></div>
-          <div class="breakdown">
-            <div><h4>The problem</h4><p>Manually moving files and passing results between tools makes document Q&amp;A harder to repeat and validate.</p></div>
-            <div><h4>What I built</h4><p>Used n8n to orchestrate document ingestion, ChromaDB retrieval and Gemini response generation. Structured JSON validation keeps the output predictable for downstream steps.</p></div>
-            <div><h4>Project scope</h4><p>The project links indexing, retrieval and generation in one repeatable workflow. The source repository is linked below.</p></div>
-          </div>
-        </details>
-      </article>
-    </div>
-  </section>
-  <section id="profile" class="profile" aria-labelledby="profile-title">
-    <div class="shell profile-grid">
-      <div class="profile-copy" data-scroll-reveal id="about"><p class="eyebrow">02 / PROFILE</p><h2 id="profile-title">A little<br><em>about me.</em></h2><p>I'm Sharath, a final-year B.E. Artificial Intelligence and Data Science student at Government Engineering College, Nargund (VTU). I’m interested in applied AI, generative AI and ML engineering roles where I can work on real systems and measure how well they work.</p><a class="text-link" href="#resume" data-dialog="resume">Read the résumé <span aria-hidden="true">↗</span></a></div>
-      <div class="toolbox" data-scroll-reveal id="skills">
-        <div><span>01 / BUILD</span><strong>Python, FastAPI, SQL</strong><p>APIs, data processing, typed validation and automation.</p></div>
-        <div><span>02 / TRAIN &amp; RETRIEVE</span><strong>PyTorch, QLoRA, GraphRAG</strong><p>Hugging Face, Unsloth, embeddings and knowledge graphs.</p></div>
-        <div><span>03 / TEST &amp; SHIP</span><strong>Ragas, DeepEval, Docker</strong><p>Model evaluations, guardrails and GitHub Actions.</p></div>
-        <div><span>04 / CREDENTIAL</span><strong>Oracle Agentic AI</strong><p>Certified Foundations Associate.</p></div>
-        <details class="credentials" id="certifications"><summary>Other credentials</summary><p><strong>Skill India Digital Hub:</strong> AI &amp; Data Engineering, Agentic AI and BigQuery ML labs.</p><p><strong>Sololearn:</strong> Programming &amp; Software Design.</p></details>
-      </div>
-    </div>
-  </section>
-</main>
-  <footer id="contact" class="contact">
-    <div class="shell">
-      <p class="eyebrow">03 / CONTACT</p>
-      <h2>Let’s <em>talk.</em></h2>
-      <p>Open to applied AI, machine learning and generative AI opportunities.</p>
-      <div class="contact-links" data-scroll-reveal><a class="primary" href="mailto:smb81980@gmail.com">Email me <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/sharathmb07">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/sharathmb07">GitHub <span aria-hidden="true">↗</span></a><button class="ask" type="button" data-dialog="assistant">Ask about my work <span aria-hidden="true">↗</span></button></div>
-      <div class="footerline"><span>SHARATH M B · KARNATAKA, INDIA</span><a href="#top">BACK TO TOP ↑</a></div>
-    </div>
-  </footer>
+</dialog>
 <dialog class="modal gallery-window" id="gallery-window" aria-label="3D project gallery">
   <div class="modal-bar"><span>3D PROJECT GALLERY</span><form method="dialog"><button aria-label="Close 3D gallery">×</button></form></div>
     <div class="exhibit" style="--accent:#f1d9d0">
@@ -989,13 +1130,9 @@ function buildModels(T) {
     cover.hidden=!value;
     if(value&&focus)enter.focus({preventScroll:true});
     if(!value){
-      try{sessionStorage.setItem('portfolio-workspace-opened','yes');}catch{}
       if(focus)home.querySelector('.home-apps a').focus({preventScroll:true});
     }
   }
-  let first=true;
-  try{first=!sessionStorage.getItem('portfolio-workspace-opened');}catch{}
-  if(first&&!location.hash)setLocked(true);
   enter.addEventListener('click',()=>setLocked(false,true));
   lock.addEventListener('click',()=>setLocked(true,true));
   skip.addEventListener('click',()=>setLocked(false));
@@ -1023,7 +1160,7 @@ function buildModels(T) {
     document.getElementById('project-window-icon').replaceChildren(icon);
     const inner=document.getElementById('project-window-details');
     inner.replaceChildren(...[...card.querySelectorAll('.flow,.breakdown')].map(el=>el.cloneNode(true)));
-    document.getElementById('project-permalink').href='#'+slug;
+    document.getElementById('project-permalink').href='#'+slug+'-detail';
     const source=card.querySelector('.sub-link'), dest=document.getElementById('project-source');
     dest.hidden=!source;
     if(source)dest.href=source.href;else dest.removeAttribute('href');
@@ -1052,6 +1189,53 @@ function buildModels(T) {
   });
   document.querySelectorAll('#project-permalink,#featured-link').forEach(a=>a.addEventListener('click',()=>a.closest('dialog').close('link')));
   gallery.addEventListener('close',()=>{if(gallery.returnValue!=='link'&&returnFromGallery?.isConnected)returnFromGallery.focus({preventScroll:true});returnFromGallery=null;gallery.returnValue='';});
+})();
+</script>
+<script>
+(() => {
+  const rail=document.getElementById('chapter-rail'), line=rail.querySelector('ol');
+  const nodes=[...rail.querySelectorAll('[data-section]')].map(a=>({a,s:document.getElementById(a.dataset.section)}));
+  const counter=document.getElementById('rail-counter'), start=document.getElementById('hero');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const tablet=document.getElementById('tablet-dialog');
+  tablet.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    if(e.defaultPrevented||a.dataset.dialog||a.dataset.openProject||a.hasAttribute('data-launch-gallery'))return;
+    if(tablet.open)tablet.close('navigate');
+  }));
+  let active=-1,frame=0,retainUntil=0;
+  line.addEventListener('pointerdown',()=>{retainUntil=Date.now()+1700;},{passive:true});
+  function update(){
+    frame=0;
+    const scale=innerHeight;
+    const marker=Math.max(140,scale*.40);
+    let n=0;
+    for(let i=1;i<nodes.length;i++)if(nodes[i].s.getBoundingClientRect().top<=marker)n=i;
+    const room=document.documentElement.scrollHeight-innerHeight;
+    if(room>0 && scrollY>=room-8)n=nodes.length-1;
+    if(active!==n){
+      const prior=active;
+      active=n;
+      nodes.forEach((item,i)=>{
+        if(i===n){item.a.setAttribute('aria-current','location');item.s.classList.add('chapter-current');}
+        else{item.a.removeAttribute('aria-current');item.s.classList.remove('chapter-current');}
+      });
+      counter.textContent=String(n).padStart(2,'0')+' / 06';
+      const item=nodes[n].a.closest('li');
+      if(line.scrollWidth>line.clientWidth&&Date.now()>retainUntil&&prior!==n){
+        const center=line.scrollLeft+item.getBoundingClientRect().left-line.getBoundingClientRect().left
+          +(item.offsetWidth-line.clientWidth)*.5;
+        line.scrollTo({left:center,behavior:reduce.matches?'auto':'smooth'});
+      }
+    }
+    if(!reduce.matches&&scrollY<start.offsetHeight)
+      start.style.setProperty('--orbit-drift',Math.min(scrollY/45,12).toFixed(1)+'deg');
+  }
+  const queue=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue,{passive:true});
+  addEventListener('hashchange',queue);
+  document.addEventListener('toggle',queue,true);
+  queue();
 })();
 </script>
 </body>
