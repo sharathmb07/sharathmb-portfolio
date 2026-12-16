@@ -31,8 +31,11 @@ original résumé containing private contact information.
 
 ## iPhone controls and Siri
 
-- Swipe up from the lock screen. Drag down on the home screen to lock it again.
-  The Dock lock button and Arrow Down on the home screen do the same thing.
+- On touchscreens, swipe up from the bottom to unlock; drag down on Home to relock.
+  On a trackpad, scroll down to unlock and scroll up on Home to relock.
+  The Dock lock button and Arrow Down on the home screen still work.
+- Open an app by selecting its icon. Tap the bottom bar or drag it upward to
+  close the app. Short drags cancel, and the animations honor reduced motion.
 - Open **Siri** from the app grid, then type a question or tap a starter question.
   The app makes real same-origin requests to `POST /api/chat` in `main.py`.
   Run the FastAPI server above; opening the HTML file by itself does not run Siri.

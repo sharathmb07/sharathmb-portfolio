@@ -409,6 +409,13 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .siri-form button[aria-disabled=true]{opacity:.52;cursor:wait}
 :root[data-appearance="dark"] .app .siri-message{background:#302b3c;color:#f5f2fa}
 :root[data-appearance="dark"] .app .siri-user{background:#514291;color:#fff}
+/* The app layer animates to and from the launcher, independent of screen fades. */
+.device .app{transform-origin:50% 50%;transition:none;overflow:hidden}
+.device.app-exit[data-state="home"] .app{visibility:visible;opacity:1;pointer-events:none;transform:none}
+.device[data-state="app"] .home-indicator{width:52cqw;min-height:max(32px,4.6cqh)}
+.device[data-state="app"] .home-indicator span{transition:width .2s ease}
+.device[data-state="app"] .home-indicator:active span{width:84px}
+@media(prefers-reduced-motion:reduce){.device .home-indicator span{transition:none!important}}
 </style>
 </head>
 <body>
@@ -633,17 +640,67 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function state(mode,focus=null){
     phone.dataset.state=mode;
     home.inert=mode!=='home';lock.inert=mode!=='lock';app.inert=mode!=='app';
-    indicator.setAttribute('aria-label',mode==='lock'?'Swipe up to unlock the phone':'Go to home screen');
+    indicator.setAttribute('aria-label',mode==='lock'?'Swipe up to unlock the phone':mode==='app'?'Close app and return Home':'Home indicator');
     if(focus)focusOn(focus);
   }
   function hash(value){
     const url=new URL(location.href);url.hash=value?'#'+value:'';
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
+  const appFull={transform:'none',opacity:1,borderRadius:'0px'};
+  const appEase='cubic-bezier(.22,.8,.25,1)';
+  let appAnimation=null, appTarget=null, appDrag=null, appDragFrame=0;
+  function clearAppAnimation(){
+    const previous=appAnimation;appAnimation=null;previous?.cancel();
+    phone.classList.remove('app-exit');
+  }
+  function clearAppDrag(){
+    if(appDragFrame)cancelAnimationFrame(appDragFrame);
+    appDragFrame=0;appDrag=null;
+    for(const prop of ['transform','opacity','border-radius'])app.style.removeProperty(prop);
+  }
+  function appMotion(frames,duration,closing=false){
+    clearAppAnimation();
+    if(reduced.matches||typeof app.animate!=='function')return;
+    if(closing)phone.classList.add('app-exit');
+    const animation=app.animate(frames,{duration,easing:appEase,fill:'both'});
+    appAnimation=animation;
+    animation.onfinish=()=>{if(appAnimation===animation)clearAppAnimation();};
+  }
+  function iconFrame(launcher){
+    const tile=launcher?.querySelector('.tile')||launcher;
+    const screen=phone.querySelector('.screen').getBoundingClientRect();
+    const b=tile?.getBoundingClientRect();
+    const x=b&&b.width?b.left+b.width/2-(screen.left+screen.width/2):0;
+    const y=b&&b.height?b.top+b.height/2-(screen.top+screen.height/2):screen.height*.35;
+    const sx=b&&b.width?Math.max(.075,Math.min(.65,b.width/screen.width)):.18;
+    const sy=b&&b.height?Math.max(.055,Math.min(.45,b.height/screen.height)):.10;
+    return {transform:'translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sx.toFixed(4)+','+sy.toFixed(4)+')',
+      opacity:0,borderRadius:'44px'};
+  }
+  function draggedAppFrame(distance){
+    if(!distance||reduced.matches)return appFull;
+    const progress=Math.min(1,Math.max(0,distance)/Math.max(128,app.offsetHeight*.36));
+    return {transform:'translate3d(0,'+(-46*progress)+'px,0) scale('+(1-.23*progress)+')',
+      opacity:1-.17*progress,borderRadius:(33*progress)+'px'};
+  }
+  function animatedAppFrame(){
+    if(appDrag)return draggedAppFrame(appDrag.distance);
+    if(appAnimation&&phone.dataset.state==='app'){
+      const styles=getComputedStyle(app);
+      return {transform:styles.transform,opacity:Number(styles.opacity),borderRadius:styles.borderRadius};
+    }
+    return appFull;
+  }
   function returnHome(keyboard=false){
+    const isClosing=phone.dataset.state==='app';
+    const from=isClosing?animatedAppFrame():null;
+    const to=appTarget;
+    clearAppDrag();clearAppAnimation();
     closeSiri();
     current=null;shallowGallery=false;hash('home');
     state('home',keyboard?(lastLauncher||home.querySelector('[data-app="notes"]')):null);
+    if(isClosing&&to)appMotion([from,to],365,true);
   }
   function activateModel(id){
     if(!projects.has(id))id='guardrails';
@@ -722,11 +779,14 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function openApp(id,origin,keyboard=false,writeHash=true,subModel=null){
     const project=projects.get(id);
     if(!project&&!['notes','links','resume','gallery','search','siri'].includes(id))return false;
-    if(origin&&home.contains(origin)){
-      lastLauncher=origin;
-      const r=origin.getBoundingClientRect(), box=phone.getBoundingClientRect();
-      phone.style.setProperty('--origin',((r.left+r.width*.5-box.left)/box.width*100).toFixed(2)+'% '+((r.top+r.height*.5-box.top)/box.height*100).toFixed(2)+'%');
+    const entering=phone.dataset.state!=='app';
+    if(entering){
+      const launcher=origin||[...home.querySelectorAll('[data-app]')].find(node=>node.dataset.app===id&&node.classList.contains('icon'));
+      appTarget=iconFrame(launcher);
+      lastLauncher=launcher&&home.contains(launcher)?launcher:null;
     }
+    if(wheelDist){resetWheel();clearUnlockPaint();}
+    clearAppDrag();clearAppAnimation();
     shallowGallery=id==='gallery'&&!!subModel&&projects.has(current);
     const old=current;
     if(old==='siri')closeSiri();
@@ -826,6 +886,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(old==='gallery'&&id!=='gallery')shallowGallery=false;
     back.innerHTML='<span aria-hidden="true">‹</span> '+(shallowGallery?'Project':'Home');
     state('app',keyboard?back:null);scroll.scrollTop=0;
+    if(entering)appMotion([appTarget,appFull],440);
     // Always reset only the internal app scroller, never the outer viewport.
     requestAnimationFrame(()=>{scroll.scrollTop=0;});
     if(writeHash)hash(id==='gallery'&&subModel?'gallery/'+subModel:id);
@@ -880,10 +941,12 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     else if(phone.dataset.state==='app')returnHome(e.detail===0);
   });
   function returnLock(keyboard=false){
+    clearAppDrag();clearAppAnimation();
+    if(wheelDist){resetWheel();clearUnlockPaint();}
     closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
   }
   document.getElementById('lock-again').addEventListener('click',e=>returnLock(e.detail===0));
-  let unlockTimer=0, paintFrame=0, suppressClick=0, wheelDist=0, wheelTimer=0;
+  let unlockTimer=0, paintFrame=0, suppressClick=0, wheelDist=0, wheelTimer=0, wheelMode=null, wheelQuietUntil=0;
   const clamp01=value=>Math.max(0,Math.min(1,value));
   function clearUnlockPaint(){
     if(paintFrame)cancelAnimationFrame(paintFrame);
@@ -891,7 +954,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     phone.classList.remove('dragging','relocking');
     for(const key of ['--drag','--home-scale','--home-reveal','--status-reveal'])phone.style.removeProperty(key);
   }
-  function resetWheel(){clearTimeout(wheelTimer);wheelTimer=0;wheelDist=0;}
+  function resetWheel(){clearTimeout(wheelTimer);wheelTimer=0;wheelDist=0;wheelMode=null;}
   function settleUnlock(done,duration,keyboard=false,mode='lock'){
     resetWheel();clearTimeout(unlockTimer);
     phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
@@ -994,35 +1057,69 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(slide>52&&slide>vertical*1.5)closeApp(false);
   });
   app.addEventListener('pointercancel',()=>{appSwipe=null;});
-  let barSwipe=null;
   indicator.addEventListener('pointerdown',e=>{
-    if(phone.dataset.state==='app'&&e.isPrimary){barSwipe={id:e.pointerId,y:e.clientY};indicator.setPointerCapture?.(e.pointerId);}
+    if(phone.dataset.state!=='app'||!e.isPrimary||e.button!==0)return;
+    suppressClick=0;
+    appDrag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0,active:false};
+    indicator.setPointerCapture?.(e.pointerId);
   });
-  indicator.addEventListener('pointerup',e=>{
-    if(barSwipe?.id===e.pointerId&&barSwipe.y-e.clientY>40)returnHome(false);
-    barSwipe=null;
+  indicator.addEventListener('pointermove',e=>{
+    if(appDrag?.id!==e.pointerId||phone.dataset.state!=='app')return;
+    const dy=appDrag.y-e.clientY, dx=Math.abs(appDrag.x-e.clientX);
+    if(!appDrag.active&&dy>8&&dy>dx){
+      appDrag.active=true;clearAppAnimation();
+    }
+    if(!appDrag.active)return;
+    appDrag.distance=Math.max(0,dy);
+    if(!appDragFrame&&!reduced.matches)appDragFrame=requestAnimationFrame(()=>{
+      appDragFrame=0;
+      if(!appDrag?.active)return;
+      const frame=draggedAppFrame(appDrag.distance);
+      app.style.transform=frame.transform;
+      app.style.opacity=frame.opacity;
+      app.style.borderRadius=frame.borderRadius;
+    });
   });
-  indicator.addEventListener('pointercancel',()=>{barSwipe=null;});
-  // Trackpads and mouse wheels both emit wheel events. Accumulate vertical
-  // movement, but never consume pinch zoom or tiny/horizontal gestures.
+  function releaseAppDrag(e){
+    if(appDrag?.id!==e.pointerId)return;
+    const distance=appDrag.y-e.clientY;
+    const moved=appDrag.active||Math.hypot(e.clientX-appDrag.x,e.clientY-appDrag.y)>12;
+    if(e.type==='pointerup'&&appDrag.active&&distance>=Math.max(44,app.offsetHeight*.078)){
+      appDrag.distance=distance;suppressClick=performance.now()+360;returnHome();return;
+    }
+    const from=appDrag.active?draggedAppFrame(appDrag.distance):null;
+    if(moved)suppressClick=performance.now()+360;
+    clearAppDrag();
+    if(from&&phone.dataset.state==='app')appMotion([from,appFull],270);
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])indicator.addEventListener(type,releaseAppDrag);
+  // Positive scroll unlocks; the reverse two-finger scroll relocks from Home.
+  // Web browsers report trackpad and mouse-wheel input through the same event.
   window.addEventListener('wheel',e=>{
-    if(phone.dataset.state!=='lock'||gesture||e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
-    if(!wheelDist&&e.deltaY<=0)return;
-    e.preventDefault();
+    const mode=phone.dataset.state;
+    if(!['home','lock'].includes(mode)||gesture||e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    const now=performance.now();
+    if(now<wheelQuietUntil)return;
     const height=Math.max(1,lock.offsetHeight);
     const factor=e.deltaMode===1?16:e.deltaMode===2?height:1;
+    const delta=e.deltaY*factor*(mode==='lock'?1:-1);
+    if(wheelMode&&wheelMode!==mode){resetWheel();clearUnlockPaint();}
+    if(!wheelDist&&delta<=0)return;
+    e.preventDefault();
     const threshold=Math.max(64,Math.min(104,height*.13));
-    wheelDist=Math.max(0,Math.min(height*.33,wheelDist+e.deltaY*factor));
+    wheelMode=mode;
+    wheelDist=Math.max(0,Math.min(height*.33,wheelDist+delta));
     clearTimeout(wheelTimer);
-    if(!reduced.matches&&wheelDist>4)paintSwipe('lock',wheelDist,height);
+    if(!reduced.matches&&wheelDist>4)paintSwipe(mode,wheelDist,height);
     if(wheelDist>=threshold){
-      settleUnlock(true,Math.round(340+135*(1-clamp01(wheelDist/height))));
+      wheelQuietUntil=now+280;
+      settleUnlock(true,Math.round(340+135*(1-clamp01(wheelDist/height))),false,mode);
     }else if(wheelDist<=4){
-      if(phone.classList.contains('dragging'))settleUnlock(false,300);
+      if(phone.classList.contains('dragging')||phone.classList.contains('relocking'))settleUnlock(false,300,false,mode);
       else resetWheel();
     }else{
       wheelTimer=setTimeout(()=>{
-        if(phone.dataset.state==='lock')settleUnlock(false,300);
+        if(phone.dataset.state===mode)settleUnlock(false,300,false,mode);
         else{resetWheel();clearUnlockPaint();}
       },180);
     }
@@ -1034,6 +1131,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   });
   const aliases={profile:'notes',about:'notes',contact:'links',work:'home',projects:'home',hero:'lock','project-graphrag':'graphrag','project-multiagent-rag':'n8n-rag','phone-device':'lock'};
   function route(){
+    clearAppDrag();clearAppAnimation();resetWheel();clearUnlockPaint();
     closeSiri();
     const raw=location.hash.slice(1);
     const normalized=raw.replace(/-detail$/,'');
