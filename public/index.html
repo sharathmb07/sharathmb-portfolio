@@ -315,9 +315,10 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device{--unlock-duration:460ms;--unlock-ease:cubic-bezier(.22,.76,.25,1)}
 .lock{transform:translate3d(0,-105%,0);will-change:transform}
 .device[data-state="lock"] .lock{transform:translate3d(0,0,0)}
-.device[data-state="lock"].dragging .lock{transform:translate3d(0,var(--drag,0px),0);transition:none!important}
-.device[data-state="lock"].dragging .home{visibility:visible;pointer-events:none}
-.device[data-state="lock"].dragging .home{opacity:var(--home-reveal,.64);transform:scale(var(--home-scale,.924));transition:none!important}
+/* Prepare the Home layer under the opaque lock screen on a valid bottom press. */
+.device.unlock-ready .home,.device.unlock-commit .home,.device.unlock-cancel .home{will-change:transform,opacity}
+.device[data-state="lock"].unlock-ready .home{visibility:visible;pointer-events:none;opacity:.001;transform:scale(.924);transition:none}
+.device[data-state="lock"].dragging .lock,.device[data-state="lock"].dragging .home{transition:none!important}
 .device[data-state="lock"].unlock-cancel .home{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.924);transition:transform var(--unlock-duration) var(--unlock-ease),opacity var(--unlock-duration) ease,visibility 0s linear var(--unlock-duration)}
 .device[data-state="lock"].unlock-cancel .lock{transition:transform var(--unlock-duration) var(--unlock-ease)}
 .device[data-state="home"].unlock-commit .lock{opacity:1;visibility:hidden;transition:transform var(--unlock-duration) var(--unlock-ease),visibility 0s linear var(--unlock-duration)}
@@ -844,12 +845,17 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
   }
   document.getElementById('lock-again').addEventListener('click',e=>returnLock(e.detail===0));
+  const unlockStatus=phone.querySelector('.status-left');
   let unlockTimer=0, paintFrame=0, suppressClick=0;
   const clamp01=value=>Math.max(0,Math.min(1,value));
   function clearUnlockPaint(){
     if(paintFrame)cancelAnimationFrame(paintFrame);
     paintFrame=0;
-    phone.classList.remove('dragging','relocking');
+    phone.classList.remove('dragging','relocking','unlock-ready');
+    lock.style.removeProperty('transform');
+    home.style.removeProperty('transform');
+    home.style.removeProperty('opacity');
+    unlockStatus.style.removeProperty('--status-reveal');
     for(const key of ['--drag','--home-scale','--home-reveal','--status-reveal'])phone.style.removeProperty(key);
   }
   function settleUnlock(done,duration,keyboard=false,mode='lock'){
@@ -868,7 +874,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     clearUnlockPaint();
   }
   function commitUnlock(keyboard=false){
-    if(phone.dataset.state==='lock')settleUnlock(true,460,keyboard);
+    if(phone.dataset.state==='lock')settleUnlock(true,400,keyboard);
   }
   function grab(e){
     const mode=phone.dataset.state;
@@ -883,18 +889,29 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     const target=mode==='lock'?(e.target.closest('button')||e.currentTarget):home;
     gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,active:false,mode,target,
       direction:mode==='lock'?-1:1,height:Math.max(1,lock.offsetHeight),samples:[{t:now,y:e.clientY}]};
-    if(mode==='lock')target.setPointerCapture?.(e.pointerId);
+    if(mode==='lock'){
+      if(!reduced.matches)phone.classList.add('unlock-ready');
+      target.setPointerCapture?.(e.pointerId);
+    }
   }
   function renderSwipe(){
     paintFrame=0;
     if(!gesture?.active||reduced.matches)return;
     const p=clamp01(gesture.dist/gesture.height);
-    const reverse=gesture.mode==='home';
-    phone.style.setProperty('--drag',(reverse?gesture.dist-1.05*gesture.height:-gesture.dist)+'px');
-    phone.style.setProperty('--home-scale',reverse?1-.076*p:.924+.076*p);
-    phone.style.setProperty('--home-reveal',reverse?1-.36*p:.22+.78*Math.sqrt(p));
-    phone.style.setProperty('--status-reveal',reverse?1-clamp01(p*3):clamp01(p*3));
-    phone.classList.add(reverse?'relocking':'dragging');
+    if(gesture.mode==='home'){
+      phone.style.setProperty('--drag',(gesture.dist-1.05*gesture.height)+'px');
+      phone.style.setProperty('--home-scale',1-.076*p);
+      phone.style.setProperty('--home-reveal',1-.36*p);
+      phone.style.setProperty('--status-reveal',1-clamp01(p*3));
+      if(!phone.classList.contains('relocking'))phone.classList.add('relocking');
+      return;
+    }
+    // Update only the moving layers, without restyling the entire phone subtree.
+    lock.style.transform='translate3d(0,'+(-gesture.dist)+'px,0)';
+    home.style.transform='scale('+(.924+.076*p)+')';
+    home.style.opacity=String(.001+.999*(p*(2-p)));
+    unlockStatus.style.setProperty('--status-reveal',clamp01(p*3));
+    if(!phone.classList.contains('dragging'))phone.classList.add('dragging');
   }
   function drag(e){
     if(!gesture||gesture.id!==e.pointerId||phone.dataset.state!==gesture.mode)return;
@@ -923,7 +940,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(!held.active){clearUnlockPaint();return;}
     suppressClick=now+400;
     const remaining=1-clamp01(held.dist/held.height);
-    const duration=held.mode==='lock'?(completed?Math.round(310+170*remaining):340):(completed?Math.round(220+125*remaining):230);
+    const duration=held.mode==='lock'?(completed?Math.round(240+160*remaining):270):(completed?Math.round(220+125*remaining):230);
     settleUnlock(completed,duration,false,held.mode);
   }
   function ignoreSwipeClick(e){
