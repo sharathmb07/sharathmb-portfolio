@@ -382,13 +382,19 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device[data-state="home"].relocking .status-left .lock-status{opacity:calc(1 - var(--status-reveal,1));transition:none}
 @media(prefers-reduced-motion:reduce){.device .lock,.device .home{transition:none!important}}
 .icon-siri .tile,.siri-orb{
-  background:radial-gradient(ellipse at 75% 20%,#903165 0%,transparent 54%),
-    radial-gradient(ellipse at 22% 85%,#0f7086 0%,transparent 58%),
-    radial-gradient(ellipse at 57% 80%,#393286 0%,transparent 66%),#15132b;
+  background:radial-gradient(ellipse at 50% -15%,#41445c 0%,transparent 62%),
+    linear-gradient(150deg,#14192b,#101320 52%,#171327);
 }
 .siri-orb{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;box-shadow:0 0 0 1px #9e8ebe53;flex:none}
-.siri-orb svg{width:39px;height:39px}
-.icon-siri .tile svg.siri-mark{width:80%;height:80%;filter:drop-shadow(0 0 3px #c5d8ff80)}
+.siri-defs{position:absolute;pointer-events:none}
+.siri-orb svg{width:43px;height:43px}
+.icon-siri .tile svg.siri-mark{width:87%;height:87%;filter:drop-shadow(0 2px 4px #060820d1)}
+.lock-shortcuts .unlock .touch-hint{display:inline}
+.lock-shortcuts .unlock .trackpad-hint{display:none}
+@media(hover:hover) and (pointer:fine){
+  .lock-shortcuts .unlock .touch-hint{display:none}
+  .lock-shortcuts .unlock .trackpad-hint{display:inline}
+}
 .siri-intro{display:flex;align-items:center;gap:13px;margin:0 0 15px}
 .siri-intro .help{margin:0}
 .siri-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -406,6 +412,39 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" class="siri-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="siri-glass" cx=".3" cy=".14" r=".99">
+      <stop stop-color="#657dad"/><stop offset=".27" stop-color="#262743"/>
+      <stop offset=".7" stop-color="#16142a"/><stop offset="1" stop-color="#070a17"/>
+    </radialGradient>
+    <linearGradient id="siri-rim" x1=".08" y1=".1" x2=".88" y2=".92">
+      <stop stop-color="#e0faff" stop-opacity=".75"/><stop offset=".37" stop-color="#5f82d7" stop-opacity=".12"/>
+      <stop offset=".78" stop-color="#b35af8" stop-opacity=".56"/><stop offset="1" stop-color="#9ce8ff" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="siri-ribbon-cool" x1=".13" y1=".81" x2=".88" y2=".15">
+      <stop stop-color="#1458da"/><stop offset=".29" stop-color="#3fe2ef"/><stop offset=".53" stop-color="#d5fff7"/>
+      <stop offset=".78" stop-color="#84a5fd"/><stop offset="1" stop-color="#7635e5"/>
+    </linearGradient>
+    <linearGradient id="siri-ribbon-warm" x1=".06" y1=".6" x2=".94" y2=".31">
+      <stop stop-color="#423dd0"/><stop offset=".38" stop-color="#ba5cf2"/>
+      <stop offset=".67" stop-color="#f5a9ec"/><stop offset=".86" stop-color="#ffc7ca"/><stop offset="1" stop-color="#8e5cf8"/>
+    </linearGradient>
+    <clipPath id="siri-glass-clip"><circle cx="24" cy="24" r="20"/></clipPath>
+  </defs>
+  <symbol id="siri-luminous-mark" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="url(#siri-glass)"/>
+    <g clip-path="url(#siri-glass-clip)">
+      <path d="M5 29c7 4 10 13 21 11 9-1 15-7 16-15-3 5-8 6-13 4-6-2-10-3-15 0-3 2-6 2-9 0Z" fill="url(#siri-ribbon-warm)" opacity=".88"/>
+      <path d="M8 34c4 2 10-1 15-5 6-5 9-12 15-12 3 0 6 2 8 5-5-1-7 3-11 8-6 9-16 11-27 4Z" fill="url(#siri-ribbon-warm)"/>
+      <path d="M11 25c1-8 8-15 16-15 6 0 10 3 12 7-3-2-6-2-9 0-4 3-4 9-9 12-4 3-8 2-10-4Z" fill="url(#siri-ribbon-cool)"/>
+      <path d="M11 24c3-8 10-13 17-13 4 0 8 2 10 5-4-2-7-1-10 1-4 3-5 9-9 11-3 2-6 1-8-4Z" fill="#e2ffff" opacity=".18"/>
+      <path d="M8 33c7 2 11-1 16-6 7-7 10-12 15-9" fill="none" stroke="#eef4ff" stroke-opacity=".47" stroke-linecap="round" stroke-width=".72"/>
+    </g>
+    <circle cx="24" cy="24" r="20" fill="none" stroke="url(#siri-rim)" stroke-width=".95"/>
+    <path d="M11 16a15 15 0 0 1 11-6" fill="none" stroke="#e4faff" stroke-width="1" opacity=".38" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <main class="device" id="device" data-state="lock" aria-label="Sharath M B’s iPhone portfolio">
   <i class="side side-a" aria-hidden="true"></i><i class="side side-b" aria-hidden="true"></i>
   <div class="screen" id="screen">
@@ -419,7 +458,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       <div class="app-grid" aria-label="Portfolio apps">
         <a class="icon icon-notes" data-app="notes" href="#notes"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="icon-name">Notes</span></a><a class="icon icon-guardrails" data-app="guardrails" href="#guardrails"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5 38 12v11c0 8-4.7 13.3-14 18.2C14.7 36.3 10 31 10 23V12z" fill="#ffffff23" stroke="#ebfff4" stroke-width="2"/><path d="m16.8 23.5 4.9 4.9 10-10.7" fill="none" stroke="#ebfff4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Guardrails</span></a><a class="icon icon-kannada" data-app="kannada" href="#kannada"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 39h29" stroke="#fff4dc" stroke-opacity=".75" stroke-width="1.55" stroke-linecap="round"/><path d="M316 -12Q228 -12 170.5 10.0Q113 32 85.5 67.5Q58 103 58 146Q58 182 69.0 207.5Q80 233 107 257L36 256V358H245Q264 366 275.5 377.5Q287 389 287 403Q287 415 280 426H35V552H336Q390 552 412.0 556.0Q434 560 444 567Q458 575 462.0 586.0Q466 597 466 613Q466 641 452.0 667.0Q438 693 412 723L523 788Q571 728 588.5 682.0Q606 636 606 586Q606 563 597.5 531.5Q589 500 563 475Q538 453 503.0 441.0Q468 429 408 427Q415 413 415 402Q415 376 402 358H601V256L530 257Q583 216 583 148Q583 105 556.0 68.5Q529 32 470.5 10.0Q412 -12 316 -12ZM320 112Q384 112 411.0 135.5Q438 159 438 191Q438 227 408.5 249.0Q379 271 320 271Q260 271 231.5 248.5Q203 226 203 191Q203 156 232.0 134.0Q261 112 320 112Z" transform="translate(14.786 33.655) scale(0.02875 -0.02875)" fill="#fff8e8"/><circle cx="36" cy="10.7" r="1.4" fill="#fff4db"/></svg></span><span class="icon-name">Kannada</span></a><a class="icon icon-graphrag" data-app="graphrag" href="#graphrag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14" stroke="#f4e9ff" stroke-width="1.8" fill="none"/><g fill="#f6efff"><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.5"/><circle cx="23" cy="24" r="3"/><circle cx="36" cy="18" r="2.4"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.5"/><circle cx="10" cy="28" r="2.1"/></g></svg></span><span class="icon-name">GraphRAG</span></a>
         <a class="icon icon-n8n-rag" data-app="n8n-rag" href="#n8n-rag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff1f6" stroke="#fff3fa" stroke-width="1.8" stroke-linecap="round"><path d="M15 24h7c7 0 3-10.5 10-10.5m-10 10.5c7 0 3 10.5 10 10.5" fill="none"/><rect x="7" y="20" width="9" height="8" rx="3"/><rect x="31" y="9.5" width="9" height="8" rx="3"/><rect x="31" y="30.5" width="9" height="8" rx="3"/></g></svg></span><span class="icon-name">n8n RAG</span></a><a class="icon icon-gallery" data-app="gallery" href="#gallery"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 14 8v16l-14 8-14-8V16z" fill="#fff5" stroke="#f3f9ff" stroke-width="1.8"/><path d="m10 16 14 8 14-8M24 24v16m7-20v7" stroke="#f3f9ff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></span><span class="icon-name">3D Gallery</span></a><a class="icon icon-resume" data-app="resume" href="#resume"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h14l8 8v26H12V9a2 2 0 0 1 2-2z" fill="#fffefc"/><path d="M28 7v9h8" fill="#9cb6de"/><path d="M17 22h13m-13 5h13m-13 5h10" stroke="#4c6285" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="icon-name">Résumé</span></a><a class="icon icon-links" data-app="links" href="#links"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff5ec" stroke-width="2.6" stroke-linecap="round"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></g></svg></span><span class="icon-name">Links</span></a>
-        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-32 24 24)" stroke="#e8fbff" stroke-width="1.6"/><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(32 24 24)" stroke="#f5c8ff" stroke-width="1.6"/><circle cx="24" cy="24" r="2.6" fill="#fff6fc"/><circle cx="36.9" cy="15.9" r="1.65" fill="#9aeeff"/></svg></span><span class="icon-name">Siri</span></a>
+        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#siri-luminous-mark" width="48" height="48"/></svg></span><span class="icon-name">Siri</span></a>
       </div>
       <div class="home-end">
         <a class="home-search" data-app="search" href="#search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg> Search</a>
@@ -452,7 +491,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       <div class="lock-wall"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
       <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
       <div class="portrait-depth" aria-hidden="true"></div>
-      <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
+      <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span class="touch-hint">Swipe up to open</span><span class="trackpad-hint">Scroll to open</span></button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
     </section>
     <button id="home-indicator" class="home-indicator" type="button" aria-label="Swipe up to unlock the phone"><span></span></button>
     <noscript>
@@ -624,7 +663,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     name.textContent='Siri';tag('Ask about Sharath');
     const intro=textEl('div','','siri-intro');
     const orb=textEl('span','','siri-orb');orb.setAttribute('aria-hidden','true');
-    orb.innerHTML='<svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-32 24 24)" stroke="#e8fbff" stroke-width="1.6"/><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(32 24 24)" stroke="#f5c8ff" stroke-width="1.6"/><circle cx="24" cy="24" r="2.6" fill="#fff6fc"/><circle cx="36.9" cy="15.9" r="1.65" fill="#9aeeff"/></svg>';
+    orb.innerHTML='<svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#siri-luminous-mark" width="48" height="48"/></svg>';
     intro.append(orb,textEl('p','Ask about Sharath’s projects, skills, education, or contact links. This is a portfolio assistant, not Apple Siri.','help'));
     const examples=textEl('div','','siri-suggestions');
     const log=textEl('div','','siri-log');
@@ -844,7 +883,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
   }
   document.getElementById('lock-again').addEventListener('click',e=>returnLock(e.detail===0));
-  let unlockTimer=0, paintFrame=0, suppressClick=0;
+  let unlockTimer=0, paintFrame=0, suppressClick=0, wheelDist=0, wheelTimer=0;
   const clamp01=value=>Math.max(0,Math.min(1,value));
   function clearUnlockPaint(){
     if(paintFrame)cancelAnimationFrame(paintFrame);
@@ -852,8 +891,9 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     phone.classList.remove('dragging','relocking');
     for(const key of ['--drag','--home-scale','--home-reveal','--status-reveal'])phone.style.removeProperty(key);
   }
+  function resetWheel(){clearTimeout(wheelTimer);wheelTimer=0;wheelDist=0;}
   function settleUnlock(done,duration,keyboard=false,mode='lock'){
-    clearTimeout(unlockTimer);
+    resetWheel();clearTimeout(unlockTimer);
     phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
     if(!reduced.matches){
       phone.style.setProperty('--unlock-duration',duration+'ms');
@@ -878,6 +918,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       const rect=lock.getBoundingClientRect();
       if(e.target.closest('[data-lock-app]')||e.clientY<rect.bottom-Math.max(95,rect.height*.24))return;
     }
+    if(wheelDist){resetWheel();clearUnlockPaint();}
     suppressClick=0;
     const now=performance.now();
     const target=mode==='lock'?(e.target.closest('button')||e.currentTarget):home;
@@ -888,9 +929,12 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function renderSwipe(){
     paintFrame=0;
     if(!gesture?.active||reduced.matches)return;
-    const p=clamp01(gesture.dist/gesture.height);
-    const reverse=gesture.mode==='home';
-    phone.style.setProperty('--drag',(reverse?gesture.dist-1.05*gesture.height:-gesture.dist)+'px');
+    paintSwipe(gesture.mode,gesture.dist,gesture.height);
+  }
+  function paintSwipe(mode,dist,height){
+    const p=clamp01(dist/height);
+    const reverse=mode==='home';
+    phone.style.setProperty('--drag',(reverse?dist-1.05*height:-dist)+'px');
     phone.style.setProperty('--home-scale',reverse?1-.076*p:.924+.076*p);
     phone.style.setProperty('--home-reveal',reverse?1-.36*p:.22+.78*Math.sqrt(p));
     phone.style.setProperty('--status-reveal',reverse?1-clamp01(p*3):clamp01(p*3));
@@ -959,6 +1003,30 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     barSwipe=null;
   });
   indicator.addEventListener('pointercancel',()=>{barSwipe=null;});
+  // Trackpads and mouse wheels both emit wheel events. Accumulate vertical
+  // movement, but never consume pinch zoom or tiny/horizontal gestures.
+  window.addEventListener('wheel',e=>{
+    if(phone.dataset.state!=='lock'||gesture||e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
+    if(!wheelDist&&e.deltaY<=0)return;
+    e.preventDefault();
+    const height=Math.max(1,lock.offsetHeight);
+    const factor=e.deltaMode===1?16:e.deltaMode===2?height:1;
+    const threshold=Math.max(64,Math.min(104,height*.13));
+    wheelDist=Math.max(0,Math.min(height*.33,wheelDist+e.deltaY*factor));
+    clearTimeout(wheelTimer);
+    if(!reduced.matches&&wheelDist>4)paintSwipe('lock',wheelDist,height);
+    if(wheelDist>=threshold){
+      settleUnlock(true,Math.round(340+135*(1-clamp01(wheelDist/height))));
+    }else if(wheelDist<=4){
+      if(phone.classList.contains('dragging'))settleUnlock(false,300);
+      else resetWheel();
+    }else{
+      wheelTimer=setTimeout(()=>{
+        if(phone.dataset.state==='lock')settleUnlock(false,300);
+        else{resetWheel();clearUnlockPaint();}
+      },180);
+    }
+  },{passive:false});
   document.addEventListener('keydown',e=>{
     if(e.key==='ArrowUp'&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
     else if((e.key==='ArrowDown'||e.key==='Escape')&&phone.dataset.state==='home'){e.preventDefault();returnLock(true);}
