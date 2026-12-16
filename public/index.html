@@ -451,13 +451,35 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   :root[data-appearance="light"] .device .dock,:root[data-appearance="light"] .device .home-search{background:#e8ddc9;color:#211b15}
 }
 
+/* The portrait is stationary while the lock controls travel above it. */
+.shared-lock-wall{pointer-events:none}
+.device .lock{background:none}
+.lock .unlock-glass-edge{
+  position:absolute;inset:auto 2% 0;height:44px;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 78%,#fff6df20 0%,transparent 66%),
+    radial-gradient(ellipse at 61% 54%,#19161929 0%,transparent 72%);
+  opacity:0;transition:opacity 135ms ease;
+}
+.device.dragging .unlock-glass-edge,.device.relocking .unlock-glass-edge{opacity:1}
+.device.unlock-commit .unlock-glass-edge,.device.unlock-cancel .unlock-glass-edge,
+.device.relock-commit .unlock-glass-edge,.device.relock-cancel .unlock-glass-edge{transition-duration:230ms}
+.device .portrait-depth{transition:opacity 90ms ease}
+.device.dragging .portrait-depth,.device.relocking .portrait-depth,
+.device.unlock-commit .portrait-depth,.device.relock-commit .portrait-depth{opacity:0}
+.device.unlock-cancel .portrait-depth{transition-duration:240ms}
+@media(prefers-reduced-motion:reduce){
+  .device .portrait-depth{transition:none!important}
+  .device .unlock-glass-edge{display:none}
+}
+
 </style>
 </head>
 <body>
 <main class="device" id="device" data-state="lock" aria-label="Sharath M B’s iPhone portfolio">
   <i class="side side-a" aria-hidden="true"></i><i class="side side-b" aria-hidden="true"></i>
   <div class="screen" id="screen">
-    <div class="wallpaper" aria-hidden="true"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="" width="940" height="940" draggable="false"></div>
+<div class="lock-wall shared-lock-wall"><span class="portrait-top" aria-hidden="true"></span><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
     <header class="status" aria-hidden="true"><span class="status-left"><time data-time>--:--</time><span class="lock-status">Portfolio</span></span><span class="island"><i></i></span><span class="status-right"><svg viewBox="0 0 65 18" width="56" height="16" fill="currentColor"><rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/><rect x="11" y="5" width="3" height="11" rx="1"/><rect x="16" y="2" width="3" height="14" rx="1"/><path d="M23 6a10 10 0 0 1 15 0l-1.5 1.5a8 8 0 0 0-12 0Zm2.8 3a6.2 6.2 0 0 1 9.4 0l-1.6 1.5a4 4 0 0 0-6.2 0Zm2.6 3a2.6 2.6 0 0 1 4.3 0l-2.1 2.6Z"/><rect x="43" y="4" width="17" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="6" width="13" height="6" rx="1"/><path d="M62 7h1v4h-1z"/></svg></span></header>
     <section class="home layer" id="home" aria-label="Home screen" inert>
       <div class="home-widgets">
@@ -497,7 +519,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       </div>
     </section>
     <section class="lock layer" id="lock-screen" aria-label="Lock screen">
-      <div class="lock-wall"><span class="portrait-top" aria-hidden="true"></span><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
+      <span class="unlock-glass-edge" aria-hidden="true"></span>
       <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
       <div class="portrait-depth" aria-hidden="true"></div>
       <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
