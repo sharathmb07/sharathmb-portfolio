@@ -312,7 +312,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 @media(max-height:430px){.home-widgets .widget{height:17cqh}.widget-notes small:last-child,.widget-gallery small{display:none}.home-search{min-height:21px}.home{gap:4px}.app-grid{row-gap:4px}}
 
 /* Keep transitional layers on the compositor; never reveal an empty wallpaper on a swipe. */
-.device{--unlock-duration:385ms;--unlock-ease:cubic-bezier(.19,.73,.23,1)}
+.device{--unlock-duration:460ms;--unlock-ease:cubic-bezier(.22,.76,.25,1)}
 .lock{transform:translate3d(0,-105%,0);will-change:transform}
 .device[data-state="lock"] .lock{transform:translate3d(0,0,0)}
 .device[data-state="lock"].dragging .lock{transform:translate3d(0,var(--drag,0px),0);transition:none!important}
@@ -363,6 +363,14 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 :root[data-appearance="dark"] .device[data-state="app"] .status,:root[data-appearance="dark"] .device[data-state="app"] .home-indicator{color:#f4f4f7}
 /* Reverse swipe keeps the lock screen tied to the pointer. */
 .home{touch-action:none;user-select:none;-webkit-user-select:none}
+.lock{-webkit-user-select:none;user-select:none}
+.lock-action{touch-action:none;-webkit-touch-callout:none;transition:transform .16s ease,filter .2s ease}
+.lock-action.is-holding{transform:scale(.92);filter:brightness(1.3)}
+.device[data-state="lock"].show-swipe-hint .home-indicator span{animation:lock-bar-cue .47s ease-out}
+@keyframes lock-bar-cue{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){
+  .device[data-state="lock"].show-swipe-hint .home-indicator span{animation:none}
+}
 .device[data-state="home"].relocking .lock{
   visibility:visible;opacity:1;transform:translate3d(0,var(--drag,-105%),0);
   transition:none!important;
@@ -374,12 +382,13 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device[data-state="home"].relocking .status-left .lock-status{opacity:calc(1 - var(--status-reveal,1));transition:none}
 @media(prefers-reduced-motion:reduce){.device .lock,.device .home{transition:none!important}}
 .icon-siri .tile,.siri-orb{
-  background:radial-gradient(ellipse at 30% 74%,#43f7e6 0%,transparent 42%),
-    radial-gradient(ellipse at 76% 33%,#ff9be7 0%,transparent 41%),
-    radial-gradient(ellipse at 66% 84%,#447bff 0%,transparent 51%),#161429;
+  background:radial-gradient(ellipse at 75% 20%,#903165 0%,transparent 54%),
+    radial-gradient(ellipse at 22% 85%,#0f7086 0%,transparent 58%),
+    radial-gradient(ellipse at 57% 80%,#393286 0%,transparent 66%),#15132b;
 }
 .siri-orb{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;box-shadow:0 0 0 1px #9e8ebe53;flex:none}
-.siri-orb svg{width:30px;height:30px}
+.siri-orb svg{width:39px;height:39px}
+.icon-siri .tile svg.siri-mark{width:80%;height:80%;filter:drop-shadow(0 0 3px #c5d8ff80)}
 .siri-intro{display:flex;align-items:center;gap:13px;margin:0 0 15px}
 .siri-intro .help{margin:0}
 .siri-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -397,12 +406,12 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 </style>
 </head>
 <body>
-<main class="device" id="device" data-state="home" aria-label="Sharath M B’s iPhone portfolio">
+<main class="device" id="device" data-state="lock" aria-label="Sharath M B’s iPhone portfolio">
   <i class="side side-a" aria-hidden="true"></i><i class="side side-b" aria-hidden="true"></i>
   <div class="screen" id="screen">
     <div class="wallpaper" aria-hidden="true"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="" width="940" height="940" draggable="false"></div>
     <header class="status" aria-hidden="true"><span class="status-left"><time data-time>--:--</time><span class="lock-status">Portfolio</span></span><span class="island"><i></i></span><span class="status-right"><svg viewBox="0 0 65 18" width="56" height="16" fill="currentColor"><rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/><rect x="11" y="5" width="3" height="11" rx="1"/><rect x="16" y="2" width="3" height="14" rx="1"/><path d="M23 6a10 10 0 0 1 15 0l-1.5 1.5a8 8 0 0 0-12 0Zm2.8 3a6.2 6.2 0 0 1 9.4 0l-1.6 1.5a4 4 0 0 0-6.2 0Zm2.6 3a2.6 2.6 0 0 1 4.3 0l-2.1 2.6Z"/><rect x="43" y="4" width="17" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="6" width="13" height="6" rx="1"/><path d="M62 7h1v4h-1z"/></svg></span></header>
-    <section class="home layer" id="home" aria-label="Home screen">
+    <section class="home layer" id="home" aria-label="Home screen" inert>
       <div class="home-widgets">
         <div class="widget-cell"><a href="#notes" class="widget widget-notes" data-app="notes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg>Notes</span><strong>About me</strong><small>Hi, I’m Sharath.</small><small>AI &amp; Data Science</small></a><span class="widget-label" aria-hidden="true">Notes</span></div>
         <div class="widget-cell"><a href="#gallery" class="widget widget-gallery" data-app="gallery"><span>Gallery</span><svg viewBox="0 0 144 90" fill="none" aria-hidden="true"><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(-22 76 49)" stroke="#85bbff"/><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(30 76 49)" stroke="#c1bdff"/><path d="M76 16 100 48 76 79 52 48zM76 16v63M52 48l24 12 24-12-24-13z" stroke="#e2efff" stroke-width="1.15"/><circle cx="100" cy="48" r="3" fill="#e2efff"/><circle cx="52" cy="48" r="2" fill="#c8b7ff"/></svg><strong>4</strong><small>Interactive models</small></a><span class="widget-label" aria-hidden="true">3D Gallery</span></div>
@@ -410,7 +419,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       <div class="app-grid" aria-label="Portfolio apps">
         <a class="icon icon-notes" data-app="notes" href="#notes"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="icon-name">Notes</span></a><a class="icon icon-guardrails" data-app="guardrails" href="#guardrails"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5 38 12v11c0 8-4.7 13.3-14 18.2C14.7 36.3 10 31 10 23V12z" fill="#ffffff23" stroke="#ebfff4" stroke-width="2"/><path d="m16.8 23.5 4.9 4.9 10-10.7" fill="none" stroke="#ebfff4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Guardrails</span></a><a class="icon icon-kannada" data-app="kannada" href="#kannada"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 39h29" stroke="#fff4dc" stroke-opacity=".75" stroke-width="1.55" stroke-linecap="round"/><path d="M316 -12Q228 -12 170.5 10.0Q113 32 85.5 67.5Q58 103 58 146Q58 182 69.0 207.5Q80 233 107 257L36 256V358H245Q264 366 275.5 377.5Q287 389 287 403Q287 415 280 426H35V552H336Q390 552 412.0 556.0Q434 560 444 567Q458 575 462.0 586.0Q466 597 466 613Q466 641 452.0 667.0Q438 693 412 723L523 788Q571 728 588.5 682.0Q606 636 606 586Q606 563 597.5 531.5Q589 500 563 475Q538 453 503.0 441.0Q468 429 408 427Q415 413 415 402Q415 376 402 358H601V256L530 257Q583 216 583 148Q583 105 556.0 68.5Q529 32 470.5 10.0Q412 -12 316 -12ZM320 112Q384 112 411.0 135.5Q438 159 438 191Q438 227 408.5 249.0Q379 271 320 271Q260 271 231.5 248.5Q203 226 203 191Q203 156 232.0 134.0Q261 112 320 112Z" transform="translate(14.786 33.655) scale(0.02875 -0.02875)" fill="#fff8e8"/><circle cx="36" cy="10.7" r="1.4" fill="#fff4db"/></svg></span><span class="icon-name">Kannada</span></a><a class="icon icon-graphrag" data-app="graphrag" href="#graphrag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14" stroke="#f4e9ff" stroke-width="1.8" fill="none"/><g fill="#f6efff"><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.5"/><circle cx="23" cy="24" r="3"/><circle cx="36" cy="18" r="2.4"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.5"/><circle cx="10" cy="28" r="2.1"/></g></svg></span><span class="icon-name">GraphRAG</span></a>
         <a class="icon icon-n8n-rag" data-app="n8n-rag" href="#n8n-rag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff1f6" stroke="#fff3fa" stroke-width="1.8" stroke-linecap="round"><path d="M15 24h7c7 0 3-10.5 10-10.5m-10 10.5c7 0 3 10.5 10 10.5" fill="none"/><rect x="7" y="20" width="9" height="8" rx="3"/><rect x="31" y="9.5" width="9" height="8" rx="3"/><rect x="31" y="30.5" width="9" height="8" rx="3"/></g></svg></span><span class="icon-name">n8n RAG</span></a><a class="icon icon-gallery" data-app="gallery" href="#gallery"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 14 8v16l-14 8-14-8V16z" fill="#fff5" stroke="#f3f9ff" stroke-width="1.8"/><path d="m10 16 14 8 14-8M24 24v16m7-20v7" stroke="#f3f9ff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></span><span class="icon-name">3D Gallery</span></a><a class="icon icon-resume" data-app="resume" href="#resume"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h14l8 8v26H12V9a2 2 0 0 1 2-2z" fill="#fffefc"/><path d="M28 7v9h8" fill="#9cb6de"/><path d="M17 22h13m-13 5h13m-13 5h10" stroke="#4c6285" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="icon-name">Résumé</span></a><a class="icon icon-links" data-app="links" href="#links"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff5ec" stroke-width="2.6" stroke-linecap="round"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></g></svg></span><span class="icon-name">Links</span></a>
-        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25c5 0 4-5 7-5s3 11 6 11 2-16 5-16 2 16 5 16 2-11 5-11 2 5 8 5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Siri</span></a>
+        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-32 24 24)" stroke="#e8fbff" stroke-width="1.6"/><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(32 24 24)" stroke="#f5c8ff" stroke-width="1.6"/><circle cx="24" cy="24" r="2.6" fill="#fff6fc"/><circle cx="36.9" cy="15.9" r="1.65" fill="#9aeeff"/></svg></span><span class="icon-name">Siri</span></a>
       </div>
       <div class="home-end">
         <a class="home-search" data-app="search" href="#search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg> Search</a>
@@ -439,16 +448,16 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
         </div>
       </div>
     </section>
-    <section class="lock layer" id="lock-screen" aria-label="Lock screen" inert>
+    <section class="lock layer" id="lock-screen" aria-label="Lock screen">
       <div class="lock-wall"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
       <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
       <div class="portrait-depth" aria-hidden="true"></div>
       <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
     </section>
-    <button id="home-indicator" class="home-indicator" type="button" aria-label="Go to home screen"><span></span></button>
+    <button id="home-indicator" class="home-indicator" type="button" aria-label="Swipe up to unlock the phone"><span></span></button>
     <noscript>
       <style>
-        .screen>.home,.screen>.wallpaper,.screen>.status,.screen>.home-indicator{display:none}
+        .screen>.home,.screen>.lock,.screen>.wallpaper,.screen>.status,.screen>.home-indicator{display:none}
         .screen>.no-js{inset:0;overflow:auto;padding:clamp(19px,6vw,30px);color:#1d1d20;background:#faf9f7;border-radius:inherit;font-size:1rem;line-height:1.5}
         .no-js h1{font-size:2rem;line-height:1.1;margin:0 0 10px}.no-js h2{font-size:1.2rem;margin:18px 0 7px}.no-js li{margin:0 0 8px}.no-js ul{padding-left:19px}.no-js a{color:#164892}.no-js nav{display:flex;gap:14px;margin:14px 0}
       </style>
@@ -585,7 +594,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function state(mode,focus=null){
     phone.dataset.state=mode;
     home.inert=mode!=='home';lock.inert=mode!=='lock';app.inert=mode!=='app';
-    indicator.setAttribute('aria-label',mode==='lock'?'Unlock the phone':'Go to home screen');
+    indicator.setAttribute('aria-label',mode==='lock'?'Swipe up to unlock the phone':'Go to home screen');
     if(focus)focusOn(focus);
   }
   function hash(value){
@@ -615,7 +624,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     name.textContent='Siri';tag('Ask about Sharath');
     const intro=textEl('div','','siri-intro');
     const orb=textEl('span','','siri-orb');orb.setAttribute('aria-hidden','true');
-    orb.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25c5 0 4-5 7-5s3 11 6 11 2-16 5-16 2 16 5 16 2-11 5-11 2 5 8 5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    orb.innerHTML='<svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(-32 24 24)" stroke="#e8fbff" stroke-width="1.6"/><ellipse cx="24" cy="24" rx="17" ry="9" transform="rotate(32 24 24)" stroke="#f5c8ff" stroke-width="1.6"/><circle cx="24" cy="24" r="2.6" fill="#fff6fc"/><circle cx="36.9" cy="15.9" r="1.65" fill="#9aeeff"/></svg>';
     intro.append(orb,textEl('p','Ask about Sharath’s projects, skills, education, or contact links. This is a portfolio assistant, not Apple Siri.','help'));
     const examples=textEl('div','','siri-suggestions');
     const log=textEl('div','','siri-log');
@@ -791,12 +800,46 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(openApp(a.dataset.app,a,e.detail===0))e.preventDefault();
   }));
-  lock.querySelectorAll('[data-lock-app]').forEach(btn=>btn.addEventListener('click', e=>{
-    if(phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn,e.detail===0);
-  }));
-  unlock.addEventListener('click',e=>commitUnlock(e.detail===0));
+  let hintTimer=0;
+  function showSwipeHint(){
+    if(phone.dataset.state!=='lock'||reduced.matches)return;
+    clearTimeout(hintTimer);
+    phone.classList.add('show-swipe-hint');
+    hintTimer=setTimeout(()=>phone.classList.remove('show-swipe-hint'),490);
+  }
+  // Lock-screen shortcuts require a hold; keyboard activation remains available.
+  for(const btn of lock.querySelectorAll('[data-lock-app]')){
+    let hold=null;
+    const resetHold=()=>{hold=null;btn.classList.remove('is-holding');};
+    btn.title='Press and hold: '+btn.getAttribute('aria-label');
+    btn.addEventListener('pointerdown',e=>{
+      if(phone.dataset.state!=='lock'||!e.isPrimary||e.button!==0)return;
+      hold={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now()};
+      btn.setPointerCapture?.(e.pointerId);
+      btn.classList.add('is-holding');
+    });
+    btn.addEventListener('pointermove',e=>{
+      if(hold?.id===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>14)resetHold();
+    });
+    btn.addEventListener('pointerup',e=>{
+      const open=hold?.id===e.pointerId&&performance.now()-hold.start>=430;
+      resetHold();
+      if(open&&phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn);
+    });
+    btn.addEventListener('pointercancel',resetHold);
+    btn.addEventListener('lostpointercapture',resetHold);
+    btn.addEventListener('contextmenu',e=>e.preventDefault());
+    btn.addEventListener('click',e=>{
+      if(e.detail===0&&phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn,true);
+    });
+  }
+  const lockControl=e=>e.detail===0?commitUnlock(true):showSwipeHint();
+  unlock.addEventListener('click',lockControl);
   back.addEventListener('click',e=>closeApp(e.detail===0));
-  indicator.addEventListener('click',e=>phone.dataset.state==='lock'?commitUnlock(e.detail===0):returnHome(e.detail===0));
+  indicator.addEventListener('click',e=>{
+    if(phone.dataset.state==='lock')lockControl(e);
+    else if(phone.dataset.state==='app')returnHome(e.detail===0);
+  });
   function returnLock(keyboard=false){
     closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
   }
@@ -825,12 +868,16 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     clearUnlockPaint();
   }
   function commitUnlock(keyboard=false){
-    if(phone.dataset.state==='lock')settleUnlock(true,380,keyboard);
+    if(phone.dataset.state==='lock')settleUnlock(true,460,keyboard);
   }
   function grab(e){
     const mode=phone.dataset.state;
     if(gesture||!e.isPrimary||e.button!==0||!(mode==='lock'||mode==='home'&&e.currentTarget===home)
        ||phone.classList.contains('unlock-cancel')||phone.classList.contains('relock-cancel'))return;
+    if(mode==='lock'){
+      const rect=lock.getBoundingClientRect();
+      if(e.target.closest('[data-lock-app]')||e.clientY<rect.bottom-Math.max(95,rect.height*.24))return;
+    }
     suppressClick=0;
     const now=performance.now();
     const target=mode==='lock'?(e.target.closest('button')||e.currentTarget):home;
@@ -845,7 +892,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     const reverse=gesture.mode==='home';
     phone.style.setProperty('--drag',(reverse?gesture.dist-1.05*gesture.height:-gesture.dist)+'px');
     phone.style.setProperty('--home-scale',reverse?1-.076*p:.924+.076*p);
-    phone.style.setProperty('--home-reveal',reverse?1-.36*p:.64+.36*p);
+    phone.style.setProperty('--home-reveal',reverse?1-.36*p:.22+.78*Math.sqrt(p));
     phone.style.setProperty('--status-reveal',reverse?1-clamp01(p*3):clamp01(p*3));
     phone.classList.add(reverse?'relocking':'dragging');
   }
@@ -870,12 +917,14 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     const recent=held.samples.find(p=>now-p.t<110);
     const elapsed=recent?now-recent.t:0;
     const velocity=elapsed>0?(e.clientY-recent.y)*held.direction/Math.max(17,elapsed):0;
-    const threshold=Math.max(52,Math.min(100,held.height*.115));
-    const completed=e.type==='pointerup'&&held.active&&(delta>=threshold||(delta>=30&&velocity>.47));
+    const threshold=held.mode==='lock'?Math.max(84,Math.min(160,held.height*.19)):Math.max(52,Math.min(100,held.height*.115));
+    const completed=e.type==='pointerup'&&held.active&&
+      (delta>=threshold||(held.mode==='home'&&delta>=30&&velocity>.47));
     if(!held.active){clearUnlockPaint();return;}
     suppressClick=now+400;
     const remaining=1-clamp01(held.dist/held.height);
-    settleUnlock(completed,completed?Math.round(220+125*remaining):230,false,held.mode);
+    const duration=held.mode==='lock'?(completed?Math.round(310+170*remaining):340):(completed?Math.round(220+125*remaining):230);
+    settleUnlock(completed,duration,false,held.mode);
   }
   function ignoreSwipeClick(e){
     if(e.detail!==0&&performance.now()<suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=0;}
@@ -910,9 +959,8 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     barSwipe=null;
   });
   indicator.addEventListener('pointercancel',()=>{barSwipe=null;});
-  lock.addEventListener('wheel',e=>{if(e.deltaY>10&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock();}},{passive:false});
   document.addEventListener('keydown',e=>{
-    if((e.key==='ArrowUp'||e.key==='Escape')&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
+    if(e.key==='ArrowUp'&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
     else if((e.key==='ArrowDown'||e.key==='Escape')&&phone.dataset.state==='home'){e.preventDefault();returnLock(true);}
     else if(e.key==='Escape'&&phone.dataset.state==='app'){e.preventDefault();closeApp(true);}
   });
