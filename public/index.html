@@ -234,24 +234,23 @@ try{const a=localStorage.getItem('portfolio-appearance');document.documentElemen
 @media(max-width:600px) and (orientation:portrait){.island{top:max(9px,calc(env(safe-area-inset-top) + 3px))}}
 
 /* Wallpaper composition and system chrome, matched to the supplied iPhone screens. */
-.screen{container-type:size;--photo-size:max(100cqw,100cqh);--photo-top:0px;--photo:url('/assets/sharath-lockscreen.webp');--hair:polygon(23.6% 100%,23.2% 35%,23.5% 28%,24.1% 25%,23.3% 22%,24.1% 19%,24.7% 16%,27% 14%,28% 12.7%,30% 10.5%,32.7% 9.8%,34.5% 7.3%,36% 6.8%,38.5% 6.1%,40.6% 6.4%,42.5% 6.05%,44.8% 6.7%,46.4% 5.7%,48% 6.8%,49.1% 5.5%,51.1% 6.6%,53.5% 6.5%,55.4% 7.5%,57.8% 7.1%,60% 8.5%,63.5% 9.4%,66.4% 10.7%,68% 12.8%,69.7% 13.4%,71.4% 15.9%,72.5% 19.1%,73.1% 23.5%,74.1% 26.7%,74.4% 30.1%,73.8% 35%,75% 100%)}
+.screen{container-type:size;--photo-size:max(124cqw,58cqh);--photo-top:25.5cqh;--photo:url('/assets/sharath-lockscreen.webp');--hair:polygon(23.6% 100%,23.2% 35%,23.5% 28%,24.1% 25%,23.3% 22%,24.1% 19%,24.7% 16%,27% 14%,28% 12.7%,30% 10.5%,32.7% 9.8%,34.5% 7.3%,36% 6.8%,38.5% 6.1%,40.6% 6.4%,42.5% 6.05%,44.8% 6.7%,46.4% 5.7%,48% 6.8%,49.1% 5.5%,51.1% 6.6%,53.5% 6.5%,55.4% 7.5%,57.8% 7.1%,60% 8.5%,63.5% 9.4%,66.4% 10.7%,68% 12.8%,69.7% 13.4%,71.4% 15.9%,72.5% 19.1%,73.1% 23.5%,74.1% 26.7%,74.4% 30.1%,73.8% 35%,75% 100%)}
 body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device{background:linear-gradient(145deg,#88837a,#322f2a 20%,#100f0d 80%,#68645e);box-shadow:0 0 0 1px #91887b,0 0 0 3px #403a336b,0 23px 65px #000a,inset 0 1px 2px #fff5}
-/* The whole wallpaper comes from the original portrait, without a tint or matte. */
-.wallpaper,.lock-wall{position:absolute;inset:0;overflow:hidden;background:#373c30}
-.wallpaper::before,.wallpaper::after,.lock-wall::before,.lock-wall::after{content:none}
-.wallpaper .portrait,.lock-wall .portrait,.portrait-depth{
-  position:absolute;display:block;inset:auto;top:var(--photo-top);left:50%;translate:-50% 0;
-  width:var(--photo-size);height:var(--photo-size);object-fit:contain;pointer-events:none;user-select:none
-}
-.wallpaper .portrait,.lock-wall .portrait{z-index:auto;filter:none;-webkit-mask-image:none;mask-image:none}
+.wallpaper,.lock-wall{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#6a685d 0%,#716e61 35%,#61473f 82%,#554038)}
+.wallpaper::before,.lock-wall::before{content:"";position:absolute;inset:-14%;transform:none;border-radius:0;background:var(--photo) center bottom/cover no-repeat;filter:blur(45px) brightness(.66) saturate(.66);opacity:.48}
+.wallpaper::after,.lock-wall::after{content:"";position:absolute;inset:0;transform:none;border-radius:0;pointer-events:none;opacity:1;background:linear-gradient(180deg,#1918154d 0%,transparent 36%,transparent 61%,#17131042)}
+.wallpaper .portrait,.lock-wall .portrait,.portrait-depth{position:absolute;display:block;inset:auto;top:var(--photo-top);left:50%;translate:-50% 0;width:var(--photo-size);height:var(--photo-size);object-fit:contain;pointer-events:none;user-select:none}
+.wallpaper .portrait,.lock-wall .portrait{z-index:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent)}
+.wallpaper .portrait{filter:brightness(.83) saturate(.87)}
+.wallpaper::after{background:linear-gradient(180deg,#1918155c,transparent 24%,#17141012 48%,#19141038)}
 .lock-wall{z-index:0}
-.lock{isolation:isolate;background:#373c30;padding:0}
+.lock{isolation:isolate;background:#666358;padding:0}
 .lock::after{display:none}
-.portrait-depth{display:none}
-.lock-clock{position:absolute;z-index:1;top:max(calc(var(--safe-top) + 8px),9.8cqh);width:100%;display:grid;justify-items:center;gap:1cqh;text-shadow:none}
+.portrait-depth{z-index:2;background:var(--photo) center/100% 100% no-repeat;clip-path:var(--hair);-webkit-mask-image:linear-gradient(#000 0 28%,transparent 44%);mask-image:linear-gradient(#000 0 28%,transparent 44%)}
+.lock-clock{position:absolute;z-index:1;top:max(calc(var(--safe-top) + 8px),11.2cqh);width:100%;display:grid;justify-items:center;gap:1cqh;text-shadow:none}
 .lock-clock span{color:#fffdf7;font-family:var(--system-font);font-weight:720;font-size:clamp(15px,5.25cqw,25px);letter-spacing:-.034em;line-height:1.16;text-shadow:0 1px 5px #0003}
-.lock-clock time{background:none;filter:none;padding:0;display:block;width:79cqw;height:16.7cqh;max-height:54cqw;font-size:0;filter:drop-shadow(0 2px 3px #10120f68)}
+.lock-clock time{background:none;filter:none;padding:0;display:block;width:79cqw;height:27.3cqh;max-height:60cqw;font-size:0}
 .lock-clock svg{display:block;width:100%;height:100%;overflow:visible}
 .clock-edge{stroke:url(#clock-edge);stroke-width:15.2}
 .clock-face{stroke:url(#clock-glass);stroke-width:14}
@@ -313,7 +312,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 @media(max-height:430px){.home-widgets .widget{height:17cqh}.widget-notes small:last-child,.widget-gallery small{display:none}.home-search{min-height:21px}.home{gap:4px}.app-grid{row-gap:4px}}
 
 /* Keep transitional layers on the compositor; never reveal an empty wallpaper on a swipe. */
-.device{--unlock-duration:460ms;--unlock-ease:cubic-bezier(.22,.76,.25,1)}
+.device{--unlock-duration:385ms;--unlock-ease:cubic-bezier(.19,.73,.23,1)}
 .lock{transform:translate3d(0,-105%,0);will-change:transform}
 .device[data-state="lock"] .lock{transform:translate3d(0,0,0)}
 .device[data-state="lock"].dragging .lock{transform:translate3d(0,var(--drag,0px),0);transition:none!important}
@@ -337,12 +336,17 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 :root[data-appearance="light"]{color-scheme:light}
 :root[data-appearance="dark"]{color-scheme:dark}
 :root[data-appearance="light"] body{background:radial-gradient(ellipse at 50% 25%,#f7f1e6,#d9d2c6 72%,#bcb3a3)}
+:root[data-appearance="light"] .wallpaper .portrait{filter:brightness(.98) saturate(.95)}
 :root[data-appearance="light"] .wallpaper::after{background:linear-gradient(180deg,#27231c64,transparent 28%,#1714100d 47%,#1914103d)}
+:root[data-appearance="light"] .dock{background:#eee4d4a6;border-color:#ffffff6b}
 :root[data-appearance="light"] .widget-notes{background:linear-gradient(#ffc800 0 27%,#fcf9ed 27% 100%);color:#211f18}
 :root[data-appearance="light"] .widget-notes small{color:#49453e}
 :root[data-appearance="light"] .widget-notes small:last-child{color:#625d52}
+:root[data-appearance="light"] .home-search{background:#f7ead7dd;color:#211e1a;border-color:#ffffff60}
 :root[data-appearance="dark"] body{background:radial-gradient(ellipse at 50% 25%,#383630,#1e1d1a 64%,#100f0e)}
+:root[data-appearance="dark"] .lock-wall::after{background:linear-gradient(180deg,#1716135c 0%,transparent 38%,transparent 61%,#14100e56)}
 :root[data-appearance="dark"] .app{background:#1c1c1e;color:#f6f6f8}
+:root[data-appearance="dark"] .app-toolbar{background:#242426;border-color:#454548}
 :root[data-appearance="dark"] .app-toolbar button,:root[data-appearance="dark"] .app-link{color:#8ac5ff}
 :root[data-appearance="dark"] .app-toolbar>span,:root[data-appearance="dark"] .app-link small{color:#bdbdc5}
 :root[data-appearance="dark"] .app h1,:root[data-appearance="dark"] .app h2,:root[data-appearance="dark"] .app h3,:root[data-appearance="dark"] .app .lead{color:#f5f5f8}
@@ -357,185 +361,15 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 :root[data-appearance="dark"] .appearance button[aria-pressed=true]{background:#57575a;color:#fff}
 :root[data-appearance="dark"] .portfolio-search{background:#27272a;color:#f5f5f7;border-color:#515154}
 :root[data-appearance="dark"] .device[data-state="app"] .status,:root[data-appearance="dark"] .device[data-state="app"] .home-indicator{color:#f4f4f7}
-/* Reverse swipe keeps the lock screen tied to the pointer. */
-.home{touch-action:none;user-select:none;-webkit-user-select:none}
-.lock{-webkit-user-select:none;user-select:none}
-.lock-action{touch-action:none;-webkit-touch-callout:none;transition:transform .16s ease,filter .2s ease}
-.lock-action.is-holding{transform:scale(.92);filter:brightness(1.3)}
-.device[data-state="lock"].show-swipe-hint .home-indicator span{animation:lock-bar-cue .47s ease-out}
-@keyframes lock-bar-cue{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
-@media(prefers-reduced-motion:reduce){
-  .device[data-state="lock"].show-swipe-hint .home-indicator span{animation:none}
-}
-.device[data-state="home"].relocking .lock{
-  visibility:visible;opacity:1;transform:translate3d(0,var(--drag,-105%),0);
-  transition:none!important;
-}
-.device[data-state="home"].relocking .home{opacity:var(--home-reveal,1);transform:scale(var(--home-scale,1));transition:none!important}
-.device[data-state="home"].relock-cancel .lock{opacity:1;visibility:hidden;transition:transform var(--unlock-duration) var(--unlock-ease),visibility 0s linear var(--unlock-duration)}
-.device.relock-cancel .home,.device.relock-commit .home,.device.relock-commit .lock{transition-duration:var(--unlock-duration)}
-.device[data-state="home"].relocking .status-left time{opacity:var(--status-reveal,1);transition:none}
-.device[data-state="home"].relocking .status-left .lock-status{opacity:calc(1 - var(--status-reveal,1));transition:none}
-@media(prefers-reduced-motion:reduce){.device .lock,.device .home{transition:none!important}}
-.icon-siri .tile,.siri-orb{
-  background:radial-gradient(ellipse at 50% -15%,#41445c 0%,transparent 62%),
-    linear-gradient(150deg,#14192b,#101320 52%,#171327);
-}
-.siri-orb{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;box-shadow:0 0 0 1px #9e8ebe53;flex:none}
-.siri-defs{position:absolute;pointer-events:none}
-.siri-orb svg{width:43px;height:43px}
-.icon-siri .tile svg.siri-mark{width:87%;height:87%;filter:drop-shadow(0 2px 4px #060820d1)}
-.lock-shortcuts .unlock .touch-hint{display:inline}
-.lock-shortcuts .unlock .trackpad-hint{display:none}
-@media(hover:hover) and (pointer:fine){
-  .lock-shortcuts .unlock .touch-hint{display:none}
-  .lock-shortcuts .unlock .trackpad-hint{display:inline}
-}
-.siri-intro{display:flex;align-items:center;gap:13px;margin:0 0 15px}
-.siri-intro .help{margin:0}
-.siri-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.siri-suggestions button{margin:0;min-height:36px;font-size:.78rem}
-.siri-log{display:flex;flex-direction:column;gap:8px;margin:10px 0}
-.app .siri-message{align-self:flex-start;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;padding:9px 11px;margin:0;background:#e9e7ed;color:#231e30}
-.app .siri-user{align-self:flex-end;background:#514291;color:#fff}
-.app .siri-status{font-size:.75rem;min-height:1.2em;margin:8px 0 3px}
-.siri-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch}
-.siri-form input{min-width:0;width:100%;font-size:16px;margin:0;padding:9px}
-.siri-form button{margin:0}
-.siri-form button[aria-disabled=true]{opacity:.52;cursor:wait}
-:root[data-appearance="dark"] .app .siri-message{background:#302b3c;color:#f5f2fa}
-:root[data-appearance="dark"] .app .siri-user{background:#514291;color:#fff}
-/* The app layer animates to and from the launcher, independent of screen fades. */
-.device .app{transform-origin:50% 50%;transition:none;overflow:hidden}
-.device.app-exit[data-state="home"] .app{visibility:visible;opacity:1;pointer-events:none;transform:none}
-.device[data-state="app"] .home-indicator{width:52cqw;min-height:max(32px,4.6cqh)}
-.device[data-state="app"] .home-indicator span{transition:width .2s ease}
-.device[data-state="app"] .home-indicator:active span{width:84px}
-@media(prefers-reduced-motion:reduce){.device .home-indicator span{transition:none!important}}
-/* Liquid Glass applies to navigation and controls, not the phone enclosure. */
-.screen{
-  --glass-corner-guide:calc(clamp(32px,5.7vh,54px) - 5px);
-  --nav-height:clamp(44px,6.3cqh,52px);
-  --nav-inset:clamp(9px,3.2cqw,15px);
-  --glass-rim:#ffffff70;
-  --glass-rim-low:#ffffff23;
-  --glass-clear-top:#faffff40;
-  --glass-clear-bottom:#a5b6a91d;
-  --glass-clear-base:#131c16a1;
-  --glass-regular-base:#f4f7f9c7;
-  --glass-regular-top:#ffffff85;
-  --glass-regular-bottom:#b6c7d629;
-  --glass-ink:#202d39
-}
-:root[data-appearance="dark"] .screen{
-  --glass-regular-base:#212731d2;
-  --glass-regular-top:#a0baf83e;
-  --glass-regular-bottom:#55688222;
-  --glass-ink:#f1f5ff
-}
-@media(max-width:600px){
-  .screen{--glass-corner-guide:calc(clamp(28px,8.5vw,42px) - 2px)}
-}
-@supports(corner-shape:squircle){
-  .tile,.home-widgets .widget,.dock,.app-toolbar{corner-shape:squircle}
-}
-.lock-action,.home-search,.dock,.app-toolbar{
-  --glass-top:var(--glass-clear-top);
-  --glass-bottom:var(--glass-clear-bottom);
-  --glass-base:var(--glass-clear-base);
-  position:relative;
-  border:1px solid var(--glass-rim-low);
-  border-top-color:var(--glass-rim);
-  background:
-    radial-gradient(ellipse at 18% -36%,#fff7 0%,transparent 58%),
-    linear-gradient(164deg,var(--glass-top),transparent 46%,var(--glass-bottom)),
-    var(--glass-base);
-  box-shadow:inset 0 1px 1px #ffffff47,inset 0 -1px 1px #ffffff27,
-    inset 1px 0 4px #e8f8ff26,inset -1px 0 5px #141c2177,0 7px 22px #0c101647;
-  -webkit-backdrop-filter:blur(16px) saturate(1.38);
-  backdrop-filter:blur(16px) saturate(1.38)
-}
-.lock-action,.home-search{color:#fff;font-weight:680;text-shadow:0 1px 5px #0b100bd9;border-radius:999px}
-.lock-action:hover,.lock-action:focus-visible,.home-search:hover,.home-search:focus-visible{
-  border-top-color:#fff9;box-shadow:inset 0 1px 4px #fffb,inset 0 -1px 2px #fff3,0 8px 23px #10182a5c
-}
-.lock-action:active,.lock-action.is-holding,.home-search:active{filter:brightness(1.18)}
-.dock{
-  --glass-base:#19221b80;
-  border-radius:clamp(22px,calc(var(--glass-corner-guide) - 7px),44px)
-}
-.dock .tile{border-radius:27%;box-shadow:inset 0 1px 0 #fff4,0 4px 9px #111a2473}
-.app-toolbar{
-  --glass-top:var(--glass-regular-top);
-  --glass-bottom:var(--glass-regular-bottom);
-  --glass-base:var(--glass-regular-base);
-  position:absolute;z-index:2;top:calc(var(--safe-top) + 5px);
-  inset-inline:var(--nav-inset);min-height:var(--nav-height);
-  margin:0;padding:3px 14px;
-  border-radius:calc(var(--glass-corner-guide) - var(--nav-inset) + 1px);
-  color:var(--glass-ink)
-}
-.app-toolbar button,.app-toolbar>span,:root[data-appearance="dark"] .app-toolbar button,:root[data-appearance="dark"] .app-toolbar>span{
-  color:var(--glass-ink)
-}
-.app-toolbar button{min-height:38px;border-radius:999px}
-.app-scroll{
-  flex:1 1 auto;
-  padding-top:calc(var(--nav-height) + 23px)
-}
-.appearance,.portfolio-search,.app-action,.siri-message{border-radius:clamp(13px,4.2cqw,22px)}
-.appearance button{border-radius:999px}
-.lock-clock span,.status{color:#fff;text-shadow:0 1px 3px #0d1813e6,0 0 8px #1016138c}
-.device[data-state="app"] .status{color:#251f2a;text-shadow:none}
-:root[data-appearance="dark"] .device[data-state="app"] .status{color:#f6f7ff}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  .lock-action,.home-search,.dock,.app-toolbar{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .lock-action,.home-search,.dock{--glass-base:#28352f}
-  .app-toolbar{--glass-base:#eef1f5;--glass-ink:#12202d}
-  :root[data-appearance="dark"] .app-toolbar{--glass-base:#212832;--glass-ink:#fff}
-}
 </style>
 </head>
 <body>
-<svg width="0" height="0" class="siri-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <radialGradient id="siri-glass" cx=".3" cy=".14" r=".99">
-      <stop stop-color="#657dad"/><stop offset=".27" stop-color="#262743"/>
-      <stop offset=".7" stop-color="#16142a"/><stop offset="1" stop-color="#070a17"/>
-    </radialGradient>
-    <linearGradient id="siri-rim" x1=".08" y1=".1" x2=".88" y2=".92">
-      <stop stop-color="#e0faff" stop-opacity=".75"/><stop offset=".37" stop-color="#5f82d7" stop-opacity=".12"/>
-      <stop offset=".78" stop-color="#b35af8" stop-opacity=".56"/><stop offset="1" stop-color="#9ce8ff" stop-opacity=".74"/>
-    </linearGradient>
-    <linearGradient id="siri-ribbon-cool" x1=".13" y1=".81" x2=".88" y2=".15">
-      <stop stop-color="#1458da"/><stop offset=".29" stop-color="#3fe2ef"/><stop offset=".53" stop-color="#d5fff7"/>
-      <stop offset=".78" stop-color="#84a5fd"/><stop offset="1" stop-color="#7635e5"/>
-    </linearGradient>
-    <linearGradient id="siri-ribbon-warm" x1=".06" y1=".6" x2=".94" y2=".31">
-      <stop stop-color="#423dd0"/><stop offset=".38" stop-color="#ba5cf2"/>
-      <stop offset=".67" stop-color="#f5a9ec"/><stop offset=".86" stop-color="#ffc7ca"/><stop offset="1" stop-color="#8e5cf8"/>
-    </linearGradient>
-    <clipPath id="siri-glass-clip"><circle cx="24" cy="24" r="20"/></clipPath>
-  </defs>
-  <symbol id="siri-luminous-mark" viewBox="0 0 48 48">
-    <circle cx="24" cy="24" r="20" fill="url(#siri-glass)"/>
-    <g clip-path="url(#siri-glass-clip)">
-      <path d="M5 29c7 4 10 13 21 11 9-1 15-7 16-15-3 5-8 6-13 4-6-2-10-3-15 0-3 2-6 2-9 0Z" fill="url(#siri-ribbon-warm)" opacity=".88"/>
-      <path d="M8 34c4 2 10-1 15-5 6-5 9-12 15-12 3 0 6 2 8 5-5-1-7 3-11 8-6 9-16 11-27 4Z" fill="url(#siri-ribbon-warm)"/>
-      <path d="M11 25c1-8 8-15 16-15 6 0 10 3 12 7-3-2-6-2-9 0-4 3-4 9-9 12-4 3-8 2-10-4Z" fill="url(#siri-ribbon-cool)"/>
-      <path d="M11 24c3-8 10-13 17-13 4 0 8 2 10 5-4-2-7-1-10 1-4 3-5 9-9 11-3 2-6 1-8-4Z" fill="#e2ffff" opacity=".18"/>
-      <path d="M8 33c7 2 11-1 16-6 7-7 10-12 15-9" fill="none" stroke="#eef4ff" stroke-opacity=".47" stroke-linecap="round" stroke-width=".72"/>
-    </g>
-    <circle cx="24" cy="24" r="20" fill="none" stroke="url(#siri-rim)" stroke-width=".95"/>
-    <path d="M11 16a15 15 0 0 1 11-6" fill="none" stroke="#e4faff" stroke-width="1" opacity=".38" stroke-linecap="round"/>
-  </symbol>
-</svg>
-<main class="device" id="device" data-state="lock" aria-label="Sharath M B’s iPhone portfolio">
+<main class="device" id="device" data-state="home" aria-label="Sharath M B’s iPhone portfolio">
   <i class="side side-a" aria-hidden="true"></i><i class="side side-b" aria-hidden="true"></i>
   <div class="screen" id="screen">
     <div class="wallpaper" aria-hidden="true"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="" width="940" height="940" draggable="false"></div>
     <header class="status" aria-hidden="true"><span class="status-left"><time data-time>--:--</time><span class="lock-status">Portfolio</span></span><span class="island"><i></i></span><span class="status-right"><svg viewBox="0 0 65 18" width="56" height="16" fill="currentColor"><rect x="1" y="11" width="3" height="5" rx="1"/><rect x="6" y="8" width="3" height="8" rx="1"/><rect x="11" y="5" width="3" height="11" rx="1"/><rect x="16" y="2" width="3" height="14" rx="1"/><path d="M23 6a10 10 0 0 1 15 0l-1.5 1.5a8 8 0 0 0-12 0Zm2.8 3a6.2 6.2 0 0 1 9.4 0l-1.6 1.5a4 4 0 0 0-6.2 0Zm2.6 3a2.6 2.6 0 0 1 4.3 0l-2.1 2.6Z"/><rect x="43" y="4" width="17" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="45" y="6" width="13" height="6" rx="1"/><path d="M62 7h1v4h-1z"/></svg></span></header>
-    <section class="home layer" id="home" aria-label="Home screen" inert>
+    <section class="home layer" id="home" aria-label="Home screen">
       <div class="home-widgets">
         <div class="widget-cell"><a href="#notes" class="widget widget-notes" data-app="notes"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></svg>Notes</span><strong>About me</strong><small>Hi, I’m Sharath.</small><small>AI &amp; Data Science</small></a><span class="widget-label" aria-hidden="true">Notes</span></div>
         <div class="widget-cell"><a href="#gallery" class="widget widget-gallery" data-app="gallery"><span>Gallery</span><svg viewBox="0 0 144 90" fill="none" aria-hidden="true"><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(-22 76 49)" stroke="#85bbff"/><ellipse cx="76" cy="49" rx="45" ry="23" transform="rotate(30 76 49)" stroke="#c1bdff"/><path d="M76 16 100 48 76 79 52 48zM76 16v63M52 48l24 12 24-12-24-13z" stroke="#e2efff" stroke-width="1.15"/><circle cx="100" cy="48" r="3" fill="#e2efff"/><circle cx="52" cy="48" r="2" fill="#c8b7ff"/></svg><strong>4</strong><small>Interactive models</small></a><span class="widget-label" aria-hidden="true">3D Gallery</span></div>
@@ -543,7 +377,6 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       <div class="app-grid" aria-label="Portfolio apps">
         <a class="icon icon-notes" data-app="notes" href="#notes"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="icon-name">Notes</span></a><a class="icon icon-guardrails" data-app="guardrails" href="#guardrails"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5 38 12v11c0 8-4.7 13.3-14 18.2C14.7 36.3 10 31 10 23V12z" fill="#ffffff23" stroke="#ebfff4" stroke-width="2"/><path d="m16.8 23.5 4.9 4.9 10-10.7" fill="none" stroke="#ebfff4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Guardrails</span></a><a class="icon icon-kannada" data-app="kannada" href="#kannada"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 39h29" stroke="#fff4dc" stroke-opacity=".75" stroke-width="1.55" stroke-linecap="round"/><path d="M316 -12Q228 -12 170.5 10.0Q113 32 85.5 67.5Q58 103 58 146Q58 182 69.0 207.5Q80 233 107 257L36 256V358H245Q264 366 275.5 377.5Q287 389 287 403Q287 415 280 426H35V552H336Q390 552 412.0 556.0Q434 560 444 567Q458 575 462.0 586.0Q466 597 466 613Q466 641 452.0 667.0Q438 693 412 723L523 788Q571 728 588.5 682.0Q606 636 606 586Q606 563 597.5 531.5Q589 500 563 475Q538 453 503.0 441.0Q468 429 408 427Q415 413 415 402Q415 376 402 358H601V256L530 257Q583 216 583 148Q583 105 556.0 68.5Q529 32 470.5 10.0Q412 -12 316 -12ZM320 112Q384 112 411.0 135.5Q438 159 438 191Q438 227 408.5 249.0Q379 271 320 271Q260 271 231.5 248.5Q203 226 203 191Q203 156 232.0 134.0Q261 112 320 112Z" transform="translate(14.786 33.655) scale(0.02875 -0.02875)" fill="#fff8e8"/><circle cx="36" cy="10.7" r="1.4" fill="#fff4db"/></svg></span><span class="icon-name">Kannada</span></a><a class="icon icon-graphrag" data-app="graphrag" href="#graphrag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14" stroke="#f4e9ff" stroke-width="1.8" fill="none"/><g fill="#f6efff"><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.5"/><circle cx="23" cy="24" r="3"/><circle cx="36" cy="18" r="2.4"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.5"/><circle cx="10" cy="28" r="2.1"/></g></svg></span><span class="icon-name">GraphRAG</span></a>
         <a class="icon icon-n8n-rag" data-app="n8n-rag" href="#n8n-rag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff1f6" stroke="#fff3fa" stroke-width="1.8" stroke-linecap="round"><path d="M15 24h7c7 0 3-10.5 10-10.5m-10 10.5c7 0 3 10.5 10 10.5" fill="none"/><rect x="7" y="20" width="9" height="8" rx="3"/><rect x="31" y="9.5" width="9" height="8" rx="3"/><rect x="31" y="30.5" width="9" height="8" rx="3"/></g></svg></span><span class="icon-name">n8n RAG</span></a><a class="icon icon-gallery" data-app="gallery" href="#gallery"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 14 8v16l-14 8-14-8V16z" fill="#fff5" stroke="#f3f9ff" stroke-width="1.8"/><path d="m10 16 14 8 14-8M24 24v16m7-20v7" stroke="#f3f9ff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></span><span class="icon-name">3D Gallery</span></a><a class="icon icon-resume" data-app="resume" href="#resume"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h14l8 8v26H12V9a2 2 0 0 1 2-2z" fill="#fffefc"/><path d="M28 7v9h8" fill="#9cb6de"/><path d="M17 22h13m-13 5h13m-13 5h10" stroke="#4c6285" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="icon-name">Résumé</span></a><a class="icon icon-links" data-app="links" href="#links"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff5ec" stroke-width="2.6" stroke-linecap="round"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></g></svg></span><span class="icon-name">Links</span></a>
-        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#siri-luminous-mark" width="48" height="48"/></svg></span><span class="icon-name">Siri</span></a>
       </div>
       <div class="home-end">
         <a class="home-search" data-app="search" href="#search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg> Search</a>
@@ -572,16 +405,16 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
         </div>
       </div>
     </section>
-    <section class="lock layer" id="lock-screen" aria-label="Lock screen">
+    <section class="lock layer" id="lock-screen" aria-label="Lock screen" inert>
       <div class="lock-wall"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
       <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
       <div class="portrait-depth" aria-hidden="true"></div>
-      <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span class="touch-hint">Swipe up to open</span><span class="trackpad-hint">Scroll to open</span></button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
+      <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
     </section>
-    <button id="home-indicator" class="home-indicator" type="button" aria-label="Swipe up to unlock the phone"><span></span></button>
+    <button id="home-indicator" class="home-indicator" type="button" aria-label="Go to home screen"><span></span></button>
     <noscript>
       <style>
-        .screen>.home,.screen>.lock,.screen>.wallpaper,.screen>.status,.screen>.home-indicator{display:none}
+        .screen>.home,.screen>.wallpaper,.screen>.status,.screen>.home-indicator{display:none}
         .screen>.no-js{inset:0;overflow:auto;padding:clamp(19px,6vw,30px);color:#1d1d20;background:#faf9f7;border-radius:inherit;font-size:1rem;line-height:1.5}
         .no-js h1{font-size:2rem;line-height:1.1;margin:0 0 10px}.no-js h2{font-size:1.2rem;margin:18px 0 7px}.no-js li{margin:0 0 8px}.no-js ul{padding-left:19px}.no-js a{color:#164892}.no-js nav{display:flex;gap:14px;margin:14px 0}
       </style>
@@ -718,67 +551,16 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function state(mode,focus=null){
     phone.dataset.state=mode;
     home.inert=mode!=='home';lock.inert=mode!=='lock';app.inert=mode!=='app';
-    indicator.setAttribute('aria-label',mode==='lock'?'Swipe up to unlock the phone':mode==='app'?'Close app and return Home':'Home indicator');
+    indicator.setAttribute('aria-label',mode==='lock'?'Unlock the phone':'Go to home screen');
     if(focus)focusOn(focus);
   }
   function hash(value){
     const url=new URL(location.href);url.hash=value?'#'+value:'';
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
-  const appFull={transform:'none',opacity:1,borderRadius:'0px'};
-  const appEase='cubic-bezier(.22,.8,.25,1)';
-  let appAnimation=null, appTarget=null, appDrag=null, appDragFrame=0;
-  function clearAppAnimation(){
-    const previous=appAnimation;appAnimation=null;previous?.cancel();
-    phone.classList.remove('app-exit');
-  }
-  function clearAppDrag(){
-    if(appDragFrame)cancelAnimationFrame(appDragFrame);
-    appDragFrame=0;appDrag=null;
-    for(const prop of ['transform','opacity','border-radius'])app.style.removeProperty(prop);
-  }
-  function appMotion(frames,duration,closing=false){
-    clearAppAnimation();
-    if(reduced.matches||typeof app.animate!=='function')return;
-    if(closing)phone.classList.add('app-exit');
-    const animation=app.animate(frames,{duration,easing:appEase,fill:'both'});
-    appAnimation=animation;
-    animation.onfinish=()=>{if(appAnimation===animation)clearAppAnimation();};
-  }
-  function iconFrame(launcher){
-    const tile=launcher?.querySelector('.tile')||launcher;
-    const screen=phone.querySelector('.screen').getBoundingClientRect();
-    const b=tile?.getBoundingClientRect();
-    const x=b&&b.width?b.left+b.width/2-(screen.left+screen.width/2):0;
-    const y=b&&b.height?b.top+b.height/2-(screen.top+screen.height/2):screen.height*.35;
-    const sx=b&&b.width?Math.max(.075,Math.min(.65,b.width/screen.width)):.18;
-    const sy=b&&b.height?Math.max(.055,Math.min(.45,b.height/screen.height)):.10;
-    return {transform:'translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sx.toFixed(4)+','+sy.toFixed(4)+')',
-      opacity:0,borderRadius:'44px'};
-  }
-  function draggedAppFrame(distance){
-    if(!distance||reduced.matches)return appFull;
-    const progress=Math.min(1,Math.max(0,distance)/Math.max(128,app.offsetHeight*.36));
-    return {transform:'translate3d(0,'+(-46*progress)+'px,0) scale('+(1-.23*progress)+')',
-      opacity:1-.17*progress,borderRadius:(33*progress)+'px'};
-  }
-  function animatedAppFrame(){
-    if(appDrag)return draggedAppFrame(appDrag.distance);
-    if(appAnimation&&phone.dataset.state==='app'){
-      const styles=getComputedStyle(app);
-      return {transform:styles.transform,opacity:Number(styles.opacity),borderRadius:styles.borderRadius};
-    }
-    return appFull;
-  }
   function returnHome(keyboard=false){
-    const isClosing=phone.dataset.state==='app';
-    const from=isClosing?animatedAppFrame():null;
-    const to=appTarget;
-    clearAppDrag();clearAppAnimation();
-    closeSiri();
     current=null;shallowGallery=false;hash('home');
     state('home',keyboard?(lastLauncher||home.querySelector('[data-app="notes"]')):null);
-    if(isClosing&&to)appMotion([from,to],365,true);
   }
   function activateModel(id){
     if(!projects.has(id))id='guardrails';
@@ -789,85 +571,16 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     scene.dispatchEvent(new Event('modelchange'));
   }
   document.querySelectorAll('[data-model-choice]').forEach(el=>el.addEventListener('click',()=>activateModel(el.dataset.modelChoice)));
-  let siriTurns=[];
-  let siriRequest=null;
-  function closeSiri(){
-    if(siriRequest){siriRequest.abort();siriRequest=null;}
-  }
-  function renderSiri(){
-    name.textContent='Siri';tag('Ask about Sharath');
-    const intro=textEl('div','','siri-intro');
-    const orb=textEl('span','','siri-orb');orb.setAttribute('aria-hidden','true');
-    orb.innerHTML='<svg class="siri-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#siri-luminous-mark" width="48" height="48"/></svg>';
-    intro.append(orb,textEl('p','Ask about Sharath’s projects, skills, education, or contact links. This is a portfolio assistant, not Apple Siri.','help'));
-    const examples=textEl('div','','siri-suggestions');
-    const log=textEl('div','','siri-log');
-    log.setAttribute('role','log');log.setAttribute('aria-label','Siri conversation');
-    const status=textEl('p','','siri-status');status.setAttribute('role','status');
-    const form=textEl('form','','siri-form');
-    const input=textEl('input','','portfolio-search');
-    input.type='text';input.maxLength=500;input.placeholder='Ask about Sharath…';
-    input.setAttribute('aria-label','Ask about Sharath');input.autocomplete='off';input.enterKeyHint='send';
-    const send=textEl('button','Ask','app-action primary');send.type='submit';
-    form.append(input,send);
-    function bubble(role,message){
-      const item=textEl('p',message,'siri-message'+(role==='user'?' siri-user':''));
-      item.setAttribute('aria-label',(role==='user'?'You: ':'Siri: ')+message);
-      log.append(item);
-    }
-    for(const turn of siriTurns)bubble(turn.role,turn.content);
-    for(const question of ['What did he build with GraphRAG?','Which AI tools does he use?','How can I contact him?']){
-      examples.append(badgeButton(question,()=>ask(question)));
-    }
-    form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
-    async function ask(value){
-      const message=value.trim().slice(0,500);
-      if(siriRequest||!message)return;
-      const request=new AbortController();siriRequest=request;
-      const timeout=setTimeout(()=>request.abort(),19000);
-      bubble('user',message);input.value='';send.setAttribute('aria-disabled','true');status.textContent='Thinking…';
-      requestAnimationFrame(()=>{if(current==='siri')scroll.scrollTop=scroll.scrollHeight;});
-      try{
-        const response=await fetch('/api/chat',{
-          method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({message,history:siriTurns.slice(-6)}),signal:request.signal
-        });
-        if(!response.ok)throw new Error('Unavailable');
-        const answer=await response.json();
-        if(typeof answer.reply!=='string'||!answer.reply.trim())throw new Error('Empty reply');
-        if(current!=='siri'||siriRequest!==request)return;
-        bubble('assistant',answer.reply);
-        siriTurns=[...siriTurns,{role:'user',content:message},{role:'assistant',content:answer.reply.slice(0,1500)}].slice(-8);
-        status.textContent=answer.provider==='gemini'?'Answered with Gemini':answer.provider==='portfolio'?'Answered from portfolio data':'';
-      }catch{
-        if(current!=='siri'||siriRequest!==request)return;
-        status.textContent='Siri couldn’t reach the server. Try again.';
-        input.value=message;
-      }finally{
-        clearTimeout(timeout);
-        if(siriRequest===request){
-          siriRequest=null;send.removeAttribute('aria-disabled');
-          requestAnimationFrame(()=>{if(current==='siri')scroll.scrollTop=scroll.scrollHeight;});
-        }
-      }
-    }
-    copy.append(intro,examples,log,status,form);
-    para('Don’t include personal information in your question.','help');
-  }
   function openApp(id,origin,keyboard=false,writeHash=true,subModel=null){
     const project=projects.get(id);
-    if(!project&&!['notes','links','resume','gallery','search','siri'].includes(id))return false;
-    const entering=phone.dataset.state!=='app';
-    if(entering){
-      const launcher=origin||[...home.querySelectorAll('[data-app]')].find(node=>node.dataset.app===id&&node.classList.contains('icon'));
-      appTarget=iconFrame(launcher);
-      lastLauncher=launcher&&home.contains(launcher)?launcher:null;
+    if(!project&&!['notes','links','resume','gallery','search'].includes(id))return false;
+    if(origin&&home.contains(origin)){
+      lastLauncher=origin;
+      const r=origin.getBoundingClientRect(), box=phone.getBoundingClientRect();
+      phone.style.setProperty('--origin',((r.left+r.width*.5-box.left)/box.width*100).toFixed(2)+'% '+((r.top+r.height*.5-box.top)/box.height*100).toFixed(2)+'%');
     }
-    if(wheelDist){resetWheel();clearUnlockPaint();}
-    clearAppDrag();clearAppAnimation();
     shallowGallery=id==='gallery'&&!!subModel&&projects.has(current);
     const old=current;
-    if(old==='siri')closeSiri();
     current=id;
     copy.replaceChildren();pages.hidden=id==='gallery';gallery.hidden=id!=='gallery';
     app.setAttribute('aria-labelledby',id==='gallery'?'gallery-heading':'app-name');
@@ -896,8 +609,6 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       heading('Selected projects');list(data.projects.map(p=>p.name+': '+p.summary),'app-list');
       heading('Skills');para('Python, SQL, PyTorch, Hugging Face, FastAPI, QLoRA, GraphRAG, Ragas, DeepEval, Docker and GitHub Actions.');
       heading('Contact');platformLinks.forEach(l=>link(l.name,l.href,l.note));
-    }else if(id==='siri'){
-      renderSiri();
     }else if(id==='search'){
       name.textContent='Search';tag('Portfolio');
       const input=textEl('input','','portfolio-search');
@@ -907,7 +618,6 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
         {id:'notes',name:'Notes',terms:['about','education','skills','sharath']},
         ...data.projects,
         {id:'gallery',name:'3D Gallery',terms:['3d','models']},
-        {id:'siri',name:'Siri',terms:['ai','assistant','questions','chat','ask']},
         {id:'resume',name:'Résumé',terms:['resume','cv','education','skills']},
         {id:'links',name:'Links',terms:['github','linkedin','email','contact','appearance']}
       ];
@@ -964,7 +674,6 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(old==='gallery'&&id!=='gallery')shallowGallery=false;
     back.innerHTML='<span aria-hidden="true">‹</span> '+(shallowGallery?'Project':'Home');
     state('app',keyboard?back:null);scroll.scrollTop=0;
-    if(entering)appMotion([appTarget,appFull],440);
     // Always reset only the internal app scroller, never the outer viewport.
     requestAnimationFrame(()=>{scroll.scrollTop=0;});
     if(writeHash)hash(id==='gallery'&&subModel?'gallery/'+subModel:id);
@@ -978,116 +687,63 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(openApp(a.dataset.app,a,e.detail===0))e.preventDefault();
   }));
-  let hintTimer=0;
-  function showSwipeHint(){
-    if(phone.dataset.state!=='lock'||reduced.matches)return;
-    clearTimeout(hintTimer);
-    phone.classList.add('show-swipe-hint');
-    hintTimer=setTimeout(()=>phone.classList.remove('show-swipe-hint'),490);
-  }
-  // Lock-screen shortcuts require a hold; keyboard activation remains available.
-  for(const btn of lock.querySelectorAll('[data-lock-app]')){
-    let hold=null;
-    const resetHold=()=>{hold=null;btn.classList.remove('is-holding');};
-    btn.title='Press and hold: '+btn.getAttribute('aria-label');
-    btn.addEventListener('pointerdown',e=>{
-      if(phone.dataset.state!=='lock'||!e.isPrimary||e.button!==0)return;
-      hold={id:e.pointerId,x:e.clientX,y:e.clientY,start:performance.now()};
-      btn.setPointerCapture?.(e.pointerId);
-      btn.classList.add('is-holding');
-    });
-    btn.addEventListener('pointermove',e=>{
-      if(hold?.id===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>14)resetHold();
-    });
-    btn.addEventListener('pointerup',e=>{
-      const open=hold?.id===e.pointerId&&performance.now()-hold.start>=430;
-      resetHold();
-      if(open&&phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn);
-    });
-    btn.addEventListener('pointercancel',resetHold);
-    btn.addEventListener('lostpointercapture',resetHold);
-    btn.addEventListener('contextmenu',e=>e.preventDefault());
-    btn.addEventListener('click',e=>{
-      if(e.detail===0&&phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn,true);
-    });
-  }
-  const lockControl=e=>e.detail===0?commitUnlock(true):showSwipeHint();
-  unlock.addEventListener('click',lockControl);
+  lock.querySelectorAll('[data-lock-app]').forEach(btn=>btn.addEventListener('click', e=>{
+    if(phone.dataset.state==='lock')openApp(btn.dataset.lockApp,btn,e.detail===0);
+  }));
+  unlock.addEventListener('click',e=>commitUnlock(e.detail===0));
   back.addEventListener('click',e=>closeApp(e.detail===0));
-  indicator.addEventListener('click',e=>{
-    if(phone.dataset.state==='lock')lockControl(e);
-    else if(phone.dataset.state==='app')returnHome(e.detail===0);
+  indicator.addEventListener('click',e=>phone.dataset.state==='lock'?commitUnlock(e.detail===0):returnHome(e.detail===0));
+  document.getElementById('lock-again').addEventListener('click',e=>{
+    current=null;hash('');state('lock',e.detail===0?unlock:null);
   });
-  function returnLock(keyboard=false){
-    clearAppDrag();clearAppAnimation();
-    if(wheelDist){resetWheel();clearUnlockPaint();}
-    closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
-  }
-  document.getElementById('lock-again').addEventListener('click',e=>returnLock(e.detail===0));
-  let unlockTimer=0, paintFrame=0, suppressClick=0, wheelDist=0, wheelTimer=0, wheelMode=null, wheelQuietUntil=0;
+  let unlockTimer=0, paintFrame=0, suppressClick=0;
   const clamp01=value=>Math.max(0,Math.min(1,value));
   function clearUnlockPaint(){
     if(paintFrame)cancelAnimationFrame(paintFrame);
     paintFrame=0;
-    phone.classList.remove('dragging','relocking');
+    phone.classList.remove('dragging');
     for(const key of ['--drag','--home-scale','--home-reveal','--status-reveal'])phone.style.removeProperty(key);
   }
-  function resetWheel(){clearTimeout(wheelTimer);wheelTimer=0;wheelDist=0;wheelMode=null;}
-  function settleUnlock(done,duration,keyboard=false,mode='lock'){
-    resetWheel();clearTimeout(unlockTimer);
-    phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
+  function settleUnlock(done,duration,keyboard=false){
+    clearTimeout(unlockTimer);
+    phone.classList.remove('unlock-commit','unlock-cancel');
     if(!reduced.matches){
       phone.style.setProperty('--unlock-duration',duration+'ms');
-      phone.classList.add((mode==='home'?'relock-':'unlock-')+(done?'commit':'cancel'));
+      phone.classList.add(done?'unlock-commit':'unlock-cancel');
       unlockTimer=setTimeout(()=>{
-        phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
+        phone.classList.remove('unlock-commit','unlock-cancel');
         phone.style.removeProperty('--unlock-duration');
       },duration+65);
     }
     gesture=null;
-    if(done){if(mode==='home')returnLock(keyboard);else returnHome(keyboard);}
+    if(done)returnHome(keyboard);
     clearUnlockPaint();
   }
   function commitUnlock(keyboard=false){
-    if(phone.dataset.state==='lock')settleUnlock(true,460,keyboard);
+    if(phone.dataset.state==='lock')settleUnlock(true,380,keyboard);
   }
   function grab(e){
-    const mode=phone.dataset.state;
-    if(gesture||!e.isPrimary||e.button!==0||!(mode==='lock'||mode==='home'&&e.currentTarget===home)
-       ||phone.classList.contains('unlock-cancel')||phone.classList.contains('relock-cancel'))return;
-    if(mode==='lock'){
-      const rect=lock.getBoundingClientRect();
-      if(e.target.closest('[data-lock-app]')||e.clientY<rect.bottom-Math.max(95,rect.height*.24))return;
-    }
-    if(wheelDist){resetWheel();clearUnlockPaint();}
-    suppressClick=0;
+    if(phone.dataset.state!=='lock'||!e.isPrimary||e.button!==0||phone.classList.contains('unlock-cancel'))return;
     const now=performance.now();
-    const target=mode==='lock'?(e.target.closest('button')||e.currentTarget):home;
-    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,active:false,mode,target,
-      direction:mode==='lock'?-1:1,height:Math.max(1,lock.offsetHeight),samples:[{t:now,y:e.clientY}]};
-    if(mode==='lock')target.setPointerCapture?.(e.pointerId);
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,active:false,
+      height:Math.max(1,lock.offsetHeight),samples:[{t:now,y:e.clientY}]};
+    const target=e.target.closest('button')||e.currentTarget;
+    target.setPointerCapture?.(e.pointerId);
   }
   function renderSwipe(){
     paintFrame=0;
     if(!gesture?.active||reduced.matches)return;
-    paintSwipe(gesture.mode,gesture.dist,gesture.height);
-  }
-  function paintSwipe(mode,dist,height){
-    const p=clamp01(dist/height);
-    const reverse=mode==='home';
-    phone.style.setProperty('--drag',(reverse?dist-1.05*height:-dist)+'px');
-    phone.style.setProperty('--home-scale',reverse?1-.076*p:.924+.076*p);
-    phone.style.setProperty('--home-reveal',reverse?1-.36*p:.22+.78*Math.sqrt(p));
-    phone.style.setProperty('--status-reveal',reverse?1-clamp01(p*3):clamp01(p*3));
-    phone.classList.add(reverse?'relocking':'dragging');
+    const p=clamp01(gesture.dist/gesture.height);
+    phone.style.setProperty('--drag',-gesture.dist+'px');
+    phone.style.setProperty('--home-scale',.924+.076*p);
+    phone.style.setProperty('--home-reveal',.64+.36*p);
+    phone.style.setProperty('--status-reveal',clamp01(p*3));
+    phone.classList.add('dragging');
   }
   function drag(e){
-    if(!gesture||gesture.id!==e.pointerId||phone.dataset.state!==gesture.mode)return;
-    const delta=(e.clientY-gesture.y)*gesture.direction, xdelta=Math.abs(gesture.x-e.clientX);
-    if(!gesture.active&&delta>7&&delta>=xdelta*1.18){
-      gesture.active=true;
-      if(gesture.mode==='home')gesture.target.setPointerCapture?.(e.pointerId);
-    }
+    if(!gesture||gesture.id!==e.pointerId||phone.dataset.state!=='lock')return;
+    const delta=gesture.y-e.clientY, xdelta=Math.abs(gesture.x-e.clientX);
+    if(!gesture.active&&delta>5&&delta>=xdelta*.76)gesture.active=true;
     if(!gesture.active)return;
     gesture.dist=Math.min(gesture.height*1.05,Math.max(0,delta));
     const now=performance.now();
@@ -1098,29 +754,24 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function release(e){
     if(!gesture||gesture.id!==e.pointerId)return;
     const held=gesture;gesture=null;
-    const delta=(e.clientY-held.y)*held.direction, now=performance.now();
+    const delta=held.y-e.clientY, now=performance.now();
     const recent=held.samples.find(p=>now-p.t<110);
     const elapsed=recent?now-recent.t:0;
-    const velocity=elapsed>0?(e.clientY-recent.y)*held.direction/Math.max(17,elapsed):0;
-    const threshold=held.mode==='lock'?Math.max(84,Math.min(160,held.height*.19)):Math.max(52,Math.min(100,held.height*.115));
-    const completed=e.type==='pointerup'&&held.active&&
-      (delta>=threshold||(held.mode==='home'&&delta>=30&&velocity>.47));
+    const velocity=elapsed>0?(recent.y-e.clientY)/Math.max(17,elapsed):0;
+    const threshold=Math.max(52,Math.min(100,held.height*.115));
+    const completed=e.type==='pointerup'&&held.active&&(delta>=threshold||(delta>=25&&velocity>.47));
     if(!held.active){clearUnlockPaint();return;}
     suppressClick=now+400;
     const remaining=1-clamp01(held.dist/held.height);
-    const duration=held.mode==='lock'?(completed?Math.round(310+170*remaining):340):(completed?Math.round(220+125*remaining):230);
-    settleUnlock(completed,duration,false,held.mode);
+    settleUnlock(completed,completed?Math.round(220+125*remaining):230);
   }
   function ignoreSwipeClick(e){
     if(e.detail!==0&&performance.now()<suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=0;}
   }
-  home.addEventListener('dragstart',e=>e.preventDefault());
-  for(const root of [lock,indicator,home]){
+  for(const root of [lock,indicator]){
     root.addEventListener('pointerdown',grab);root.addEventListener('pointermove',drag);
     root.addEventListener('pointerup',release);root.addEventListener('pointercancel',release);
-    root.addEventListener('lostpointercapture',e=>{
-      if(gesture&&e.target===gesture.target)release(e);
-    });
+    root.addEventListener('lostpointercapture',release);
     root.addEventListener('click',ignoreSwipeClick,true);
   }
   let appSwipe=null;
@@ -1135,82 +786,22 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(slide>52&&slide>vertical*1.5)closeApp(false);
   });
   app.addEventListener('pointercancel',()=>{appSwipe=null;});
+  let barSwipe=null;
   indicator.addEventListener('pointerdown',e=>{
-    if(phone.dataset.state!=='app'||!e.isPrimary||e.button!==0)return;
-    suppressClick=0;
-    appDrag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0,active:false};
-    indicator.setPointerCapture?.(e.pointerId);
+    if(phone.dataset.state==='app'&&e.isPrimary){barSwipe={id:e.pointerId,y:e.clientY};indicator.setPointerCapture?.(e.pointerId);}
   });
-  indicator.addEventListener('pointermove',e=>{
-    if(appDrag?.id!==e.pointerId||phone.dataset.state!=='app')return;
-    const dy=appDrag.y-e.clientY, dx=Math.abs(appDrag.x-e.clientX);
-    if(!appDrag.active&&dy>8&&dy>dx){
-      appDrag.active=true;clearAppAnimation();
-    }
-    if(!appDrag.active)return;
-    appDrag.distance=Math.max(0,dy);
-    if(!appDragFrame&&!reduced.matches)appDragFrame=requestAnimationFrame(()=>{
-      appDragFrame=0;
-      if(!appDrag?.active)return;
-      const frame=draggedAppFrame(appDrag.distance);
-      app.style.transform=frame.transform;
-      app.style.opacity=frame.opacity;
-      app.style.borderRadius=frame.borderRadius;
-    });
+  indicator.addEventListener('pointerup',e=>{
+    if(barSwipe?.id===e.pointerId&&barSwipe.y-e.clientY>40)returnHome(false);
+    barSwipe=null;
   });
-  function releaseAppDrag(e){
-    if(appDrag?.id!==e.pointerId)return;
-    const distance=appDrag.y-e.clientY;
-    const moved=appDrag.active||Math.hypot(e.clientX-appDrag.x,e.clientY-appDrag.y)>12;
-    if(e.type==='pointerup'&&appDrag.active&&distance>=Math.max(44,app.offsetHeight*.078)){
-      appDrag.distance=distance;suppressClick=performance.now()+360;returnHome();return;
-    }
-    const from=appDrag.active?draggedAppFrame(appDrag.distance):null;
-    if(moved)suppressClick=performance.now()+360;
-    clearAppDrag();
-    if(from&&phone.dataset.state==='app')appMotion([from,appFull],270);
-  }
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])indicator.addEventListener(type,releaseAppDrag);
-  // Positive scroll unlocks; the reverse two-finger scroll relocks from Home.
-  // Web browsers report trackpad and mouse-wheel input through the same event.
-  window.addEventListener('wheel',e=>{
-    const mode=phone.dataset.state;
-    if(!['home','lock'].includes(mode)||gesture||e.ctrlKey||e.metaKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
-    const now=performance.now();
-    if(now<wheelQuietUntil)return;
-    const height=Math.max(1,lock.offsetHeight);
-    const factor=e.deltaMode===1?16:e.deltaMode===2?height:1;
-    const delta=e.deltaY*factor*(mode==='lock'?1:-1);
-    if(wheelMode&&wheelMode!==mode){resetWheel();clearUnlockPaint();}
-    if(!wheelDist&&delta<=0)return;
-    e.preventDefault();
-    const threshold=Math.max(64,Math.min(104,height*.13));
-    wheelMode=mode;
-    wheelDist=Math.max(0,Math.min(height*.33,wheelDist+delta));
-    clearTimeout(wheelTimer);
-    if(!reduced.matches&&wheelDist>4)paintSwipe(mode,wheelDist,height);
-    if(wheelDist>=threshold){
-      wheelQuietUntil=now+280;
-      settleUnlock(true,Math.round(340+135*(1-clamp01(wheelDist/height))),false,mode);
-    }else if(wheelDist<=4){
-      if(phone.classList.contains('dragging')||phone.classList.contains('relocking'))settleUnlock(false,300,false,mode);
-      else resetWheel();
-    }else{
-      wheelTimer=setTimeout(()=>{
-        if(phone.dataset.state===mode)settleUnlock(false,300,false,mode);
-        else{resetWheel();clearUnlockPaint();}
-      },180);
-    }
-  },{passive:false});
+  indicator.addEventListener('pointercancel',()=>{barSwipe=null;});
+  lock.addEventListener('wheel',e=>{if(e.deltaY>10&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock();}},{passive:false});
   document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowUp'&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
-    else if((e.key==='ArrowDown'||e.key==='Escape')&&phone.dataset.state==='home'){e.preventDefault();returnLock(true);}
+    if((e.key==='ArrowUp'||e.key==='Escape')&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
     else if(e.key==='Escape'&&phone.dataset.state==='app'){e.preventDefault();closeApp(true);}
   });
   const aliases={profile:'notes',about:'notes',contact:'links',work:'home',projects:'home',hero:'lock','project-graphrag':'graphrag','project-multiagent-rag':'n8n-rag','phone-device':'lock'};
   function route(){
-    clearAppDrag();clearAppAnimation();resetWheel();clearUnlockPaint();
-    closeSiri();
     const raw=location.hash.slice(1);
     const normalized=raw.replace(/-detail$/,'');
     const id=Object.prototype.hasOwnProperty.call(aliases,normalized)?aliases[normalized]:normalized;
