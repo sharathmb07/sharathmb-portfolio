@@ -234,23 +234,24 @@ try{const a=localStorage.getItem('portfolio-appearance');document.documentElemen
 @media(max-width:600px) and (orientation:portrait){.island{top:max(9px,calc(env(safe-area-inset-top) + 3px))}}
 
 /* Wallpaper composition and system chrome, matched to the supplied iPhone screens. */
-.screen{container-type:size;--photo-size:max(124cqw,58cqh);--photo-top:25.5cqh;--photo:url('/assets/sharath-lockscreen.webp');--hair:polygon(23.6% 100%,23.2% 35%,23.5% 28%,24.1% 25%,23.3% 22%,24.1% 19%,24.7% 16%,27% 14%,28% 12.7%,30% 10.5%,32.7% 9.8%,34.5% 7.3%,36% 6.8%,38.5% 6.1%,40.6% 6.4%,42.5% 6.05%,44.8% 6.7%,46.4% 5.7%,48% 6.8%,49.1% 5.5%,51.1% 6.6%,53.5% 6.5%,55.4% 7.5%,57.8% 7.1%,60% 8.5%,63.5% 9.4%,66.4% 10.7%,68% 12.8%,69.7% 13.4%,71.4% 15.9%,72.5% 19.1%,73.1% 23.5%,74.1% 26.7%,74.4% 30.1%,73.8% 35%,75% 100%)}
+.screen{container-type:size;--photo-size:max(100cqw,100cqh);--photo-top:0px;--photo:url('/assets/sharath-lockscreen.webp');--hair:polygon(23.6% 100%,23.2% 35%,23.5% 28%,24.1% 25%,23.3% 22%,24.1% 19%,24.7% 16%,27% 14%,28% 12.7%,30% 10.5%,32.7% 9.8%,34.5% 7.3%,36% 6.8%,38.5% 6.1%,40.6% 6.4%,42.5% 6.05%,44.8% 6.7%,46.4% 5.7%,48% 6.8%,49.1% 5.5%,51.1% 6.6%,53.5% 6.5%,55.4% 7.5%,57.8% 7.1%,60% 8.5%,63.5% 9.4%,66.4% 10.7%,68% 12.8%,69.7% 13.4%,71.4% 15.9%,72.5% 19.1%,73.1% 23.5%,74.1% 26.7%,74.4% 30.1%,73.8% 35%,75% 100%)}
 body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device{background:linear-gradient(145deg,#88837a,#322f2a 20%,#100f0d 80%,#68645e);box-shadow:0 0 0 1px #91887b,0 0 0 3px #403a336b,0 23px 65px #000a,inset 0 1px 2px #fff5}
-.wallpaper,.lock-wall{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#6a685d 0%,#716e61 35%,#61473f 82%,#554038)}
-.wallpaper::before,.lock-wall::before{content:"";position:absolute;inset:-14%;transform:none;border-radius:0;background:var(--photo) center bottom/cover no-repeat;filter:blur(45px) brightness(.66) saturate(.66);opacity:.48}
-.wallpaper::after,.lock-wall::after{content:"";position:absolute;inset:0;transform:none;border-radius:0;pointer-events:none;opacity:1;background:linear-gradient(180deg,#1918154d 0%,transparent 36%,transparent 61%,#17131042)}
-.wallpaper .portrait,.lock-wall .portrait,.portrait-depth{position:absolute;display:block;inset:auto;top:var(--photo-top);left:50%;translate:-50% 0;width:var(--photo-size);height:var(--photo-size);object-fit:contain;pointer-events:none;user-select:none}
-.wallpaper .portrait,.lock-wall .portrait{z-index:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 86%,transparent)}
-.wallpaper .portrait{filter:brightness(.83) saturate(.87)}
-.wallpaper::after{background:linear-gradient(180deg,#1918155c,transparent 24%,#17141012 48%,#19141038)}
+/* The whole wallpaper comes from the original portrait, without a tint or matte. */
+.wallpaper,.lock-wall{position:absolute;inset:0;overflow:hidden;background:#373c30}
+.wallpaper::before,.wallpaper::after,.lock-wall::before,.lock-wall::after{content:none}
+.wallpaper .portrait,.lock-wall .portrait,.portrait-depth{
+  position:absolute;display:block;inset:auto;top:var(--photo-top);left:50%;translate:-50% 0;
+  width:var(--photo-size);height:var(--photo-size);object-fit:contain;pointer-events:none;user-select:none
+}
+.wallpaper .portrait,.lock-wall .portrait{z-index:auto;filter:none;-webkit-mask-image:none;mask-image:none}
 .lock-wall{z-index:0}
-.lock{isolation:isolate;background:#666358;padding:0}
+.lock{isolation:isolate;background:#373c30;padding:0}
 .lock::after{display:none}
-.portrait-depth{z-index:2;background:var(--photo) center/100% 100% no-repeat;clip-path:var(--hair);-webkit-mask-image:linear-gradient(#000 0 28%,transparent 44%);mask-image:linear-gradient(#000 0 28%,transparent 44%)}
-.lock-clock{position:absolute;z-index:1;top:max(calc(var(--safe-top) + 8px),11.2cqh);width:100%;display:grid;justify-items:center;gap:1cqh;text-shadow:none}
+.portrait-depth{display:none}
+.lock-clock{position:absolute;z-index:1;top:max(calc(var(--safe-top) + 8px),9.8cqh);width:100%;display:grid;justify-items:center;gap:1cqh;text-shadow:none}
 .lock-clock span{color:#fffdf7;font-family:var(--system-font);font-weight:720;font-size:clamp(15px,5.25cqw,25px);letter-spacing:-.034em;line-height:1.16;text-shadow:0 1px 5px #0003}
-.lock-clock time{background:none;filter:none;padding:0;display:block;width:79cqw;height:27.3cqh;max-height:60cqw;font-size:0}
+.lock-clock time{background:none;filter:none;padding:0;display:block;width:79cqw;height:16.7cqh;max-height:54cqw;font-size:0;filter:drop-shadow(0 2px 3px #10120f68)}
 .lock-clock svg{display:block;width:100%;height:100%;overflow:visible}
 .clock-edge{stroke:url(#clock-edge);stroke-width:15.2}
 .clock-face{stroke:url(#clock-glass);stroke-width:14}
@@ -336,17 +337,12 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 :root[data-appearance="light"]{color-scheme:light}
 :root[data-appearance="dark"]{color-scheme:dark}
 :root[data-appearance="light"] body{background:radial-gradient(ellipse at 50% 25%,#f7f1e6,#d9d2c6 72%,#bcb3a3)}
-:root[data-appearance="light"] .wallpaper .portrait{filter:brightness(.98) saturate(.95)}
 :root[data-appearance="light"] .wallpaper::after{background:linear-gradient(180deg,#27231c64,transparent 28%,#1714100d 47%,#1914103d)}
-:root[data-appearance="light"] .dock{background:#eee4d4a6;border-color:#ffffff6b}
 :root[data-appearance="light"] .widget-notes{background:linear-gradient(#ffc800 0 27%,#fcf9ed 27% 100%);color:#211f18}
 :root[data-appearance="light"] .widget-notes small{color:#49453e}
 :root[data-appearance="light"] .widget-notes small:last-child{color:#625d52}
-:root[data-appearance="light"] .home-search{background:#f7ead7dd;color:#211e1a;border-color:#ffffff60}
 :root[data-appearance="dark"] body{background:radial-gradient(ellipse at 50% 25%,#383630,#1e1d1a 64%,#100f0e)}
-:root[data-appearance="dark"] .lock-wall::after{background:linear-gradient(180deg,#1716135c 0%,transparent 38%,transparent 61%,#14100e56)}
 :root[data-appearance="dark"] .app{background:#1c1c1e;color:#f6f6f8}
-:root[data-appearance="dark"] .app-toolbar{background:#242426;border-color:#454548}
 :root[data-appearance="dark"] .app-toolbar button,:root[data-appearance="dark"] .app-link{color:#8ac5ff}
 :root[data-appearance="dark"] .app-toolbar>span,:root[data-appearance="dark"] .app-link small{color:#bdbdc5}
 :root[data-appearance="dark"] .app h1,:root[data-appearance="dark"] .app h2,:root[data-appearance="dark"] .app h3,:root[data-appearance="dark"] .app .lead{color:#f5f5f8}
@@ -416,6 +412,94 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .device[data-state="app"] .home-indicator span{transition:width .2s ease}
 .device[data-state="app"] .home-indicator:active span{width:84px}
 @media(prefers-reduced-motion:reduce){.device .home-indicator span{transition:none!important}}
+/* Liquid Glass-inspired controls: clear over media, regular over app content.
+   Shared corner offsets keep the case, display, dock, and controls concentric. */
+.device{
+  --case-radius:clamp(32px,5.7vh,54px);
+  --screen-radius:calc(var(--case-radius) - 5px);
+  border-radius:var(--case-radius)
+}
+.screen{
+  border-radius:var(--screen-radius);
+  --nav-height:clamp(44px,6.3cqh,52px);
+  --nav-inset:clamp(9px,3.2cqw,15px);
+  --glass-rim:#ffffff70;
+  --glass-rim-low:#ffffff23;
+  --glass-clear-top:#faffff40;
+  --glass-clear-bottom:#a5b6a91d;
+  --glass-clear-base:#131c16a1;
+  --glass-regular-base:#f4f7f9c7;
+  --glass-regular-top:#ffffff85;
+  --glass-regular-bottom:#b6c7d629;
+  --glass-ink:#202d39
+}
+:root[data-appearance="dark"] .screen{
+  --glass-regular-base:#212731d2;
+  --glass-regular-top:#a0baf83e;
+  --glass-regular-bottom:#55688222;
+  --glass-ink:#f1f5ff
+}
+@media(max-width:600px){
+  .device{--case-radius:clamp(28px,8.5vw,42px);--screen-radius:calc(var(--case-radius) - 2px)}
+}
+@supports(corner-shape:squircle){
+  .device,.screen,.tile,.home-widgets .widget,.dock,.app-toolbar{corner-shape:squircle}
+}
+.lock-action,.home-search,.dock,.app-toolbar{
+  --glass-top:var(--glass-clear-top);
+  --glass-bottom:var(--glass-clear-bottom);
+  --glass-base:var(--glass-clear-base);
+  position:relative;
+  border:1px solid var(--glass-rim-low);
+  border-top-color:var(--glass-rim);
+  background:
+    radial-gradient(ellipse at 18% -36%,#fff7 0%,transparent 58%),
+    linear-gradient(164deg,var(--glass-top),transparent 46%,var(--glass-bottom)),
+    var(--glass-base);
+  box-shadow:inset 0 1px 1px #ffffff47,inset 0 -1px 1px #ffffff27,
+    inset 1px 0 4px #e8f8ff26,inset -1px 0 5px #141c2177,0 7px 22px #0c101647;
+  -webkit-backdrop-filter:blur(16px) saturate(1.38);
+  backdrop-filter:blur(16px) saturate(1.38)
+}
+.lock-action,.home-search{color:#fff;font-weight:680;text-shadow:0 1px 5px #0b100bd9;border-radius:999px}
+.lock-action:hover,.lock-action:focus-visible,.home-search:hover,.home-search:focus-visible{
+  border-top-color:#fff9;box-shadow:inset 0 1px 4px #fffb,inset 0 -1px 2px #fff3,0 8px 23px #10182a5c
+}
+.lock-action:active,.lock-action.is-holding,.home-search:active{filter:brightness(1.18)}
+.dock{
+  --glass-base:#19221b80;
+  border-radius:clamp(22px,calc(var(--screen-radius) - 7px),44px)
+}
+.dock .tile{border-radius:27%;box-shadow:inset 0 1px 0 #fff4,0 4px 9px #111a2473}
+.app-toolbar{
+  --glass-top:var(--glass-regular-top);
+  --glass-bottom:var(--glass-regular-bottom);
+  --glass-base:var(--glass-regular-base);
+  position:absolute;z-index:2;top:calc(var(--safe-top) + 5px);
+  inset-inline:var(--nav-inset);min-height:var(--nav-height);
+  margin:0;padding:3px 14px;
+  border-radius:calc(var(--screen-radius) - var(--nav-inset) + 1px);
+  color:var(--glass-ink)
+}
+.app-toolbar button,.app-toolbar>span,:root[data-appearance="dark"] .app-toolbar button,:root[data-appearance="dark"] .app-toolbar>span{
+  color:var(--glass-ink)
+}
+.app-toolbar button{min-height:38px;border-radius:999px}
+.app-scroll{
+  flex:1 1 auto;
+  padding-top:calc(var(--nav-height) + 23px)
+}
+.appearance,.portfolio-search,.app-action,.siri-message{border-radius:clamp(13px,4.2cqw,22px)}
+.appearance button{border-radius:999px}
+.lock-clock span,.status{color:#fff;text-shadow:0 1px 3px #0d1813e6,0 0 8px #1016138c}
+.device[data-state="app"] .status{color:#251f2a;text-shadow:none}
+:root[data-appearance="dark"] .device[data-state="app"] .status{color:#f6f7ff}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .lock-action,.home-search,.dock,.app-toolbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lock-action,.home-search,.dock{--glass-base:#28352f}
+  .app-toolbar{--glass-base:#eef1f5;--glass-ink:#12202d}
+  :root[data-appearance="dark"] .app-toolbar{--glass-base:#212832;--glass-ink:#fff}
+}
 </style>
 </head>
 <body>
