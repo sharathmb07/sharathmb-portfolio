@@ -361,6 +361,39 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 :root[data-appearance="dark"] .appearance button[aria-pressed=true]{background:#57575a;color:#fff}
 :root[data-appearance="dark"] .portfolio-search{background:#27272a;color:#f5f5f7;border-color:#515154}
 :root[data-appearance="dark"] .device[data-state="app"] .status,:root[data-appearance="dark"] .device[data-state="app"] .home-indicator{color:#f4f4f7}
+/* Reverse swipe keeps the lock screen tied to the pointer. */
+.home{touch-action:none;user-select:none;-webkit-user-select:none}
+.device[data-state="home"].relocking .lock{
+  visibility:visible;opacity:1;transform:translate3d(0,var(--drag,-105%),0);
+  transition:none!important;
+}
+.device[data-state="home"].relocking .home{opacity:var(--home-reveal,1);transform:scale(var(--home-scale,1));transition:none!important}
+.device[data-state="home"].relock-cancel .lock{opacity:1;visibility:hidden;transition:transform var(--unlock-duration) var(--unlock-ease),visibility 0s linear var(--unlock-duration)}
+.device.relock-cancel .home,.device.relock-commit .home,.device.relock-commit .lock{transition-duration:var(--unlock-duration)}
+.device[data-state="home"].relocking .status-left time{opacity:var(--status-reveal,1);transition:none}
+.device[data-state="home"].relocking .status-left .lock-status{opacity:calc(1 - var(--status-reveal,1));transition:none}
+@media(prefers-reduced-motion:reduce){.device .lock,.device .home{transition:none!important}}
+.icon-siri .tile,.siri-orb{
+  background:radial-gradient(ellipse at 30% 74%,#43f7e6 0%,transparent 42%),
+    radial-gradient(ellipse at 76% 33%,#ff9be7 0%,transparent 41%),
+    radial-gradient(ellipse at 66% 84%,#447bff 0%,transparent 51%),#161429;
+}
+.siri-orb{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#fff;box-shadow:0 0 0 1px #9e8ebe53;flex:none}
+.siri-orb svg{width:30px;height:30px}
+.siri-intro{display:flex;align-items:center;gap:13px;margin:0 0 15px}
+.siri-intro .help{margin:0}
+.siri-suggestions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.siri-suggestions button{margin:0;min-height:36px;font-size:.78rem}
+.siri-log{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.app .siri-message{align-self:flex-start;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px;padding:9px 11px;margin:0;background:#e9e7ed;color:#231e30}
+.app .siri-user{align-self:flex-end;background:#514291;color:#fff}
+.app .siri-status{font-size:.75rem;min-height:1.2em;margin:8px 0 3px}
+.siri-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch}
+.siri-form input{min-width:0;width:100%;font-size:16px;margin:0;padding:9px}
+.siri-form button{margin:0}
+.siri-form button[aria-disabled=true]{opacity:.52;cursor:wait}
+:root[data-appearance="dark"] .app .siri-message{background:#302b3c;color:#f5f2fa}
+:root[data-appearance="dark"] .app .siri-user{background:#514291;color:#fff}
 </style>
 </head>
 <body>
@@ -377,6 +410,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       <div class="app-grid" aria-label="Portfolio apps">
         <a class="icon icon-notes" data-app="notes" href="#notes"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="24" height="28" rx="4" fill="#fffdf6"/><path d="M12 15.5a5.5 5.5 0 0 1 5.5-5.5h13a5.5 5.5 0 0 1 5.5 5.5V18H12z" fill="#efb50e"/><path d="M17 22h14m-14 5h14m-14 5h9" stroke="#b5a883" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="icon-name">Notes</span></a><a class="icon icon-guardrails" data-app="guardrails" href="#guardrails"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6.5 38 12v11c0 8-4.7 13.3-14 18.2C14.7 36.3 10 31 10 23V12z" fill="#ffffff23" stroke="#ebfff4" stroke-width="2"/><path d="m16.8 23.5 4.9 4.9 10-10.7" fill="none" stroke="#ebfff4" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Guardrails</span></a><a class="icon icon-kannada" data-app="kannada" href="#kannada"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9.5 39h29" stroke="#fff4dc" stroke-opacity=".75" stroke-width="1.55" stroke-linecap="round"/><path d="M316 -12Q228 -12 170.5 10.0Q113 32 85.5 67.5Q58 103 58 146Q58 182 69.0 207.5Q80 233 107 257L36 256V358H245Q264 366 275.5 377.5Q287 389 287 403Q287 415 280 426H35V552H336Q390 552 412.0 556.0Q434 560 444 567Q458 575 462.0 586.0Q466 597 466 613Q466 641 452.0 667.0Q438 693 412 723L523 788Q571 728 588.5 682.0Q606 636 606 586Q606 563 597.5 531.5Q589 500 563 475Q538 453 503.0 441.0Q468 429 408 427Q415 413 415 402Q415 376 402 358H601V256L530 257Q583 216 583 148Q583 105 556.0 68.5Q529 32 470.5 10.0Q412 -12 316 -12ZM320 112Q384 112 411.0 135.5Q438 159 438 191Q438 227 408.5 249.0Q379 271 320 271Q260 271 231.5 248.5Q203 226 203 191Q203 156 232.0 134.0Q261 112 320 112Z" transform="translate(14.786 33.655) scale(0.02875 -0.02875)" fill="#fff8e8"/><circle cx="36" cy="10.7" r="1.4" fill="#fff4db"/></svg></span><span class="icon-name">Kannada</span></a><a class="icon icon-graphrag" data-app="graphrag" href="#graphrag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m12 14 12-4 12 8-2 15-16 5-8-10 2-14m0 0 11 10 13-6M10 28l13-4 11 9M24 10l-1 14-5 14" stroke="#f4e9ff" stroke-width="1.8" fill="none"/><g fill="#f6efff"><circle cx="24" cy="10" r="2.7"/><circle cx="12" cy="14" r="2.5"/><circle cx="23" cy="24" r="3"/><circle cx="36" cy="18" r="2.4"/><circle cx="34" cy="33" r="2.7"/><circle cx="18" cy="38" r="2.5"/><circle cx="10" cy="28" r="2.1"/></g></svg></span><span class="icon-name">GraphRAG</span></a>
         <a class="icon icon-n8n-rag" data-app="n8n-rag" href="#n8n-rag"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff1f6" stroke="#fff3fa" stroke-width="1.8" stroke-linecap="round"><path d="M15 24h7c7 0 3-10.5 10-10.5m-10 10.5c7 0 3 10.5 10 10.5" fill="none"/><rect x="7" y="20" width="9" height="8" rx="3"/><rect x="31" y="9.5" width="9" height="8" rx="3"/><rect x="31" y="30.5" width="9" height="8" rx="3"/></g></svg></span><span class="icon-name">n8n RAG</span></a><a class="icon icon-gallery" data-app="gallery" href="#gallery"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 14 8v16l-14 8-14-8V16z" fill="#fff5" stroke="#f3f9ff" stroke-width="1.8"/><path d="m10 16 14 8 14-8M24 24v16m7-20v7" stroke="#f3f9ff" stroke-width="1.9" stroke-linejoin="round" fill="none"/></svg></span><span class="icon-name">3D Gallery</span></a><a class="icon icon-resume" data-app="resume" href="#resume"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h14l8 8v26H12V9a2 2 0 0 1 2-2z" fill="#fffefc"/><path d="M28 7v9h8" fill="#9cb6de"/><path d="M17 22h13m-13 5h13m-13 5h10" stroke="#4c6285" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="icon-name">Résumé</span></a><a class="icon icon-links" data-app="links" href="#links"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#fff5ec" stroke-width="2.6" stroke-linecap="round"><path d="m20 29 9-9m-14 4-5 5a6 6 0 0 0 9 9l8-8a6 6 0 0 0 0-9m6 3 5-5a6 6 0 0 0-9-9l-8 8a6 6 0 0 0 0 9"/></g></svg></span><span class="icon-name">Links</span></a>
+        <a class="icon icon-siri" data-app="siri" href="#siri"><span class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25c5 0 4-5 7-5s3 11 6 11 2-16 5-16 2 16 5 16 2-11 5-11 2 5 8 5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="icon-name">Siri</span></a>
       </div>
       <div class="home-end">
         <a class="home-search" data-app="search" href="#search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg> Search</a>
@@ -559,6 +593,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     if(url.href!==location.href)history.replaceState(null,'',url);
   }
   function returnHome(keyboard=false){
+    closeSiri();
     current=null;shallowGallery=false;hash('home');
     state('home',keyboard?(lastLauncher||home.querySelector('[data-app="notes"]')):null);
   }
@@ -571,9 +606,74 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     scene.dispatchEvent(new Event('modelchange'));
   }
   document.querySelectorAll('[data-model-choice]').forEach(el=>el.addEventListener('click',()=>activateModel(el.dataset.modelChoice)));
+  let siriTurns=[];
+  let siriRequest=null;
+  function closeSiri(){
+    if(siriRequest){siriRequest.abort();siriRequest=null;}
+  }
+  function renderSiri(){
+    name.textContent='Siri';tag('Ask about Sharath');
+    const intro=textEl('div','','siri-intro');
+    const orb=textEl('span','','siri-orb');orb.setAttribute('aria-hidden','true');
+    orb.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25c5 0 4-5 7-5s3 11 6 11 2-16 5-16 2 16 5 16 2-11 5-11 2 5 8 5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    intro.append(orb,textEl('p','Ask about Sharath’s projects, skills, education, or contact links. This is a portfolio assistant, not Apple Siri.','help'));
+    const examples=textEl('div','','siri-suggestions');
+    const log=textEl('div','','siri-log');
+    log.setAttribute('role','log');log.setAttribute('aria-label','Siri conversation');
+    const status=textEl('p','','siri-status');status.setAttribute('role','status');
+    const form=textEl('form','','siri-form');
+    const input=textEl('input','','portfolio-search');
+    input.type='text';input.maxLength=500;input.placeholder='Ask about Sharath…';
+    input.setAttribute('aria-label','Ask about Sharath');input.autocomplete='off';input.enterKeyHint='send';
+    const send=textEl('button','Ask','app-action primary');send.type='submit';
+    form.append(input,send);
+    function bubble(role,message){
+      const item=textEl('p',message,'siri-message'+(role==='user'?' siri-user':''));
+      item.setAttribute('aria-label',(role==='user'?'You: ':'Siri: ')+message);
+      log.append(item);
+    }
+    for(const turn of siriTurns)bubble(turn.role,turn.content);
+    for(const question of ['What did he build with GraphRAG?','Which AI tools does he use?','How can I contact him?']){
+      examples.append(badgeButton(question,()=>ask(question)));
+    }
+    form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
+    async function ask(value){
+      const message=value.trim().slice(0,500);
+      if(siriRequest||!message)return;
+      const request=new AbortController();siriRequest=request;
+      const timeout=setTimeout(()=>request.abort(),19000);
+      bubble('user',message);input.value='';send.setAttribute('aria-disabled','true');status.textContent='Thinking…';
+      requestAnimationFrame(()=>{if(current==='siri')scroll.scrollTop=scroll.scrollHeight;});
+      try{
+        const response=await fetch('/api/chat',{
+          method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body:JSON.stringify({message,history:siriTurns.slice(-6)}),signal:request.signal
+        });
+        if(!response.ok)throw new Error('Unavailable');
+        const answer=await response.json();
+        if(typeof answer.reply!=='string'||!answer.reply.trim())throw new Error('Empty reply');
+        if(current!=='siri'||siriRequest!==request)return;
+        bubble('assistant',answer.reply);
+        siriTurns=[...siriTurns,{role:'user',content:message},{role:'assistant',content:answer.reply.slice(0,1500)}].slice(-8);
+        status.textContent=answer.provider==='gemini'?'Answered with Gemini':answer.provider==='portfolio'?'Answered from portfolio data':'';
+      }catch{
+        if(current!=='siri'||siriRequest!==request)return;
+        status.textContent='Siri couldn’t reach the server. Try again.';
+        input.value=message;
+      }finally{
+        clearTimeout(timeout);
+        if(siriRequest===request){
+          siriRequest=null;send.removeAttribute('aria-disabled');
+          requestAnimationFrame(()=>{if(current==='siri')scroll.scrollTop=scroll.scrollHeight;});
+        }
+      }
+    }
+    copy.append(intro,examples,log,status,form);
+    para('Don’t include personal information in your question.','help');
+  }
   function openApp(id,origin,keyboard=false,writeHash=true,subModel=null){
     const project=projects.get(id);
-    if(!project&&!['notes','links','resume','gallery','search'].includes(id))return false;
+    if(!project&&!['notes','links','resume','gallery','search','siri'].includes(id))return false;
     if(origin&&home.contains(origin)){
       lastLauncher=origin;
       const r=origin.getBoundingClientRect(), box=phone.getBoundingClientRect();
@@ -581,6 +681,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
     }
     shallowGallery=id==='gallery'&&!!subModel&&projects.has(current);
     const old=current;
+    if(old==='siri')closeSiri();
     current=id;
     copy.replaceChildren();pages.hidden=id==='gallery';gallery.hidden=id!=='gallery';
     app.setAttribute('aria-labelledby',id==='gallery'?'gallery-heading':'app-name');
@@ -609,6 +710,8 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       heading('Selected projects');list(data.projects.map(p=>p.name+': '+p.summary),'app-list');
       heading('Skills');para('Python, SQL, PyTorch, Hugging Face, FastAPI, QLoRA, GraphRAG, Ragas, DeepEval, Docker and GitHub Actions.');
       heading('Contact');platformLinks.forEach(l=>link(l.name,l.href,l.note));
+    }else if(id==='siri'){
+      renderSiri();
     }else if(id==='search'){
       name.textContent='Search';tag('Portfolio');
       const input=textEl('input','','portfolio-search');
@@ -618,6 +721,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
         {id:'notes',name:'Notes',terms:['about','education','skills','sharath']},
         ...data.projects,
         {id:'gallery',name:'3D Gallery',terms:['3d','models']},
+        {id:'siri',name:'Siri',terms:['ai','assistant','questions','chat','ask']},
         {id:'resume',name:'Résumé',terms:['resume','cv','education','skills']},
         {id:'links',name:'Links',terms:['github','linkedin','email','contact','appearance']}
       ];
@@ -693,57 +797,65 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   unlock.addEventListener('click',e=>commitUnlock(e.detail===0));
   back.addEventListener('click',e=>closeApp(e.detail===0));
   indicator.addEventListener('click',e=>phone.dataset.state==='lock'?commitUnlock(e.detail===0):returnHome(e.detail===0));
-  document.getElementById('lock-again').addEventListener('click',e=>{
-    current=null;hash('');state('lock',e.detail===0?unlock:null);
-  });
+  function returnLock(keyboard=false){
+    closeSiri();current=null;shallowGallery=false;hash('');state('lock',keyboard?unlock:null);
+  }
+  document.getElementById('lock-again').addEventListener('click',e=>returnLock(e.detail===0));
   let unlockTimer=0, paintFrame=0, suppressClick=0;
   const clamp01=value=>Math.max(0,Math.min(1,value));
   function clearUnlockPaint(){
     if(paintFrame)cancelAnimationFrame(paintFrame);
     paintFrame=0;
-    phone.classList.remove('dragging');
+    phone.classList.remove('dragging','relocking');
     for(const key of ['--drag','--home-scale','--home-reveal','--status-reveal'])phone.style.removeProperty(key);
   }
-  function settleUnlock(done,duration,keyboard=false){
+  function settleUnlock(done,duration,keyboard=false,mode='lock'){
     clearTimeout(unlockTimer);
-    phone.classList.remove('unlock-commit','unlock-cancel');
+    phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
     if(!reduced.matches){
       phone.style.setProperty('--unlock-duration',duration+'ms');
-      phone.classList.add(done?'unlock-commit':'unlock-cancel');
+      phone.classList.add((mode==='home'?'relock-':'unlock-')+(done?'commit':'cancel'));
       unlockTimer=setTimeout(()=>{
-        phone.classList.remove('unlock-commit','unlock-cancel');
+        phone.classList.remove('unlock-commit','unlock-cancel','relock-commit','relock-cancel');
         phone.style.removeProperty('--unlock-duration');
       },duration+65);
     }
     gesture=null;
-    if(done)returnHome(keyboard);
+    if(done){if(mode==='home')returnLock(keyboard);else returnHome(keyboard);}
     clearUnlockPaint();
   }
   function commitUnlock(keyboard=false){
     if(phone.dataset.state==='lock')settleUnlock(true,380,keyboard);
   }
   function grab(e){
-    if(phone.dataset.state!=='lock'||!e.isPrimary||e.button!==0||phone.classList.contains('unlock-cancel'))return;
+    const mode=phone.dataset.state;
+    if(gesture||!e.isPrimary||e.button!==0||!(mode==='lock'||mode==='home'&&e.currentTarget===home)
+       ||phone.classList.contains('unlock-cancel')||phone.classList.contains('relock-cancel'))return;
+    suppressClick=0;
     const now=performance.now();
-    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,active:false,
-      height:Math.max(1,lock.offsetHeight),samples:[{t:now,y:e.clientY}]};
-    const target=e.target.closest('button')||e.currentTarget;
-    target.setPointerCapture?.(e.pointerId);
+    const target=mode==='lock'?(e.target.closest('button')||e.currentTarget):home;
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,active:false,mode,target,
+      direction:mode==='lock'?-1:1,height:Math.max(1,lock.offsetHeight),samples:[{t:now,y:e.clientY}]};
+    if(mode==='lock')target.setPointerCapture?.(e.pointerId);
   }
   function renderSwipe(){
     paintFrame=0;
     if(!gesture?.active||reduced.matches)return;
     const p=clamp01(gesture.dist/gesture.height);
-    phone.style.setProperty('--drag',-gesture.dist+'px');
-    phone.style.setProperty('--home-scale',.924+.076*p);
-    phone.style.setProperty('--home-reveal',.64+.36*p);
-    phone.style.setProperty('--status-reveal',clamp01(p*3));
-    phone.classList.add('dragging');
+    const reverse=gesture.mode==='home';
+    phone.style.setProperty('--drag',(reverse?gesture.dist-1.05*gesture.height:-gesture.dist)+'px');
+    phone.style.setProperty('--home-scale',reverse?1-.076*p:.924+.076*p);
+    phone.style.setProperty('--home-reveal',reverse?1-.36*p:.64+.36*p);
+    phone.style.setProperty('--status-reveal',reverse?1-clamp01(p*3):clamp01(p*3));
+    phone.classList.add(reverse?'relocking':'dragging');
   }
   function drag(e){
-    if(!gesture||gesture.id!==e.pointerId||phone.dataset.state!=='lock')return;
-    const delta=gesture.y-e.clientY, xdelta=Math.abs(gesture.x-e.clientX);
-    if(!gesture.active&&delta>5&&delta>=xdelta*.76)gesture.active=true;
+    if(!gesture||gesture.id!==e.pointerId||phone.dataset.state!==gesture.mode)return;
+    const delta=(e.clientY-gesture.y)*gesture.direction, xdelta=Math.abs(gesture.x-e.clientX);
+    if(!gesture.active&&delta>7&&delta>=xdelta*1.18){
+      gesture.active=true;
+      if(gesture.mode==='home')gesture.target.setPointerCapture?.(e.pointerId);
+    }
     if(!gesture.active)return;
     gesture.dist=Math.min(gesture.height*1.05,Math.max(0,delta));
     const now=performance.now();
@@ -754,24 +866,27 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   function release(e){
     if(!gesture||gesture.id!==e.pointerId)return;
     const held=gesture;gesture=null;
-    const delta=held.y-e.clientY, now=performance.now();
+    const delta=(e.clientY-held.y)*held.direction, now=performance.now();
     const recent=held.samples.find(p=>now-p.t<110);
     const elapsed=recent?now-recent.t:0;
-    const velocity=elapsed>0?(recent.y-e.clientY)/Math.max(17,elapsed):0;
+    const velocity=elapsed>0?(e.clientY-recent.y)*held.direction/Math.max(17,elapsed):0;
     const threshold=Math.max(52,Math.min(100,held.height*.115));
-    const completed=e.type==='pointerup'&&held.active&&(delta>=threshold||(delta>=25&&velocity>.47));
+    const completed=e.type==='pointerup'&&held.active&&(delta>=threshold||(delta>=30&&velocity>.47));
     if(!held.active){clearUnlockPaint();return;}
     suppressClick=now+400;
     const remaining=1-clamp01(held.dist/held.height);
-    settleUnlock(completed,completed?Math.round(220+125*remaining):230);
+    settleUnlock(completed,completed?Math.round(220+125*remaining):230,false,held.mode);
   }
   function ignoreSwipeClick(e){
     if(e.detail!==0&&performance.now()<suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=0;}
   }
-  for(const root of [lock,indicator]){
+  home.addEventListener('dragstart',e=>e.preventDefault());
+  for(const root of [lock,indicator,home]){
     root.addEventListener('pointerdown',grab);root.addEventListener('pointermove',drag);
     root.addEventListener('pointerup',release);root.addEventListener('pointercancel',release);
-    root.addEventListener('lostpointercapture',release);
+    root.addEventListener('lostpointercapture',e=>{
+      if(gesture&&e.target===gesture.target)release(e);
+    });
     root.addEventListener('click',ignoreSwipeClick,true);
   }
   let appSwipe=null;
@@ -798,10 +913,12 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
   lock.addEventListener('wheel',e=>{if(e.deltaY>10&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock();}},{passive:false});
   document.addEventListener('keydown',e=>{
     if((e.key==='ArrowUp'||e.key==='Escape')&&phone.dataset.state==='lock'){e.preventDefault();commitUnlock(true);}
+    else if((e.key==='ArrowDown'||e.key==='Escape')&&phone.dataset.state==='home'){e.preventDefault();returnLock(true);}
     else if(e.key==='Escape'&&phone.dataset.state==='app'){e.preventDefault();closeApp(true);}
   });
   const aliases={profile:'notes',about:'notes',contact:'links',work:'home',projects:'home',hero:'lock','project-graphrag':'graphrag','project-multiagent-rag':'n8n-rag','phone-device':'lock'};
   function route(){
+    closeSiri();
     const raw=location.hash.slice(1);
     const normalized=raw.replace(/-detail$/,'');
     const id=Object.prototype.hasOwnProperty.call(aliases,normalized)?aliases[normalized]:normalized;
