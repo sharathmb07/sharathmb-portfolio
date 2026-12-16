@@ -245,6 +245,9 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .wallpaper .portrait{filter:brightness(.83) saturate(.87)}
 .wallpaper::after{background:linear-gradient(180deg,#1918155c,transparent 24%,#17141012 48%,#19141038)}
 .lock-wall{z-index:0}
+/* Extend only the original photograph's top edge; keep the portrait crop and phone layout. */
+.lock-wall .portrait-top{position:absolute;inset:0 0 auto;height:calc(var(--photo-top) + 1px);pointer-events:none;background:url('/assets/lockscreen-background-top.webp') center top/var(--photo-size) 100% no-repeat}
+.lock-wall .portrait{-webkit-mask-image:linear-gradient(180deg,#000 0 86%,transparent);mask-image:linear-gradient(180deg,#000 0 86%,transparent)}
 .lock{isolation:isolate;background:#666358;padding:0}
 .lock::after{display:none}
 .portrait-depth{z-index:2;background:var(--photo) center/100% 100% no-repeat;clip-path:var(--hair);-webkit-mask-image:linear-gradient(#000 0 28%,transparent 44%);mask-image:linear-gradient(#000 0 28%,transparent 44%)}
@@ -450,7 +453,7 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
       </div>
     </section>
     <section class="lock layer" id="lock-screen" aria-label="Lock screen">
-      <div class="lock-wall"><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
+      <div class="lock-wall"><span class="portrait-top" aria-hidden="true"></span><img class="portrait" src="/assets/sharath-lockscreen.webp" alt="Portrait of Sharath M B" fetchpriority="high" decoding="async" width="940" height="940" draggable="false"></div>
       <div class="lock-clock"><span data-date>Portfolio</span><time data-lock-time datetime="00:00" aria-label="Local time"><svg viewBox="0 0 238 148" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="clock-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4ecda" stop-opacity=".46"/><stop offset=".72" stop-color="#f6eede" stop-opacity=".29"/><stop offset="1" stop-color="#fff3dc" stop-opacity=".52"/></linearGradient><linearGradient id="clock-edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9" stop-opacity=".58"/><stop offset=".52" stop-color="#faf7ee" stop-opacity=".08"/><stop offset="1" stop-color="#fffdf2" stop-opacity=".64"/></linearGradient></defs><g data-clock-digits fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg></time></div>
       <div class="portrait-depth" aria-hidden="true"></div>
       <div class="lock-shortcuts"><button class="lock-action" type="button" data-lock-app="links" aria-label="Open contact links" title="Open contact links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6 2-3 3a3 3 0 0 0 4.2 4.2l4-4a3 3 0 0 0 0-4.2m2.8 1 3-3a3 3 0 0 0-4.2-4.2l-4 4a3 3 0 0 0 0 4.2"/></svg></button><button class="unlock" id="unlock" type="button"><span aria-hidden="true">⌃</span> Swipe up to open</button><button class="lock-action" type="button" data-lock-app="notes" aria-label="Open Notes" title="Open Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M5 9h14m-10 4h6m-6 3h4"/></svg></button></div>
