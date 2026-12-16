@@ -407,6 +407,50 @@ body{background:radial-gradient(ellipse at 50% 24%,#4f4d44,#2b2925 62%,#1b1a17)}
 .siri-form button[aria-disabled=true]{opacity:.52;cursor:wait}
 :root[data-appearance="dark"] .app .siri-message{background:#302b3c;color:#f5f2fa}
 :root[data-appearance="dark"] .app .siri-user{background:#514291;color:#fff}
+/* Glass is limited to navigation controls; their size and unlock transforms stay separate. */
+.device .lock-action{
+  color:#fff;
+  border-color:#f4f0e749;
+  background:
+    radial-gradient(ellipse at 24% -12%,#fffbed65 0%,transparent 57%),
+    radial-gradient(ellipse at 93% 105%,#b6d2df43 0%,transparent 43%),
+    linear-gradient(153deg,#f8f2e319 3%,#211c1810 47%,#1714116b 100%),#1d19184d;
+  box-shadow:inset 0 1px 0 #fffbebaa,inset 1px 0 1px #ffffff32,
+    inset 0 -1px 1px #cce3f447,inset 0 -5px 11px #05040a29,
+    0 2px 5px #110a0a35,0 7px 15px #11090825;
+}
+.device .lock-action.is-holding,.device .lock-action:active{filter:brightness(1.16)}
+.device .dock,.device .home-search{
+  --glass-base:#201c186b;
+  --glass-glint:#fff4df36;
+  --glass-low:#afc6de29;
+  border-color:#fff5;
+  background:
+    radial-gradient(ellipse at 23% -75%,var(--glass-glint),transparent 67%),
+    radial-gradient(ellipse at 94% 175%,var(--glass-low),transparent 64%),
+    linear-gradient(168deg,#f5f0e624 0%,#ffffff05 42%,#0c0e1640 100%),var(--glass-base);
+  box-shadow:inset 0 1px 1px #fff5,inset 0 -1px 1px #ebf3ff29,0 4px 12px #0e0a0b26;
+  -webkit-backdrop-filter:blur(10px) saturate(122%);
+  backdrop-filter:blur(10px) saturate(122%);
+}
+.device .home-search{box-shadow:inset 0 1px 1px #fff6,inset 0 -1px 0 #f2eeff26,0 2px 5px #130e103d;text-shadow:0 1px 3px #100b0b7a}
+:root[data-appearance="light"] .device .dock,:root[data-appearance="light"] .device .home-search{
+  --glass-base:#f0e6d965;
+  --glass-glint:#fff6e853;
+  --glass-low:#c9d9ec35;
+  border-color:#fff9;
+}
+:root[data-appearance="light"] .device .home-search{
+  --glass-base:#f6ecd3b8;
+  color:#211b15;text-shadow:none;
+}
+@media(prefers-reduced-transparency:reduce){
+  .device .lock-action,.device .dock,.device .home-search{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:#2c281f;color:#fff;
+  }
+  :root[data-appearance="light"] .device .dock,:root[data-appearance="light"] .device .home-search{background:#e8ddc9;color:#211b15}
+}
+
 </style>
 </head>
 <body>
