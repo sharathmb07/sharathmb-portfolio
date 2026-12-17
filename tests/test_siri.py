@@ -46,9 +46,17 @@ class SiriTests(unittest.TestCase):
         self.assertEqual(self.ask('Tell me about GraphRAG')['provider'], 'portfolio')
 
     def test_frontend_and_assets(self):
-        self.assertIn('data-app="siri"', self.client.get('/').text)
-        for route in ['/assets/sharath-lockscreen.webp', '/robots.txt', '/sitemap.xml']:
-            self.assertEqual(self.client.get(route).status_code, 200)
+        page = self.client.get('/')
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("fetch('/api/chat'", page.text)
+        self.assertIn('google-site-verification', page.text)
+        self.assertNotIn('noindex', page.text)
+        self.assertIn('clock-silhouette', page.text)
+        for route in ['/assets/sharath-lockscreen.webp', '/robots.txt', '/sitemap.xml',
+                      '/full-portfolio.html', '/portfolio-assets/iphone-recording.css',
+                      '/portfolio-assets/dock-github.webp', '/portfolio-assets/dock-gmail.webp',
+                      '/portfolio-assets/dock-linkedin.webp', '/portfolio-assets/dock-camera.webp']:
+            self.assertEqual(self.client.get(route).status_code, 200, route)
 
 
 if __name__ == '__main__':

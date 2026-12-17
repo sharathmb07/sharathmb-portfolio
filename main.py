@@ -10,6 +10,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -253,3 +254,15 @@ async def serve_robots():
 @app.get("/sitemap.xml", include_in_schema=False)
 async def serve_sitemap():
     return FileResponse(BASE_DIR / "public" / "sitemap.xml", media_type="application/xml")
+
+
+@app.get("/full-portfolio.html", include_in_schema=False)
+async def serve_gallery():
+    return FileResponse(BASE_DIR / "public" / "full-portfolio.html")
+
+
+app.mount(
+    "/portfolio-assets",
+    StaticFiles(directory=BASE_DIR / "public" / "portfolio-assets"),
+    name="portfolio-assets",
+)
